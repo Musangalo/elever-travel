@@ -79,28 +79,28 @@
     var table = make('table', 'invoice-lines');
     var thead = make('thead');
     var hr = make('tr');
-    ['Description', 'Qty', 'Unit price', 'Amount'].forEach(function (h, i) { hr.appendChild(make('th', i ? 'num' : '', h)); });
+    ['Description', 'Qty', 'Unit price', 'Amount'].forEach(function (h, i) { hr.appendChild(make('th', (i ? 'num' : '') + (i === 1 ? ' col-qty' : '') + (i === 2 ? ' col-unit' : ''), h)); });
     thead.appendChild(hr); table.appendChild(thead);
     var tb = make('tbody');
     inv.items.forEach(function (i) {
       var tr = make('tr');
-      tr.appendChild(make('td', '', i.name));
-      tr.appendChild(make('td', 'num', String(i.qty)));
-      tr.appendChild(make('td', 'num', money(inv.currency, i.unitPrice)));
+      var desc = make('td', '');
+      if (i.qty > 1) desc.appendChild(make('span', 'qty-inline', i.qty + ' × '));
+      desc.appendChild(document.createTextNode(i.name));
+      tr.appendChild(desc);
+      tr.appendChild(make('td', 'num col-qty', String(i.qty)));
+      tr.appendChild(make('td', 'num col-unit', money(inv.currency, i.unitPrice)));
       tr.appendChild(make('td', 'num', money(inv.currency, i.unitPrice * i.qty)));
       tb.appendChild(tr);
     });
     table.appendChild(tb);
-    var tf = make('tfoot');
-    var fr = make('tr');
-    var lab = make('td', '', paid ? 'Total paid' : 'Total due');
-    lab.colSpan = 3;
-    fr.appendChild(lab);
-    fr.appendChild(make('td', 'num', money(inv.currency, inv.total)));
-    tf.appendChild(fr); table.appendChild(tf);
     var wrap = make('div', 'invoice-table');
     wrap.appendChild(table);
     box.appendChild(wrap);
+    var tot = make('div', 'invoice-total');
+    tot.appendChild(make('span', '', paid ? 'Total paid' : 'Total due'));
+    tot.appendChild(make('strong', '', money(inv.currency, inv.total)));
+    box.appendChild(tot);
 
     // what to do next
     var foot = make('div', 'invoice-foot');
