@@ -5,57 +5,73 @@
    Needs the ADMIN_KEY set in Cloudflare (same key as orders.html).
    Generated from tools/templates/bill.html by tools/build_shop.py.
    ============================================ -->
-<section class="admin-wrap">
-  <div class="section-eyebrow">Staff only</div>
-  <h1>Bill a Client</h1>
-  <div class="admin-tabs" role="navigation" aria-label="Staff pages"><a href="orders.html">Shop orders</a><a href="bill.html" aria-current="page">Bill a client</a></div>
+<section class="admin-wrap admin-wide">
+  <header class="admin-head">
+    <div>
+      <div class="section-eyebrow">Staff only</div>
+      <h1>Bill a Client</h1>
+      <p class="admin-sub">Build a bill for what the trip includes, then send the client a secure Pesapal link to pay by card or Mobile Money.</p>
+    </div>
+    <div class="admin-tabs" role="navigation" aria-label="Staff pages"><a href="orders.html">Shop orders</a><a href="bill.html" aria-current="page">Bill a client</a></div>
+  </header>
+
   <div class="admin-key">
     <input type="password" id="adminKey" placeholder="Staff key" autocomplete="off" aria-label="Staff key">
     <button class="btn-primary" type="button" id="unlock">Open</button>
   </div>
-  <p id="adminMsg" class="section-text"></p>
+  <p id="adminMsg" class="admin-msg"></p>
 
   <div id="billArea" hidden>
     <p class="bill-mode" id="billMode"></p>
 
     <form class="bill-form" id="billForm" novalidate>
-      <fieldset>
-        <legend>Client</legend>
-        <div class="bill-grid">
-          <label>Full name<input type="text" id="cName" maxlength="80" required></label>
-          <label>Phone (WhatsApp)<input type="tel" id="cPhone" maxlength="20" placeholder="+256 7xx xxx xxx"></label>
-          <label>Email<input type="email" id="cEmail" maxlength="120"></label>
-          <label>Trip / bill title<input type="text" id="bTitle" maxlength="80" placeholder="e.g. Bwindi gorilla trek, 3–6 Dec"></label>
+      <div class="bill-main">
+        <div class="admin-card">
+          <h2 class="card-title"><span>1</span> Client</h2>
+          <div class="bill-grid">
+            <label class="field">Full name<input type="text" id="cName" maxlength="80" required placeholder="Client's full name"></label>
+            <label class="field">Phone (WhatsApp)<input type="tel" id="cPhone" maxlength="20" placeholder="+256 7xx xxx xxx"></label>
+            <label class="field">Email<input type="email" id="cEmail" maxlength="120" placeholder="name@example.com"></label>
+            <label class="field">Trip / bill title<input type="text" id="bTitle" maxlength="80" placeholder="e.g. Bwindi gorilla trek, 3–6 Dec"></label>
+          </div>
         </div>
-      </fieldset>
 
-      <fieldset>
-        <legend>What the trip includes</legend>
-        <div class="bill-presets" id="presets"></div>
-        <table class="admin-table bill-lines">
-          <thead><tr><th>Item</th><th class="num">Qty</th><th class="num">Unit price</th><th class="num">Amount</th><th></th></tr></thead>
-          <tbody id="lines"></tbody>
-        </table>
-        <div class="bill-total">
-          <label>Currency
-            <select id="currency"><option value="UGX">UGX</option><option value="USD">USD</option></select>
+        <div class="admin-card">
+          <h2 class="card-title"><span>2</span> What the trip includes</h2>
+          <p class="card-hint">Tap a service to add it, then set the quantity and price for this client.</p>
+          <div class="bill-presets" id="presets"></div>
+          <table class="bill-lines">
+            <thead><tr><th>Item</th><th class="num">Qty</th><th class="num">Unit price</th><th class="num">Amount</th><th><span class="sr-only">Remove</span></th></tr></thead>
+            <tbody id="lines"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <aside class="bill-side">
+        <div class="admin-card bill-summary">
+          <h2 class="card-title"><span>3</span> Summary</h2>
+          <label class="field">Currency
+            <select id="currency"><option value="UGX">UGX — Ugandan shilling</option><option value="USD">USD — US dollar</option></select>
           </label>
-          <div>Total <strong id="total">UGX 0</strong></div>
+          <div class="bill-total"><span>Total to pay</span><strong id="total">UGX 0</strong></div>
+          <p class="bill-error" id="formMsg" role="alert"></p>
+          <button class="btn-primary bill-create" type="submit" id="createBtn">Create payment link</button>
+          <p class="card-hint">The client pays on Pesapal's secure page. This bill turns <b>Completed</b> here by itself once they pay.</p>
         </div>
-      </fieldset>
-
-      <p class="bill-error" id="formMsg" role="alert"></p>
-      <button class="btn-primary" type="submit" id="createBtn">Create payment link</button>
+        <div class="admin-card bill-result" id="result" hidden></div>
+      </aside>
     </form>
 
-    <div class="bill-result" id="result" hidden></div>
-
-    <h2 class="bill-h2">Bills</h2>
-    <p id="listMsg" class="section-text"></p>
-    <table class="admin-table" id="billTable" hidden>
-      <thead><tr><th>Date</th><th>Reference</th><th>Status</th><th>Client</th><th class="hide-sm">Trip</th><th>Total</th></tr></thead>
-      <tbody id="billBody"></tbody>
-    </table>
+    <div class="admin-card bill-list">
+      <h2 class="card-title">Bills</h2>
+      <p id="listMsg" class="card-hint"></p>
+      <div class="table-scroll">
+        <table class="admin-table" id="billTable" hidden>
+          <thead><tr><th>Date</th><th>Reference</th><th>Status</th><th>Client</th><th class="hide-sm">Trip</th><th class="num">Total</th></tr></thead>
+          <tbody id="billBody"></tbody>
+        </table>
+      </div>
+    </div>
   </div>
 </section>
 
@@ -87,6 +103,7 @@
 
   function addLine(name) {
     var tr = document.createElement('tr');
+    tr.className = 'bill-line';
     tr.innerHTML = '<td><input type="text" class="l-name" maxlength="100" aria-label="Item"></td>' +
       '<td class="num"><input type="number" class="l-qty" min="1" max="999" step="1" value="1" aria-label="Quantity"></td>' +
       '<td class="num"><input type="number" class="l-price" min="0" step="any" inputmode="decimal" aria-label="Unit price"></td>' +
@@ -101,7 +118,7 @@
   }
 
   function readLines() {
-    return Array.prototype.map.call(lines.querySelectorAll('tr'), function (tr) {
+    return Array.prototype.map.call(lines.querySelectorAll('tr.bill-line'), function (tr) {
       return {
         name: tr.querySelector('.l-name').value.trim(),
         qty: Number(tr.querySelector('.l-qty').value),
@@ -120,12 +137,21 @@
       l.row.querySelector('.l-amount').textContent = amt ? money(cur, amt) : '–';
     });
     el('total').textContent = money(cur, total);
+    var empty = lines.querySelector('.bill-empty');
+    if (!lines.querySelector('.bill-line') && !empty) {
+      empty = document.createElement('tr');
+      empty.className = 'bill-empty';
+      empty.innerHTML = '<td colspan="5">No items yet. Tap a service above or add a custom item.</td>';
+      lines.appendChild(empty);
+    } else if (empty && lines.querySelector('.bill-line')) {
+      empty.remove();
+    }
   }
 
   SERVICES.concat(['+ Custom item']).forEach(function (s, i) {
     var b = document.createElement('button');
     b.type = 'button';
-    b.className = 'bill-chip';
+    b.className = 'bill-chip' + (i < SERVICES.length ? '' : ' bill-chip-custom');
     b.textContent = s;
     b.addEventListener('click', function () { addLine(i < SERVICES.length ? s : ''); });
     el('presets').appendChild(b);
@@ -151,7 +177,7 @@
     var row = document.createElement('div');
     row.className = 'bill-link';
     var input = document.createElement('input');
-    input.type = 'text'; input.readOnly = true; input.value = b.payUrl; input.setAttribute('aria-label', 'Payment link');
+    input.type = 'text'; input.readOnly = true; input.defaultValue = b.payUrl; // survives the form reset input.setAttribute('aria-label', 'Payment link');
     input.addEventListener('focus', function () { input.select(); });
     row.appendChild(input);
     box.appendChild(row);
@@ -200,14 +226,18 @@
       var box = el('result');
       box.hidden = false;
       box.textContent = '';
-      var h = document.createElement('p');
-      h.innerHTML = '<strong></strong>';
-      h.firstChild.textContent = 'Payment link ready: ' + res.d.ref + ' · ' + money(res.d.currency, res.d.total);
+      var h = document.createElement('h2');
+      h.className = 'card-title';
+      h.textContent = '✓ Payment link ready';
+      box.appendChild(h);
+      h = document.createElement('p');
+      h.className = 'card-hint';
+      h.textContent = res.d.ref + ' · ' + money(res.d.currency, res.d.total) + ' · ' + res.d.client.name;
       box.appendChild(h);
       var links = document.createElement('div');
       box.appendChild(links);
       linkBox(res.d, links);
-      box.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      box.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
       el('billForm').reset();
       lines.textContent = '';
       recalc();
@@ -295,7 +325,7 @@
         cell(tr, '').appendChild(pill(b.status));
         cell(tr, b.name);
         cell(tr, b.title || '', 'hide-sm');
-        cell(tr, money(b.currency, b.total));
+        cell(tr, money(b.currency, b.total), 'num');
         tr.addEventListener('click', function () { toggleDetail(tr, b.ref); });
         body.appendChild(tr);
       });
@@ -320,7 +350,7 @@
         : res.d.mode === 'live' ? 'Live mode: clients pay real money.'
         : 'Sandbox mode: links are for testing only. No real money moves.';
       el('billMode').className = 'bill-mode bill-mode-' + (res.d.payments ? res.d.mode : 'off');
-      if (!lines.children.length) addLine('');
+      if (!lines.querySelector('.bill-line')) recalc();
       loadList();
     }).catch(function () { msg.textContent = 'Could not reach the server.'; });
   }
