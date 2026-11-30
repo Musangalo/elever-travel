@@ -77,7 +77,8 @@
 
 <script>
 (function () {
-  // Quick-add buttons: the services on services.html. Prices are always typed per client.
+  // Quick-add buttons: the services on services.html (read live below; this list is only the
+  // fallback if that page can't be loaded). Prices are always typed per client.
   var SERVICES = [
     'Visa Planning & Consultation', 'Visa Documentation', 'Hotel & Resort Booking', 'Airport Transfers',
     'Flight Ticketing', 'Travel Insurance', 'Uganda Local Tours', 'International Tours',
@@ -148,14 +149,30 @@
     }
   }
 
-  SERVICES.concat(['+ Custom item']).forEach(function (s, i) {
-    var b = document.createElement('button');
-    b.type = 'button';
-    b.className = 'bill-chip' + (i < SERVICES.length ? '' : ' bill-chip-custom');
-    b.textContent = s;
-    b.addEventListener('click', function () { addLine(i < SERVICES.length ? s : ''); });
-    el('presets').appendChild(b);
-  });
+  function drawChips(services) {
+    var box = el('presets');
+    box.textContent = '';
+    services.concat(['+ Custom item']).forEach(function (s, i) {
+      var b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'bill-chip' + (i < services.length ? '' : ' bill-chip-custom');
+      b.textContent = s;
+      b.addEventListener('click', function () { addLine(i < services.length ? s : ''); });
+      box.appendChild(b);
+    });
+  }
+  drawChips(SERVICES);
+  // Keep the buttons in step with the Services page: read every service title from
+  // services.html, so a service added there shows up here with no extra work.
+  fetch('services.html', { cache: 'no-store' })
+    .then(function (r) { return r.ok ? r.text() : ''; })
+    .then(function (html) {
+      var doc = new DOMParser().parseFromString(html, 'text/html');
+      var names = Array.prototype.map.call(doc.querySelectorAll('.service-title'), function (e) { return e.textContent.trim(); })
+        .filter(function (t, i, all) { return t && all.indexOf(t) === i; });
+      if (names.length) drawChips(names);
+    })
+    .catch(function () { /* keep the built-in list */ });
   el('currency').addEventListener('change', recalc);
 
   // ---- sharing a link ------------------------------------------------------------
