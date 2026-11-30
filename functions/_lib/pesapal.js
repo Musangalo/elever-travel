@@ -7,7 +7,7 @@
 //   PESAPAL_ENABLED  "true" turns online checkout on for customers
 //   PESAPAL_BASE     optional override of the API base URL (local testing only)
 // KV binding:
-//   ORDERS           stores every order
+//   ORDERS           stores every shop order and every client bill
 
 const SANDBOX = 'https://cybqa.pesapal.com/pesapalv3';
 const LIVE = 'https://pay.pesapal.com/v3';
@@ -85,6 +85,11 @@ export function submitOrder(env, token, order) {
   return call(env, '/api/Transactions/SubmitOrderRequest', { method: 'POST', token, body: order });
 }
 
+// Stops a payment link from being used. Pesapal only allows this while nobody has paid.
+export function cancelOrder(env, token, trackingId) {
+  return call(env, '/api/Transactions/CancelOrder', { method: 'POST', token, body: { order_tracking_id: trackingId } });
+}
+
 export function getTransactionStatus(env, token, trackingId) {
   return call(env, '/api/Transactions/GetTransactionStatus?orderTrackingId=' + encodeURIComponent(trackingId), {
     token,
@@ -125,26 +130,33 @@ export async function loadOrder(env, ref) {
 }
 
 // Ask Pesapal for the real status (never trust what a browser or an IPN call claims)
-// and update the stored order. Safe to call repeatedly.
-export async function refreshOrder(env, order) {
-  if (!order || !order.trackingId) return order;
+// and update the stored record. Works for shop orders and for client bills: pass the
+// function that saves the record. Safe to call repeatedly.
+export async function refreshPayment(env, record, save) {
+  if (!record || !record.trackingId) return record;
   const token = await getToken(env);
-  const tx = await getTransactionStatus(env, token, order.trackingId);
+  const tx = await getTransactionStatus(env, token, record.trackingId);
   const description = String(tx.payment_status_description || '').toUpperCase();
-  let status = order.status;
+  const currency = record.currency || 'UGX';
+  let status = record.status;
   if (description === 'COMPLETED') {
-    // The amount and currency must match what we asked for.
-    const paidOk = Number(tx.amount) === order.total && String(tx.currency || 'UGX').toUpperCase() === 'UGX';
+    // The amount and currency must match what we asked for (to the cent, for USD bills).
+    const paidOk = Math.abs(Number(tx.amount) - record.total) < 0.005 &&
+      String(tx.currency || currency).toUpperCase() === currency;
     status = paidOk ? 'COMPLETED' : 'AMOUNT_MISMATCH';
   } else if (description === 'FAILED' || description === 'REVERSED') {
     status = description;
   }
-  if (status !== order.status) {
-    order.status = status;
-    order.updatedAt = new Date().toISOString();
-    if (tx.payment_method) order.paymentMethod = tx.payment_method;
-    if (tx.confirmation_code) order.confirmationCode = tx.confirmation_code;
-    await saveOrder(env, order);
+  if (status !== record.status) {
+    record.status = status;
+    record.updatedAt = new Date().toISOString();
+    if (tx.payment_method) record.paymentMethod = tx.payment_method;
+    if (tx.confirmation_code) record.confirmationCode = tx.confirmation_code;
+    await save(env, record);
   }
-  return order;
+  return record;
+}
+
+export function refreshOrder(env, order) {
+  return refreshPayment(env, order, saveOrder);
 }

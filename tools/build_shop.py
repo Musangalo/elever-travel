@@ -5,7 +5,8 @@ Regenerates:
   - one page per product: shop-<slug>.html
   - the shop-*.html entries in sitemap.xml
   - functions/_lib/catalog.js: the price list the payment server checks orders against
-  - order-complete.html (where customers land after paying) and orders.html (staff list),
+  - order-complete.html (where customers land after paying), orders.html (staff list),
+  - bill.html (staff page to bill a travel client) and bill-complete.html (where they land),
     from tools/templates/, in the same site shell
 
 Run from anywhere:  python tools/build_shop.py
@@ -218,6 +219,10 @@ SERVICE_PAGES = [
      'Your Elever Travel Shop order and payment status.', True),
     ('orders.html', 'tools/templates/orders.html', 'Shop Orders | Elever Travel',
      'Staff order list.', True),
+    ('bill.html', 'tools/templates/bill.html', 'Bill a Client | Elever Travel',
+     'Staff page for billing a travel client.', True, True),
+    ('bill-complete.html', 'tools/templates/bill-complete.html', 'Your Payment | Elever Travel',
+     'Your Elever Travel payment status.', True, True),
     ('delivery-returns.html', 'tools/templates/delivery-returns.html', 'Delivery & Returns | Elever Travel Shop',
      'How and when Elever Travel Shop orders are delivered, and our returns and refunds policy.', False, True),
     ('terms.html', 'tools/templates/terms.html', 'Terms & Conditions | Elever Travel Management Limited',
