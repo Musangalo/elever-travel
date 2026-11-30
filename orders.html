@@ -28,7 +28,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
 
 <!-- CSS -->
-<link rel="stylesheet" href="css/style.css?v=57">
+<link rel="stylesheet" href="css/style.css?v=58">
 <link rel="stylesheet" href="css/responsive.css?v=39">
 </head>
 <body>
@@ -193,19 +193,26 @@
    Needs the ADMIN_KEY set in Cloudflare; the key is typed here and kept only for this visit.
    Generated from tools/templates/orders.html by tools/build_shop.py.
    ============================================ -->
-<section class="admin-wrap">
-  <div class="section-eyebrow">Staff only</div>
-  <h1>Shop Orders</h1>
-  <div class="admin-tabs" role="navigation" aria-label="Staff pages"><a href="orders.html" aria-current="page">Shop orders</a><a href="bill.html">Bill a client</a></div>
+<section class="admin-wrap admin-wide">
+  <header class="admin-head">
+    <div>
+      <div class="section-eyebrow">Staff only</div>
+      <h1>Shop Orders</h1>
+      <p class="admin-sub">Orders paid online through the shop. Click an order to see what was bought and who to contact.</p>
+    </div>
+    <div class="admin-tabs" role="navigation" aria-label="Staff pages"><a href="orders.html" aria-current="page">Shop orders</a><a href="bill.html">Bill a client</a></div>
+  </header>
   <div class="admin-key">
     <input type="password" id="adminKey" placeholder="Staff key" autocomplete="off" aria-label="Staff key">
     <button class="btn-primary" type="button" id="loadOrders">Load orders</button>
   </div>
-  <p id="adminMsg" class="section-text"></p>
-  <table class="admin-table" id="adminTable" hidden>
-    <thead><tr><th>Date</th><th>Reference</th><th>Status</th><th>Customer</th><th class="hide-sm">Phone</th><th>Items</th><th>Total</th></tr></thead>
-    <tbody id="adminBody"></tbody>
-  </table>
+  <p id="adminMsg" class="admin-msg"></p>
+  <div class="table-scroll">
+    <table class="admin-table" id="adminTable" hidden>
+      <thead><tr><th>Date</th><th>Reference</th><th>Status</th><th>Customer</th><th class="hide-sm">Phone</th><th>Items</th><th class="num">Total</th></tr></thead>
+      <tbody id="adminBody"></tbody>
+    </table>
+  </div>
 </section>
 
 <script>
@@ -285,7 +292,7 @@
           cell(tr, o.name);
           cell(tr, o.phone, 'hide-sm');
           cell(tr, o.count + ' item' + (o.count === 1 ? '' : 's'));
-          cell(tr, 'UGX ' + Number(o.total).toLocaleString());
+          cell(tr, 'UGX ' + Number(o.total).toLocaleString(), 'num');
           tr.addEventListener('click', function () { toggleDetail(tr, o.ref); });
           body.appendChild(tr);
         });
