@@ -1,0 +1,332 @@
+
+<!-- ============================================
+   BILL A CLIENT -- Elever staff build a custom bill for a trip and get a Pesapal
+   payment link to send the client. Hidden from search engines.
+   Needs the ADMIN_KEY set in Cloudflare (same key as orders.html).
+   Generated from tools/templates/bill.html by tools/build_shop.py.
+   ============================================ -->
+<section class="admin-wrap">
+  <div class="section-eyebrow">Staff only</div>
+  <h1>Bill a Client</h1>
+  <div class="admin-tabs" role="navigation" aria-label="Staff pages"><a href="orders.html">Shop orders</a><a href="bill.html" aria-current="page">Bill a client</a></div>
+  <div class="admin-key">
+    <input type="password" id="adminKey" placeholder="Staff key" autocomplete="off" aria-label="Staff key">
+    <button class="btn-primary" type="button" id="unlock">Open</button>
+  </div>
+  <p id="adminMsg" class="section-text"></p>
+
+  <div id="billArea" hidden>
+    <p class="bill-mode" id="billMode"></p>
+
+    <form class="bill-form" id="billForm" novalidate>
+      <fieldset>
+        <legend>Client</legend>
+        <div class="bill-grid">
+          <label>Full name<input type="text" id="cName" maxlength="80" required></label>
+          <label>Phone (WhatsApp)<input type="tel" id="cPhone" maxlength="20" placeholder="+256 7xx xxx xxx"></label>
+          <label>Email<input type="email" id="cEmail" maxlength="120"></label>
+          <label>Trip / bill title<input type="text" id="bTitle" maxlength="80" placeholder="e.g. Bwindi gorilla trek, 3–6 Dec"></label>
+        </div>
+      </fieldset>
+
+      <fieldset>
+        <legend>What the trip includes</legend>
+        <div class="bill-presets" id="presets"></div>
+        <table class="admin-table bill-lines">
+          <thead><tr><th>Item</th><th class="num">Qty</th><th class="num">Unit price</th><th class="num">Amount</th><th></th></tr></thead>
+          <tbody id="lines"></tbody>
+        </table>
+        <div class="bill-total">
+          <label>Currency
+            <select id="currency"><option value="UGX">UGX</option><option value="USD">USD</option></select>
+          </label>
+          <div>Total <strong id="total">UGX 0</strong></div>
+        </div>
+      </fieldset>
+
+      <p class="bill-error" id="formMsg" role="alert"></p>
+      <button class="btn-primary" type="submit" id="createBtn">Create payment link</button>
+    </form>
+
+    <div class="bill-result" id="result" hidden></div>
+
+    <h2 class="bill-h2">Bills</h2>
+    <p id="listMsg" class="section-text"></p>
+    <table class="admin-table" id="billTable" hidden>
+      <thead><tr><th>Date</th><th>Reference</th><th>Status</th><th>Client</th><th class="hide-sm">Trip</th><th>Total</th></tr></thead>
+      <tbody id="billBody"></tbody>
+    </table>
+  </div>
+</section>
+
+<script>
+(function () {
+  // Quick-add buttons: the services on services.html. Prices are always typed per client.
+  var SERVICES = [
+    'Visa Planning & Consultation', 'Visa Documentation', 'Hotel & Resort Booking', 'Airport Transfers',
+    'Flight Ticketing', 'Travel Insurance', 'Uganda Local Tours', 'International Tours',
+    'Travel Advisory', 'Event & Group Travel'
+  ];
+  var el = function (id) { return document.getElementById(id); };
+  var keyInput = el('adminKey');
+  try { keyInput.value = sessionStorage.getItem('elever_admin_key') || ''; } catch (e) {}
+
+  function money(currency, n) {
+    return currency + ' ' + Number(n || 0).toLocaleString(undefined, { minimumFractionDigits: currency === 'UGX' ? 0 : 2, maximumFractionDigits: currency === 'UGX' ? 0 : 2 });
+  }
+
+  function api(query, body) {
+    var init = { headers: { Authorization: 'Bearer ' + keyInput.value.trim() }, cache: 'no-store' };
+    if (body) { init.method = 'POST'; init.headers['Content-Type'] = 'application/json'; init.body = JSON.stringify(body); }
+    return fetch('/api/admin/bills' + (query || ''), init)
+      .then(function (r) { return r.json().then(function (d) { return { ok: r.ok, status: r.status, d: d }; }); });
+  }
+
+  // ---- building the bill -------------------------------------------------------
+  var lines = el('lines');
+
+  function addLine(name) {
+    var tr = document.createElement('tr');
+    tr.innerHTML = '<td><input type="text" class="l-name" maxlength="100" aria-label="Item"></td>' +
+      '<td class="num"><input type="number" class="l-qty" min="1" max="999" step="1" value="1" aria-label="Quantity"></td>' +
+      '<td class="num"><input type="number" class="l-price" min="0" step="any" inputmode="decimal" aria-label="Unit price"></td>' +
+      '<td class="num l-amount"></td>' +
+      '<td><button type="button" class="bill-x" aria-label="Remove item">×</button></td>';
+    tr.querySelector('.l-name').value = name || '';
+    tr.querySelector('.bill-x').addEventListener('click', function () { tr.remove(); recalc(); });
+    tr.addEventListener('input', recalc);
+    lines.appendChild(tr);
+    recalc();
+    (name ? tr.querySelector('.l-price') : tr.querySelector('.l-name')).focus();
+  }
+
+  function readLines() {
+    return Array.prototype.map.call(lines.querySelectorAll('tr'), function (tr) {
+      return {
+        name: tr.querySelector('.l-name').value.trim(),
+        qty: Number(tr.querySelector('.l-qty').value),
+        unitPrice: Number(tr.querySelector('.l-price').value),
+        row: tr
+      };
+    });
+  }
+
+  function recalc() {
+    var cur = el('currency').value;
+    var total = 0;
+    readLines().forEach(function (l) {
+      var amt = (l.qty > 0 && l.unitPrice > 0) ? l.qty * l.unitPrice : 0;
+      total += amt;
+      l.row.querySelector('.l-amount').textContent = amt ? money(cur, amt) : '–';
+    });
+    el('total').textContent = money(cur, total);
+  }
+
+  SERVICES.concat(['+ Custom item']).forEach(function (s, i) {
+    var b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'bill-chip';
+    b.textContent = s;
+    b.addEventListener('click', function () { addLine(i < SERVICES.length ? s : ''); });
+    el('presets').appendChild(b);
+  });
+  el('currency').addEventListener('change', recalc);
+
+  // ---- sharing a link ------------------------------------------------------------
+  function waNumber(phone) {
+    var d = String(phone || '').replace(/\D/g, '');
+    if (/^0\d{9}$/.test(d)) d = '256' + d.slice(1);   // local Ugandan number
+    return d;
+  }
+
+  function shareText(b) {
+    return 'Hello ' + b.client.name.split(' ')[0] + ', here is your Elever Travel payment link' +
+      (b.title ? ' for ' + b.title : '') + ' (' + money(b.currency, b.total) + '). ' +
+      'You can pay by Visa/Mastercard or Mobile Money: ' + b.payUrl;
+  }
+
+  function linkBox(b, box) {
+    box.textContent = '';
+    if (!b.payUrl) return;
+    var row = document.createElement('div');
+    row.className = 'bill-link';
+    var input = document.createElement('input');
+    input.type = 'text'; input.readOnly = true; input.value = b.payUrl; input.setAttribute('aria-label', 'Payment link');
+    input.addEventListener('focus', function () { input.select(); });
+    row.appendChild(input);
+    box.appendChild(row);
+
+    var acts = document.createElement('div');
+    acts.className = 'bill-actions';
+    var copy = document.createElement('button');
+    copy.type = 'button'; copy.className = 'btn-outline'; copy.textContent = 'Copy link';
+    copy.addEventListener('click', function () {
+      var done = function () { copy.textContent = 'Copied'; setTimeout(function () { copy.textContent = 'Copy link'; }, 1500); };
+      if (navigator.clipboard) navigator.clipboard.writeText(b.payUrl).then(done, function () { input.select(); });
+      else { input.select(); try { document.execCommand('copy'); done(); } catch (e) {} }
+    });
+    acts.appendChild(copy);
+    var wa = document.createElement('a');
+    wa.className = 'btn-outline'; wa.target = '_blank'; wa.rel = 'noopener'; wa.textContent = 'Send on WhatsApp';
+    wa.href = 'https://wa.me/' + waNumber(b.client.phone) + '?text=' + encodeURIComponent(shareText(b));
+    acts.appendChild(wa);
+    if (b.client.email) {
+      var mail = document.createElement('a');
+      mail.className = 'btn-outline'; mail.textContent = 'Send by email';
+      mail.href = 'mailto:' + encodeURIComponent(b.client.email) +
+        '?subject=' + encodeURIComponent('Your Elever Travel payment link' + (b.title ? ': ' + b.title : '')) +
+        '&body=' + encodeURIComponent(shareText(b));
+      acts.appendChild(mail);
+    }
+    box.appendChild(acts);
+  }
+
+  el('billForm').addEventListener('submit', function (e) {
+    e.preventDefault();
+    var msg = el('formMsg');
+    var items = readLines().filter(function (l) { return l.name || l.unitPrice; });
+    if (!items.length) { msg.textContent = 'Add at least one item.'; return; }
+    var btn = el('createBtn');
+    btn.disabled = true; msg.textContent = 'Asking Pesapal for a payment link…';
+    api('', {
+      client: { name: el('cName').value, phone: el('cPhone').value, email: el('cEmail').value },
+      title: el('bTitle').value,
+      currency: el('currency').value,
+      items: items.map(function (l) { return { name: l.name, qty: l.qty, unitPrice: l.unitPrice }; })
+    }).then(function (res) {
+      btn.disabled = false;
+      if (!res.ok) { msg.textContent = res.d.error + (res.d.detail ? ' (' + res.d.detail + ')' : ''); return; }
+      msg.textContent = '';
+      var box = el('result');
+      box.hidden = false;
+      box.textContent = '';
+      var h = document.createElement('p');
+      h.innerHTML = '<strong></strong>';
+      h.firstChild.textContent = 'Payment link ready: ' + res.d.ref + ' · ' + money(res.d.currency, res.d.total);
+      box.appendChild(h);
+      var links = document.createElement('div');
+      box.appendChild(links);
+      linkBox(res.d, links);
+      box.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      el('billForm').reset();
+      lines.textContent = '';
+      recalc();
+      loadList();
+    }).catch(function () { btn.disabled = false; msg.textContent = 'Could not reach the server.'; });
+  });
+
+  // ---- list of bills ---------------------------------------------------------------
+  function cell(row, text, cls) {
+    var td = document.createElement('td');
+    if (cls) td.className = cls;
+    td.textContent = text;
+    row.appendChild(td);
+    return td;
+  }
+
+  function pill(status) {
+    var s = document.createElement('span');
+    s.className = 'status-pill status-' + status;
+    s.textContent = status;
+    return s;
+  }
+
+  function detail(b, td, row) {
+    td.textContent = '';
+    var pre = document.createElement('pre');
+    var t = ['Bill ' + b.ref + ' — ' + b.status + (b.title ? ' — ' + b.title : ''), ''];
+    b.items.forEach(function (i) { t.push(i.qty + ' × ' + i.name + ' — ' + money(b.currency, i.unitPrice * i.qty)); });
+    t.push('', 'Total: ' + money(b.currency, b.total), '', 'Client: ' + b.client.name);
+    if (b.client.phone) t.push('Phone: ' + b.client.phone);
+    if (b.client.email) t.push('Email: ' + b.client.email);
+    t.push('', 'Created: ' + new Date(b.createdAt).toLocaleString());
+    if (b.paymentMethod) t.push('Paid by: ' + b.paymentMethod);
+    if (b.confirmationCode) t.push('Confirmation code: ' + b.confirmationCode);
+    if (b.checkError) t.push('', b.checkError);
+    pre.textContent = t.join('\n');
+    td.appendChild(pre);
+    if (b.status === 'PENDING') {
+      var links = document.createElement('div');
+      td.appendChild(links);
+      linkBox(b, links);
+      var cancel = document.createElement('button');
+      cancel.type = 'button'; cancel.className = 'bill-cancel'; cancel.textContent = 'Cancel this bill';
+      cancel.addEventListener('click', function () {
+        if (!window.confirm('Cancel bill ' + b.ref + '? The client will no longer be able to pay with this link.')) return;
+        cancel.disabled = true; cancel.textContent = 'Cancelling…';
+        api('', { action: 'cancel', ref: b.ref }).then(function (res) {
+          if (!res.ok) { cancel.disabled = false; cancel.textContent = res.d.error; }
+          loadList();
+        });
+      });
+      td.appendChild(cancel);
+    }
+    // keep the row's status in step with what Pesapal just said
+    var st = row.children[2];
+    st.textContent = '';
+    st.appendChild(pill(b.status));
+  }
+
+  function toggleDetail(row, ref) {
+    var next = row.nextSibling;
+    if (next && next.className === 'admin-detail') { next.remove(); return; }
+    var tr = document.createElement('tr');
+    tr.className = 'admin-detail';
+    var td = document.createElement('td');
+    td.colSpan = 6;
+    td.textContent = 'Checking with Pesapal…';
+    tr.appendChild(td);
+    row.after(tr);
+    api('?ref=' + encodeURIComponent(ref))
+      .then(function (res) { if (res.ok) detail(res.d, td, row); else td.textContent = res.d.error; })
+      .catch(function () { td.textContent = 'Could not load this bill.'; });
+  }
+
+  function loadList() {
+    var msg = el('listMsg');
+    return api().then(function (res) {
+      var body = el('billBody');
+      body.textContent = '';
+      res.d.bills.forEach(function (b) {
+        var tr = document.createElement('tr');
+        tr.className = 'admin-row';
+        cell(tr, new Date(b.createdAt).toLocaleString());
+        cell(tr, b.ref);
+        cell(tr, '').appendChild(pill(b.status));
+        cell(tr, b.name);
+        cell(tr, b.title || '', 'hide-sm');
+        cell(tr, money(b.currency, b.total));
+        tr.addEventListener('click', function () { toggleDetail(tr, b.ref); });
+        body.appendChild(tr);
+      });
+      msg.textContent = res.d.bills.length ? 'Click a bill to check its payment, copy its link again or cancel it.' : 'No bills yet.';
+      el('billTable').hidden = res.d.bills.length === 0;
+      return res;
+    });
+  }
+
+  function unlock() {
+    var msg = el('adminMsg');
+    msg.textContent = 'Loading…';
+    api().then(function (res) {
+      if (res.status === 401) { msg.textContent = 'That key is not right.'; return; }
+      if (!res.ok) { msg.textContent = 'Billing is not set up yet.'; return; }
+      try { sessionStorage.setItem('elever_admin_key', keyInput.value.trim()); } catch (e) {}
+      msg.textContent = '';
+      document.querySelector('.admin-key').hidden = true;
+      el('billArea').hidden = false;
+      el('billMode').textContent = !res.d.payments
+        ? 'Pesapal keys are not set up yet, so payment links cannot be made.'
+        : res.d.mode === 'live' ? 'Live mode: clients pay real money.'
+        : 'Sandbox mode: links are for testing only. No real money moves.';
+      el('billMode').className = 'bill-mode bill-mode-' + (res.d.payments ? res.d.mode : 'off');
+      if (!lines.children.length) addLine('');
+      loadList();
+    }).catch(function () { msg.textContent = 'Could not reach the server.'; });
+  }
+
+  el('unlock').addEventListener('click', unlock);
+  keyInput.addEventListener('keydown', function (e) { if (e.key === 'Enter') unlock(); });
+  if (keyInput.value) unlock(); else el('adminMsg').textContent = 'Enter the staff key to bill a client.';
+})();
+</script>

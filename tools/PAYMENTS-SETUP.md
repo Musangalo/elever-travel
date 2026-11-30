@@ -15,6 +15,8 @@ customers send their order on WhatsApp. Nothing here changes the live shop until
 | `/api/order-status` | `functions/api/order-status.js` | Feeds the "thank you" page |
 | `order-complete.html` | generated | Where the customer lands after paying |
 | `orders.html` + `/api/admin/orders` | generated + `functions/api/admin/orders.js` | Staff list of orders (hidden from search engines, needs a staff key) |
+| Bill a client | `bill.html` + `functions/api/admin/bills.js` + `functions/_lib/bills.js` | Staff build a custom bill for a trip and get a Pesapal payment link to send the client |
+| Client's result page | `bill-complete.html` + `functions/api/bill-status.js` | Where a travel client lands after paying a bill |
 | Price list | `functions/_lib/catalog.js` | Generated from `tools/shop-products.json`; the server prices every order from this |
 
 After changing products, run `python tools/build_shop.py` — it rebuilds the shop, the product
@@ -59,6 +61,25 @@ at the bottom left says so; the staff key for `orders.html` locally is `dev-admi
 
 Open `https://elevertravel.com/orders.html`, type the `ADMIN_KEY`, and click an order to see
 what was bought and who to contact. Pesapal's own dashboard also lists every payment.
+
+## Billing a travel client (bill.html)
+
+Every trip is priced differently, so staff build the bill by hand:
+
+1. Open `https://elevertravel.com/bill.html` (or the "Bill a client" tab on `orders.html`) and type the `ADMIN_KEY`.
+2. Enter the client's name and phone and/or email (Pesapal needs at least one), and an optional trip title.
+3. Click the services the trip includes (or "+ Custom item"), then type the quantity and price for each. Choose UGX or USD.
+4. Click **Create payment link**. Copy the link, or use **Send on WhatsApp** / **Send by email**.
+5. The client opens the link and pays on Pesapal's page (Visa/Mastercard, MTN, Airtel). The bill turns
+   COMPLETED in the Bills list on its own (Pesapal's IPN), and clicking a bill re-checks with Pesapal.
+6. A wrong bill can be cancelled from the list while it is unpaid; its link then stops working.
+
+Notes:
+- Billing works whenever the Pesapal keys and `ORDERS` are set. It does **not** need `PESAPAL_ENABLED`
+  (that switch only controls the shop's Pay button), so bills can be tested in sandbox while the shop stays WhatsApp-only.
+- The page shows whether it is in sandbox or live mode. Sandbox links take test cards only.
+- USD bills need USD enabled on the Elever Pesapal merchant account; otherwise bill in UGX.
+- Unpaid bills are forgotten after 90 days; paid bills are kept.
 
 ## Safety notes
 

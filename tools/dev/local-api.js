@@ -93,6 +93,13 @@
         status: '200'
       });
     }
+    if (path.endsWith('/api/Transactions/CancelOrder') && method === 'POST') {
+      var ctx = readTx(body.order_tracking_id);
+      if (!ctx || ctx.status !== 'INVALID') return reply({ error: { code: 'cannot_cancel', message: 'Order cannot be cancelled' }, status: '400' }, 400);
+      ctx.status = 'CANCELLED';
+      writeTx(body.order_tracking_id, ctx);
+      return reply({ message: 'Order successfully cancelled', status: '200' });
+    }
     if (path.endsWith('/api/Transactions/GetTransactionStatus') && method === 'GET') {
       var tx = readTx(url.searchParams.get('orderTrackingId'));
       if (!tx) return reply({ error: { code: 'not_found' }, status: '404' }, 404);
@@ -122,7 +129,9 @@
     '/api/checkout': '/functions/api/checkout.js',
     '/api/ipn': '/functions/api/ipn.js',
     '/api/order-status': '/functions/api/order-status.js',
-    '/api/admin/orders': '/functions/api/admin/orders.js'
+    '/api/admin/orders': '/functions/api/admin/orders.js',
+    '/api/admin/bills': '/functions/api/admin/bills.js',
+    '/api/bill-status': '/functions/api/bill-status.js'
   };
 
   async function runFunction(url, init) {
@@ -149,7 +158,7 @@
     bar.style.cssText = 'position:fixed;left:0;bottom:0;z-index:99999;background:#222;color:#fff;font:12px/1.4 sans-serif;padding:6px 10px;border-top-right-radius:6px;opacity:.92';
     bar.innerHTML = 'LOCAL TEST — payments are simulated. Online payments: <b>' + (online() ? 'ON' : 'OFF') +
       '</b> · <a href="#" style="color:#F5B942" id="devToggle">turn ' + (online() ? 'off' : 'on') + '</a>' +
-      ' · staff key for orders.html: <b>dev-admin</b>';
+      ' · staff key for orders.html and bill.html: <b>dev-admin</b>';
     document.body.appendChild(bar);
     document.getElementById('devToggle').addEventListener('click', function (e) {
       e.preventDefault();

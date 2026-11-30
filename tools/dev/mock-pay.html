@@ -26,13 +26,14 @@
   <div class="desc" id="desc"></div>
   <button class="pay" id="approve">Approve payment (pretend MTN Mobile Money)</button>
   <button class="no" id="decline">Decline payment</button>
-  <a href="#" id="leave">Cancel and go back to the shop</a>
+  <a href="#" id="leave">Cancel and go back</a>
 </div>
 <script>
 (function () {
   var id = new URLSearchParams(location.search).get('id');
   var tx = window.__devPesapal.read(id);
   if (!tx) { document.querySelector('.card').textContent = 'Unknown test payment.'; return; }
+  if (tx.status === 'CANCELLED') { document.querySelector('.card').textContent = 'This payment link was cancelled by the merchant.'; return; }
 
   document.getElementById('amount').textContent = tx.order.currency + ' ' + Number(tx.order.amount).toLocaleString();
   document.getElementById('desc').textContent = tx.order.description;

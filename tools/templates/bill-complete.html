@@ -1,0 +1,134 @@
+
+<!-- ============================================
+   BILL RESULT PAGE -- where Pesapal sends a travel client after paying a bill
+   that Elever staff made on bill.html.
+   Generated from tools/templates/bill-complete.html by tools/build_shop.py.
+   It never trusts the address bar: it asks /api/bill-status, which checks with Pesapal.
+   ============================================ -->
+<section class="order-box" id="orderBox">
+  <div class="order-status-icon" id="osIcon" aria-hidden="true">…</div>
+  <div class="section-eyebrow">Your Payment</div>
+  <h1 id="osTitle">Checking your payment…</h1>
+  <p id="osText">One moment while we confirm your payment.</p>
+  <ul class="order-lines" id="osLines" hidden></ul>
+  <p class="order-ref" id="osRef"></p>
+  <div class="order-actions" id="osActions"></div>
+</section>
+
+<script>
+(function () {
+  var WHATSAPP = '256740748155';
+  var params = new URLSearchParams(location.search);
+  var ref = params.get('OrderMerchantReference') || params.get('ref') || '';
+  var el = function (id) { return document.getElementById(id); };
+
+  function money(currency, n) {
+    var dp = currency === 'UGX' ? 0 : 2;
+    return currency + ' ' + Number(n).toLocaleString(undefined, { minimumFractionDigits: dp, maximumFractionDigits: dp });
+  }
+
+  function actions(list) {
+    var box = el('osActions');
+    box.textContent = '';
+    list.forEach(function (a) {
+      var link = document.createElement('a');
+      link.href = a.href;
+      link.textContent = a.label;
+      link.className = a.primary ? 'btn-primary' : 'btn-outline';
+      if (a.external) { link.target = '_blank'; link.rel = 'noopener'; }
+      box.appendChild(link);
+    });
+  }
+
+  function whatsappHelp(extra) {
+    var msg = 'Hello Elever Travel, I need help with my payment ' + ref + '. ' + (extra || '');
+    return { label: 'Chat with us on WhatsApp', href: 'https://wa.me/' + WHATSAPP + '?text=' + encodeURIComponent(msg), external: true, primary: true };
+  }
+
+  function show(bill, finalState) {
+    el('osRef').textContent = 'Payment reference: ' + bill.ref;
+    var lines = el('osLines');
+    lines.textContent = '';
+    if (bill.title) {
+      var head = document.createElement('li');
+      var t = document.createElement('strong'); t.textContent = bill.title;
+      head.appendChild(t);
+      lines.appendChild(head);
+    }
+    bill.items.forEach(function (i) {
+      var li = document.createElement('li');
+      var left = document.createElement('span');
+      left.textContent = (i.qty > 1 ? i.qty + ' × ' : '') + i.name;
+      li.appendChild(left);
+      lines.appendChild(li);
+    });
+    var total = document.createElement('li');
+    var a = document.createElement('strong'); a.textContent = 'Total';
+    var b = document.createElement('strong'); b.textContent = money(bill.currency, bill.total);
+    total.appendChild(a); total.appendChild(b);
+    lines.appendChild(total);
+    lines.hidden = false;
+
+    if (bill.status === 'COMPLETED') {
+      el('osIcon').textContent = '✓';
+      el('osTitle').textContent = 'Thank you! Payment received';
+      el('osText').textContent = 'We have received your payment. Our team will be in touch with the next steps for your trip.';
+      actions([{ label: 'Back to Elever Travel', href: 'index.html', primary: true }]);
+    } else if (bill.status === 'CANCELLED') {
+      el('osIcon').textContent = '!';
+      el('osTitle').textContent = 'This payment link is no longer active';
+      el('osText').textContent = 'Please contact us for an up-to-date payment link.';
+      actions([whatsappHelp('My payment link is no longer active.')]);
+    } else if (bill.status === 'FAILED' || bill.status === 'REVERSED') {
+      el('osIcon').textContent = '!';
+      el('osTitle').textContent = 'Payment was not completed';
+      el('osText').textContent = 'No money was taken. You can open the payment link we sent you again to retry, or chat with us.';
+      actions([whatsappHelp('My payment did not go through.')]);
+    } else if (bill.status === 'AMOUNT_MISMATCH') {
+      el('osIcon').textContent = '!';
+      el('osTitle').textContent = 'We need to check your payment';
+      el('osText').textContent = 'The amount received did not match your bill. Please contact us and we will sort it out quickly.';
+      actions([whatsappHelp('The amount did not match.')]);
+    } else if (finalState) {
+      el('osIcon').textContent = '…';
+      el('osTitle').textContent = 'Your payment is still being confirmed';
+      el('osText').textContent = 'Card and Mobile Money payments can take a minute. If you have already approved the payment, there is nothing more to do: we will confirm it shortly.';
+      actions([whatsappHelp('My payment is still pending.')]);
+    } else if (!params.get('OrderTrackingId')) {
+      // Came back with "cancel" on Pesapal's page, without paying
+      el('osIcon').textContent = '…';
+      el('osTitle').textContent = 'Not paid yet';
+      el('osText').textContent = 'Your bill is still open. Use the payment link we sent you whenever you are ready.';
+      actions([whatsappHelp()]);
+    }
+  }
+
+  function problem(title, text) {
+    el('osIcon').textContent = '!';
+    el('osTitle').textContent = title;
+    el('osText').textContent = text;
+    actions([whatsappHelp()]);
+  }
+
+  if (!ref) { problem('We could not find your payment', 'This page is where you return after paying. Please check with us on WhatsApp.'); return; }
+
+  var tries = 0;
+  var returned = Boolean(params.get('OrderTrackingId'));
+  function check() {
+    tries++;
+    fetch('/api/bill-status?ref=' + encodeURIComponent(ref), { cache: 'no-store' })
+      .then(function (r) { return r.json().then(function (d) { return { ok: r.ok, d: d }; }); })
+      .then(function (res) {
+        if (!res.ok) { problem('We could not find your payment', 'Please check with us on WhatsApp and quote your reference: ' + ref); return; }
+        var done = res.d.status !== 'PENDING';
+        show(res.d, tries >= 8);
+        if (!done && returned && tries < 8) setTimeout(check, 4000);
+      })
+      .catch(function () {
+        if (tries < 4) setTimeout(check, 4000);
+        else problem('We could not check your payment', 'Please check with us on WhatsApp and quote your reference: ' + ref);
+      });
+  }
+  check();
+})();
+</script>
