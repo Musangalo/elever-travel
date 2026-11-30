@@ -28,7 +28,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
 
 <!-- CSS -->
-<link rel="stylesheet" href="css/style.css?v=58">
+<link rel="stylesheet" href="css/style.css?v=60">
 <link rel="stylesheet" href="css/responsive.css?v=39">
 </head>
 <body>
@@ -244,8 +244,8 @@
           </label>
           <div class="bill-total"><span>Total to pay</span><strong id="total">UGX 0</strong></div>
           <p class="bill-error" id="formMsg" role="alert"></p>
-          <button class="btn-primary bill-create" type="submit" id="createBtn">Create payment link</button>
-          <p class="card-hint">The client pays on Pesapal's secure page. This bill turns <b>Completed</b> here by itself once they pay.</p>
+          <button class="btn-primary bill-create" type="submit" id="createBtn">Create invoice &amp; payment link</button>
+          <p class="card-hint">The client gets an invoice page listing every item, with a Pay button (Pesapal: card or Mobile Money). It becomes their receipt, and this bill turns <b>Completed</b> here by itself once they pay.</p>
         </div>
         <div class="admin-card bill-result" id="result" hidden></div>
       </aside>
@@ -266,7 +266,8 @@
 
 <script>
 (function () {
-  // Quick-add buttons: the services on services.html. Prices are always typed per client.
+  // Quick-add buttons: the services on services.html (read live below; this list is only the
+  // fallback if that page can't be loaded). Prices are always typed per client.
   var SERVICES = [
     'Visa Planning & Consultation', 'Visa Documentation', 'Hotel & Resort Booking', 'Airport Transfers',
     'Flight Ticketing', 'Travel Insurance', 'Uganda Local Tours', 'International Tours',
@@ -337,63 +338,123 @@
     }
   }
 
-  SERVICES.concat(['+ Custom item']).forEach(function (s, i) {
-    var b = document.createElement('button');
-    b.type = 'button';
-    b.className = 'bill-chip' + (i < SERVICES.length ? '' : ' bill-chip-custom');
-    b.textContent = s;
-    b.addEventListener('click', function () { addLine(i < SERVICES.length ? s : ''); });
-    el('presets').appendChild(b);
-  });
+  function drawChips(services) {
+    var box = el('presets');
+    box.textContent = '';
+    services.concat(['+ Custom item']).forEach(function (s, i) {
+      var b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'bill-chip' + (i < services.length ? '' : ' bill-chip-custom');
+      b.textContent = s;
+      b.addEventListener('click', function () { addLine(i < services.length ? s : ''); });
+      box.appendChild(b);
+    });
+  }
+  drawChips(SERVICES);
+  // Keep the buttons in step with the Services page: read every service title from
+  // services.html, so a service added there shows up here with no extra work.
+  fetch('services.html', { cache: 'no-store' })
+    .then(function (r) { return r.ok ? r.text() : ''; })
+    .then(function (html) {
+      var doc = new DOMParser().parseFromString(html, 'text/html');
+      var names = Array.prototype.map.call(doc.querySelectorAll('.service-title'), function (e) { return e.textContent.trim(); })
+        .filter(function (t, i, all) { return t && all.indexOf(t) === i; });
+      if (names.length) drawChips(names);
+    })
+    .catch(function () { /* keep the built-in list */ });
   el('currency').addEventListener('change', recalc);
 
   // ---- sharing a link ------------------------------------------------------------
   function waNumber(phone) {
     var d = String(phone || '').replace(/\D/g, '');
-    if (/^0\d{9}$/.test(d)) d = '256' + d.slice(1);   // local Ugandan number
-    return d;
+    if (/^0\d{9}$/.test(d)) d = '256' + d.slice(1);    // 0772 123 456 -> 256772123456
+    else if (/^7\d{8}$/.test(d)) d = '256' + d;        // 772 123 456 -> 256772123456
+    return d.length >= 10 ? d : '';
+  }
+
+  var isPhone = /Android|iPhone|iPad|iPod/i.test(navigator.userAgent);
+
+  // Opens the client's own chat with the message already typed: the WhatsApp app on a
+  // phone, WhatsApp Web on a computer. Only "Send" is left to press.
+  function whatsappUrl(number, text) {
+    var t = encodeURIComponent(text);
+    return isPhone ? 'https://wa.me/' + number + '?text=' + t
+      : 'https://web.whatsapp.com/send?phone=' + number + '&text=' + t;
+  }
+
+  // The client gets their invoice page (what was billed + a Pay button), not the bare Pesapal link.
+  function invoiceUrl(b) {
+    return b.key ? location.origin + '/invoice.html?ref=' + encodeURIComponent(b.ref) + '&k=' + b.key : b.payUrl;
   }
 
   function shareText(b) {
-    return 'Hello ' + b.client.name.split(' ')[0] + ', here is your Elever Travel payment link' +
-      (b.title ? ' for ' + b.title : '') + ' (' + money(b.currency, b.total) + '). ' +
-      'You can pay by Visa/Mastercard or Mobile Money: ' + b.payUrl;
+    var lines = b.items.map(function (i) { return '• ' + (i.qty > 1 ? i.qty + ' × ' : '') + i.name + ': ' + money(b.currency, i.unitPrice * i.qty); });
+    return 'Hello ' + b.client.name.split(' ')[0] + ', here is your Elever Travel invoice' + (b.title ? ' for ' + b.title : '') + ':\n\n' +
+      lines.join('\n') + '\n\nTotal: ' + money(b.currency, b.total) + '\n\n' +
+      'See the details and pay securely by Visa/Mastercard or Mobile Money here:\n' + invoiceUrl(b) + '\n\nThank you!';
+  }
+
+  function sendButton(label, sub, href, primary) {
+    var a = document.createElement('a');
+    a.className = (primary ? 'btn-primary' : 'btn-outline') + ' bill-send';
+    a.href = href; a.target = '_blank'; a.rel = 'noopener';
+    var main = document.createElement('span'); main.textContent = label;
+    var small = document.createElement('small'); small.textContent = sub;
+    a.appendChild(main); a.appendChild(small);
+    return a;
   }
 
   function linkBox(b, box) {
     box.textContent = '';
     if (!b.payUrl) return;
+    var first = b.client.name.split(' ')[0];
+    var subject = 'Your Elever Travel invoice' + (b.title ? ': ' + b.title : '') + ' (' + b.ref + ')';
+    var number = waNumber(b.client.phone);
+
+    var sends = document.createElement('div');
+    sends.className = 'bill-sends';
+    if (number) sends.appendChild(sendButton('Send to ' + first + ' on WhatsApp', '+' + number, whatsappUrl(number, shareText(b)), true));
+    if (b.client.email) {
+      sends.appendChild(sendButton('Email ' + first, b.client.email,
+        'mailto:' + b.client.email + '?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(shareText(b)), !number));
+      var gm = document.createElement('a');
+      gm.className = 'bill-alt'; gm.target = '_blank'; gm.rel = 'noopener';
+      gm.textContent = 'Email app not opening? Send from Gmail instead';
+      gm.href = 'https://mail.google.com/mail/?view=cm&fs=1&to=' + encodeURIComponent(b.client.email) +
+        '&su=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(shareText(b));
+      sends.appendChild(gm);
+    }
+    if (!number && !b.client.email) {
+      var none = document.createElement('p');
+      none.className = 'card-hint';
+      none.textContent = 'No phone or email was entered, so copy the link below and send it yourself.';
+      sends.appendChild(none);
+    }
+    box.appendChild(sends);
+
     var row = document.createElement('div');
     row.className = 'bill-link';
     var input = document.createElement('input');
-    input.type = 'text'; input.readOnly = true; input.defaultValue = b.payUrl; // survives the form reset input.setAttribute('aria-label', 'Payment link');
+    input.type = 'text'; input.readOnly = true;
+    input.defaultValue = invoiceUrl(b);   // defaultValue survives the form reset
+    input.setAttribute('aria-label', 'Invoice link');
     input.addEventListener('focus', function () { input.select(); });
     row.appendChild(input);
-    box.appendChild(row);
-
-    var acts = document.createElement('div');
-    acts.className = 'bill-actions';
     var copy = document.createElement('button');
-    copy.type = 'button'; copy.className = 'btn-outline'; copy.textContent = 'Copy link';
+    copy.type = 'button'; copy.className = 'btn-outline'; copy.textContent = 'Copy';
     copy.addEventListener('click', function () {
-      var done = function () { copy.textContent = 'Copied'; setTimeout(function () { copy.textContent = 'Copy link'; }, 1500); };
-      if (navigator.clipboard) navigator.clipboard.writeText(b.payUrl).then(done, function () { input.select(); });
+      var done = function () { copy.textContent = 'Copied'; setTimeout(function () { copy.textContent = 'Copy'; }, 1500); };
+      if (navigator.clipboard) navigator.clipboard.writeText(invoiceUrl(b)).then(done, function () { input.select(); });
       else { input.select(); try { document.execCommand('copy'); done(); } catch (e) {} }
     });
-    acts.appendChild(copy);
-    var wa = document.createElement('a');
-    wa.className = 'btn-outline'; wa.target = '_blank'; wa.rel = 'noopener'; wa.textContent = 'Send on WhatsApp';
-    wa.href = 'https://wa.me/' + waNumber(b.client.phone) + '?text=' + encodeURIComponent(shareText(b));
-    acts.appendChild(wa);
-    if (b.client.email) {
-      var mail = document.createElement('a');
-      mail.className = 'btn-outline'; mail.textContent = 'Send by email';
-      mail.href = 'mailto:' + encodeURIComponent(b.client.email) +
-        '?subject=' + encodeURIComponent('Your Elever Travel payment link' + (b.title ? ': ' + b.title : '')) +
-        '&body=' + encodeURIComponent(shareText(b));
-      acts.appendChild(mail);
+    row.appendChild(copy);
+    box.appendChild(row);
+    if (b.key) {
+      var view = document.createElement('a');
+      view.className = 'bill-alt'; view.target = '_blank'; view.rel = 'noopener';
+      view.href = invoiceUrl(b); view.textContent = 'View invoice (what the client sees)';
+      box.appendChild(view);
     }
-    box.appendChild(acts);
   }
 
   el('billForm').addEventListener('submit', function (e) {
@@ -417,7 +478,7 @@
       box.textContent = '';
       var h = document.createElement('h2');
       h.className = 'card-title';
-      h.textContent = '✓ Payment link ready';
+      h.textContent = '✓ Invoice ready to send';
       box.appendChild(h);
       h = document.createElement('p');
       h.className = 'card-hint';
@@ -464,6 +525,12 @@
     if (b.checkError) t.push('', b.checkError);
     pre.textContent = t.join('\n');
     td.appendChild(pre);
+    if (b.key && b.status !== 'PENDING') {
+      var inv = document.createElement('a');
+      inv.className = 'bill-alt bill-view'; inv.target = '_blank'; inv.rel = 'noopener';
+      inv.href = invoiceUrl(b); inv.textContent = b.status === 'COMPLETED' ? 'View receipt' : 'View invoice';
+      td.appendChild(inv);
+    }
     if (b.status === 'PENDING') {
       var links = document.createElement('div');
       td.appendChild(links);

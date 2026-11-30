@@ -131,7 +131,8 @@
     '/api/order-status': '/functions/api/order-status.js',
     '/api/admin/orders': '/functions/api/admin/orders.js',
     '/api/admin/bills': '/functions/api/admin/bills.js',
-    '/api/bill-status': '/functions/api/bill-status.js'
+    '/api/bill-status': '/functions/api/bill-status.js',
+    '/api/invoice': '/functions/api/invoice.js'
   };
 
   async function runFunction(url, init) {

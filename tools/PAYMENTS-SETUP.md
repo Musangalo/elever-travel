@@ -16,6 +16,7 @@ customers send their order on WhatsApp. Nothing here changes the live shop until
 | `order-complete.html` | generated | Where the customer lands after paying |
 | `orders.html` + `/api/admin/orders` | generated + `functions/api/admin/orders.js` | Staff list of orders (hidden from search engines, needs a staff key) |
 | Bill a client | `bill.html` + `functions/api/admin/bills.js` + `functions/_lib/bills.js` | Staff build a custom bill for a trip and get a Pesapal payment link to send the client |
+| Client's invoice | `invoice.html` + `functions/api/invoice.js` | Branded invoice the client receives: every item, total, Pay button; becomes their receipt once paid. Needs the secret `k` in the link |
 | Client's result page | `bill-complete.html` + `functions/api/bill-status.js` | Where a travel client lands after paying a bill |
 | Price list | `functions/_lib/catalog.js` | Generated from `tools/shop-products.json`; the server prices every order from this |
 
@@ -69,8 +70,10 @@ Every trip is priced differently, so staff build the bill by hand:
 1. Open `https://elevertravel.com/bill.html` (or the "Bill a client" tab on `orders.html`) and type the `ADMIN_KEY`.
 2. Enter the client's name and phone and/or email (Pesapal needs at least one), and an optional trip title.
 3. Click the services the trip includes (or "+ Custom item"), then type the quantity and price for each. Choose UGX or USD.
-4. Click **Create payment link**. Copy the link, or use **Send on WhatsApp** / **Send by email**.
-5. The client opens the link and pays on Pesapal's page (Visa/Mastercard, MTN, Airtel). The bill turns
+4. Click **Create invoice & payment link**, then **Send to <client> on WhatsApp** or **Email <client>**: the
+   message (with an item summary) and the client's invoice link are already filled in. Or copy the invoice link.
+5. The client opens their invoice (`invoice.html`), sees every item and the total, and taps **Pay**, which opens
+   Pesapal's page (Visa/Mastercard, MTN, Airtel). Afterwards the same invoice link shows a paid receipt. The bill turns
    COMPLETED in the Bills list on its own (Pesapal's IPN), and clicking a bill re-checks with Pesapal.
 6. A wrong bill can be cancelled from the list while it is unpaid; its link then stops working.
 

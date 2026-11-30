@@ -10,7 +10,7 @@
 // so the bill is trusted as typed. The client only ever sees Pesapal's page.
 import { json, isConfigured, getToken, getIpnId, submitOrder, cancelOrder } from '../../_lib/pesapal.js';
 import { denyUnlessAdmin } from '../../_lib/admin.js';
-import { CURRENCIES, newBillRef, saveBill, loadBill, refreshBill } from '../../_lib/bills.js';
+import { CURRENCIES, newBillRef, newBillKey, saveBill, loadBill, refreshBill } from '../../_lib/bills.js';
 
 const MAX_LINES = 40;
 const MAX_QTY = 999;
@@ -105,6 +105,7 @@ export async function onRequestPost({ request, env }) {
   const bill = {
     ref,
     status: 'PENDING',
+    key: newBillKey(),
     ...parsed.bill,
     createdAt: new Date().toISOString(),
   };

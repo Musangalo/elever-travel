@@ -12,6 +12,23 @@ export function billKey(ref) { return 'bill:' + ref; }
 
 export function isBillRef(ref) { return /^BILL-/.test(ref || ''); }
 
+// Secret part of the client's invoice link (invoice.html?ref=...&k=...), so nobody can
+// read a bill by guessing its reference.
+export function newBillKey() {
+  const bytes = new Uint8Array(16);
+  crypto.getRandomValues(bytes);
+  return Array.from(bytes, (b) => b.toString(16).padStart(2, '0')).join('');
+}
+
+export function keyMatches(bill, key) {
+  const a = String((bill && bill.key) || '');
+  const b = String(key || '');
+  if (!a || a.length !== b.length) return false;
+  let diff = 0;
+  for (let i = 0; i < a.length; i++) diff |= a.charCodeAt(i) ^ b.charCodeAt(i);
+  return diff === 0;
+}
+
 export function newBillRef() {
   return 'BILL-' + Date.now().toString(36).toUpperCase() + '-' + Math.random().toString(36).slice(2, 7).toUpperCase();
 }
