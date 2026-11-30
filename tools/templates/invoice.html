@@ -1,0 +1,156 @@
+
+<!-- ============================================
+   CLIENT INVOICE -- the page Elever staff send to a travel client from bill.html.
+   Shows what was billed, then a Pay button (Pesapal). After payment it becomes a receipt.
+   Generated from tools/templates/invoice.html by tools/build_shop.py.
+   Reads /api/invoice, which needs the secret key in the link and checks Pesapal.
+   ============================================ -->
+<section class="invoice-wrap">
+  <article class="invoice" id="invoice" aria-live="polite">
+    <p class="invoice-loading" id="invLoading">Loading your invoice…</p>
+  </article>
+</section>
+
+<script>
+(function () {
+  var WHATSAPP = '256740748155';
+  var params = new URLSearchParams(location.search);
+  var ref = params.get('ref') || '';
+  var key = params.get('k') || '';
+  var box = document.getElementById('invoice');
+
+  function money(currency, n) {
+    var dp = currency === 'UGX' ? 0 : 2;
+    return currency + ' ' + Number(n).toLocaleString(undefined, { minimumFractionDigits: dp, maximumFractionDigits: dp });
+  }
+  function date(iso) {
+    return iso ? new Date(iso).toLocaleDateString(undefined, { day: 'numeric', month: 'long', year: 'numeric' }) : '';
+  }
+  function make(tag, cls, text) {
+    var e = document.createElement(tag);
+    if (cls) e.className = cls;
+    if (text !== undefined) e.textContent = text;
+    return e;
+  }
+  function help(extra) {
+    var a = make('a', 'btn-outline', 'Questions? Chat with us');
+    a.href = 'https://wa.me/' + WHATSAPP + '?text=' + encodeURIComponent('Hello Elever Travel, about my invoice ' + ref + '. ' + (extra || ''));
+    a.target = '_blank'; a.rel = 'noopener';
+    return a;
+  }
+
+  var STATUS = {
+    PENDING: ['Awaiting payment', 'due'],
+    COMPLETED: ['Paid', 'paid'],
+    FAILED: ['Payment not completed', 'due'],
+    REVERSED: ['Payment reversed', 'problem'],
+    AMOUNT_MISMATCH: ['Being checked', 'problem'],
+    CANCELLED: ['Cancelled', 'void']
+  };
+
+  function render(inv) {
+    box.textContent = '';
+    var st = STATUS[inv.status] || [inv.status, 'due'];
+    var paid = inv.status === 'COMPLETED';
+
+    // header: who it's from, what it is, status
+    var head = make('header', 'invoice-head');
+    var left = make('div');
+    left.appendChild(make('div', 'section-eyebrow', paid ? 'Receipt' : 'Invoice'));
+    left.appendChild(make('h1', '', inv.title || 'Your trip with Elever Travel'));
+    left.appendChild(make('p', 'invoice-for', 'Prepared for ' + inv.clientName));
+    head.appendChild(left);
+    head.appendChild(make('span', 'invoice-status invoice-status-' + st[1], st[0]));
+    box.appendChild(head);
+
+    var meta = make('dl', 'invoice-meta');
+    [['Reference', inv.ref], ['Issued', date(inv.createdAt)]]
+      .concat(paid ? [['Paid on', date(inv.paidAt)]] : [])
+      .concat(paid && inv.confirmationCode ? [['Confirmation', inv.confirmationCode]] : [])
+      .forEach(function (m) {
+        var d = make('div');
+        d.appendChild(make('dt', '', m[0]));
+        d.appendChild(make('dd', '', m[1]));
+        meta.appendChild(d);
+      });
+    box.appendChild(meta);
+
+    // what was billed
+    var table = make('table', 'invoice-lines');
+    var thead = make('thead');
+    var hr = make('tr');
+    ['Description', 'Qty', 'Unit price', 'Amount'].forEach(function (h, i) { hr.appendChild(make('th', i ? 'num' : '', h)); });
+    thead.appendChild(hr); table.appendChild(thead);
+    var tb = make('tbody');
+    inv.items.forEach(function (i) {
+      var tr = make('tr');
+      tr.appendChild(make('td', '', i.name));
+      tr.appendChild(make('td', 'num', String(i.qty)));
+      tr.appendChild(make('td', 'num', money(inv.currency, i.unitPrice)));
+      tr.appendChild(make('td', 'num', money(inv.currency, i.unitPrice * i.qty)));
+      tb.appendChild(tr);
+    });
+    table.appendChild(tb);
+    var tf = make('tfoot');
+    var fr = make('tr');
+    var lab = make('td', '', paid ? 'Total paid' : 'Total due');
+    lab.colSpan = 3;
+    fr.appendChild(lab);
+    fr.appendChild(make('td', 'num', money(inv.currency, inv.total)));
+    tf.appendChild(fr); table.appendChild(tf);
+    var wrap = make('div', 'invoice-table');
+    wrap.appendChild(table);
+    box.appendChild(wrap);
+
+    // what to do next
+    var foot = make('div', 'invoice-foot');
+    var acts = make('div', 'invoice-actions');
+    if (inv.status === 'PENDING' || inv.status === 'FAILED') {
+      if (inv.payUrl) {
+        var pay = make('a', 'btn-primary', 'Pay ' + money(inv.currency, inv.total));
+        pay.href = inv.payUrl;
+        acts.appendChild(pay);
+      }
+      acts.appendChild(help());
+      foot.appendChild(acts);
+      foot.appendChild(make('p', 'invoice-note', 'You will pay on Pesapal’s secure page by Visa, Mastercard, MTN Mobile Money or Airtel Money. This page becomes your receipt once the payment is confirmed.'));
+    } else if (paid) {
+      var print = make('button', 'btn-primary', 'Print / save receipt');
+      print.type = 'button';
+      print.addEventListener('click', function () { window.print(); });
+      acts.appendChild(print);
+      acts.appendChild(help());
+      foot.appendChild(make('p', 'invoice-thanks', 'Thank you! We have received your payment. Our team will be in touch with the next steps for your trip.'));
+      foot.appendChild(acts);
+    } else if (inv.status === 'CANCELLED') {
+      foot.appendChild(make('p', 'invoice-note', 'This invoice is no longer active. Please contact us for an up-to-date one.'));
+      acts.appendChild(help('My invoice says it is cancelled.'));
+      foot.appendChild(acts);
+    } else {
+      foot.appendChild(make('p', 'invoice-note', 'We need to check this payment. Please contact us and we will sort it out quickly.'));
+      acts.appendChild(help('My invoice needs checking.'));
+      foot.appendChild(acts);
+    }
+    var from = make('p', 'invoice-from', 'Elever Travel Management Limited · Plot 7, AHA Towers, Loudel Road, Nakasero, Kampala · info@elevertravel.com');
+    foot.appendChild(from);
+    box.appendChild(foot);
+    document.title = (paid ? 'Receipt ' : 'Invoice ') + inv.ref + ' | Elever Travel';
+  }
+
+  function problem(text) {
+    box.textContent = '';
+    box.appendChild(make('div', 'section-eyebrow', 'Invoice'));
+    box.appendChild(make('h1', '', 'We could not open this invoice'));
+    box.appendChild(make('p', 'invoice-note', text));
+    var acts = make('div', 'invoice-actions');
+    acts.appendChild(help('I could not open my invoice.'));
+    box.appendChild(acts);
+  }
+
+  if (!ref || !key) { problem('Please use the full link we sent you. If it still does not open, chat with us.'); return; }
+  fetch('/api/invoice?ref=' + encodeURIComponent(ref) + '&k=' + encodeURIComponent(key), { cache: 'no-store' })
+    .then(function (r) { return r.json().then(function (d) { return { ok: r.ok, d: d }; }); })
+    .then(function (res) { if (res.ok) render(res.d); else problem('Please use the full link we sent you. If it still does not open, chat with us.'); })
+    .catch(function () { problem('Please check your internet connection and refresh the page.'); });
+})();
+</script>
