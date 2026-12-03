@@ -6,11 +6,13 @@
    Reads /api/invoice, which needs the secret key in the link and checks Pesapal.
    ============================================ -->
 <section class="invoice-wrap">
+  <img class="invoice-banner" src="assets/photos/large/invoice-money.jpg" alt="Elever Travel: your journey, paid securely" width="1200" height="630">
   <article class="invoice" id="invoice" aria-live="polite">
     <p class="invoice-loading" id="invLoading">Loading your invoice…</p>
   </article>
 </section>
 
+<script src="js/invoice-pdf.js?v=1"></script>
 <script>
 (function () {
   var WHATSAPP = '256740748155';
@@ -37,6 +39,18 @@
     a.href = 'https://wa.me/' + WHATSAPP + '?text=' + encodeURIComponent('Hello Elever Travel, about my invoice ' + ref + '. ' + (extra || ''));
     a.target = '_blank'; a.rel = 'noopener';
     return a;
+  }
+
+  function pdfButton(inv, label) {
+    var b = make('button', 'btn-outline', label);
+    b.type = 'button';
+    b.addEventListener('click', function () {
+      if (!window.EleverInvoicePDF) return;
+      b.disabled = true; b.textContent = 'Making the PDF…';
+      var data = Object.assign({}, inv, { link: location.href });
+      window.EleverInvoicePDF.download(data).catch(function () {}).then(function () { b.disabled = false; b.textContent = label; });
+    });
+    return b;
   }
 
   var STATUS = {
@@ -111,6 +125,7 @@
         pay.href = inv.payUrl;
         acts.appendChild(pay);
       }
+      acts.appendChild(pdfButton(inv, 'Download PDF'));
       acts.appendChild(help());
       foot.appendChild(acts);
       foot.appendChild(make('p', 'invoice-note', 'You will pay on Pesapal’s secure page by Visa, Mastercard, MTN Mobile Money or Airtel Money. This page becomes your receipt once the payment is confirmed.'));
@@ -119,6 +134,7 @@
       print.type = 'button';
       print.addEventListener('click', function () { window.print(); });
       acts.appendChild(print);
+      acts.appendChild(pdfButton(inv, 'Download PDF receipt'));
       acts.appendChild(help());
       foot.appendChild(make('p', 'invoice-thanks', 'Thank you! We have received your payment. Our team will be in touch with the next steps for your trip.'));
       foot.appendChild(acts);

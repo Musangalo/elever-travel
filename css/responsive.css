@@ -277,3 +277,12 @@ footer .logo-img.footer-logo-img { width: 380px; height: 100px; margin-bottom: 1
     padding: 0 3rem;
   }
 }
+
+/* Destinations without photos: two small tiles per row on phones */
+@media (max-width: 500px) {
+  .dest-grid-text { grid-template-columns: 1fr 1fr; }
+  .dest-grid-text .dest-card { height: 150px; }
+  .dest-card-text .dest-overlay { padding: 0.9rem; }
+  .dest-card-text .dest-name { font-size: 1.12rem; }
+  .dest-card-text .dest-sub { font-size: 0.6rem; letter-spacing: 0.1em; }
+}

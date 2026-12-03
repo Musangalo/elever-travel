@@ -18,18 +18,18 @@
 <meta property="og:description" content="Your Elever Travel invoice and payment.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://elevertravel.com/invoice.html">
-<meta property="og:image" content="https://elevertravel.com/assets/photos/shop/slippers-main.jpg">
+<meta property="og:image" content="https://elevertravel.com/assets/photos/large/invoice-money.jpg">
 <meta property="og:image:width" content="1200">
-<meta property="og:image:alt" content="Foldable travel slippers">
+<meta property="og:image:alt" content="Elever Travel invoice: cash going into a travel budget binder">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:image" content="https://elevertravel.com/assets/photos/shop/slippers-main.jpg">
+<meta name="twitter:image" content="https://elevertravel.com/assets/photos/large/invoice-money.jpg">
 <link rel="canonical" href="https://elevertravel.com/invoice.html">
 <link rel="icon" type="image/svg+xml" href="assets/LogoDark.svg">
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
 
 <!-- CSS -->
-<link rel="stylesheet" href="css/style.css?v=60">
-<link rel="stylesheet" href="css/responsive.css?v=39">
+<link rel="stylesheet" href="css/style.css?v=62">
+<link rel="stylesheet" href="css/responsive.css?v=40">
 </head>
 <body>
 
@@ -72,15 +72,33 @@
             <div class="nav-dropdown-heading">Uganda</div>
             <a role="menuitem" href="destinations.html#bwindi">Bwindi Forest</a>
             <a role="menuitem" href="destinations.html#queen">Queen Elizabeth NP</a>
+            <a role="menuitem" href="destinations.html#murchison">Murchison Falls</a>
             <a role="menuitem" href="destinations.html#jinja">Jinja — Source of the Nile</a>
-            <a role="menuitem" href="destinations.html#ssese">Ssese Islands</a>
+            <a role="menuitem" href="destinations.html#uganda">All of Uganda →</a>
           </div>
           <div class="nav-dropdown-col">
-            <div class="nav-dropdown-heading">International</div>
-            <a role="menuitem" href="destinations.html#bali">Bali, Indonesia</a>
+            <div class="nav-dropdown-heading">East Africa</div>
+            <a role="menuitem" href="destinations.html#zanzibar">Zanzibar, Tanzania</a>
+            <a role="menuitem" href="destinations.html#masai-mara">Masai Mara, Kenya</a>
+            <a role="menuitem" href="destinations.html#serengeti">Serengeti, Tanzania</a>
+            <a role="menuitem" href="destinations.html#kigali">Kigali &amp; Volcanoes, Rwanda</a>
+            <a role="menuitem" href="destinations.html#east-africa">All of East Africa →</a>
+          </div>
+          <div class="nav-dropdown-col">
+            <div class="nav-dropdown-heading">Africa</div>
+            <a role="menuitem" href="destinations.html#cape-town">Cape Town, South Africa</a>
+            <a role="menuitem" href="destinations.html#victoria-falls">Victoria Falls</a>
+            <a role="menuitem" href="destinations.html#marrakech">Marrakech, Morocco</a>
+            <a role="menuitem" href="destinations.html#mauritius">Mauritius</a>
+            <a role="menuitem" href="destinations.html#africa">All of Africa →</a>
+          </div>
+          <div class="nav-dropdown-col">
+            <div class="nav-dropdown-heading">Worldwide</div>
             <a role="menuitem" href="destinations.html#dubai">Dubai, UAE</a>
+            <a role="menuitem" href="destinations.html#bali">Bali, Indonesia</a>
             <a role="menuitem" href="destinations.html#paris">Paris, France</a>
             <a role="menuitem" href="destinations.html#maldives">Maldives</a>
+            <a role="menuitem" href="destinations.html#worldwide">Everywhere else →</a>
           </div>
         </div>
       </div>
@@ -149,13 +167,27 @@
       <div class="mobile-submenu-heading">Uganda</div>
       <a href="destinations.html#bwindi">Bwindi Forest</a>
       <a href="destinations.html#queen">Queen Elizabeth NP</a>
+      <a href="destinations.html#murchison">Murchison Falls</a>
       <a href="destinations.html#jinja">Jinja — Source of the Nile</a>
-      <a href="destinations.html#ssese">Ssese Islands</a>
-      <div class="mobile-submenu-heading">International</div>
-      <a href="destinations.html#bali">Bali, Indonesia</a>
+      <a href="destinations.html#uganda">All of Uganda →</a>
+      <div class="mobile-submenu-heading">East Africa</div>
+      <a href="destinations.html#zanzibar">Zanzibar, Tanzania</a>
+      <a href="destinations.html#masai-mara">Masai Mara, Kenya</a>
+      <a href="destinations.html#serengeti">Serengeti, Tanzania</a>
+      <a href="destinations.html#kigali">Kigali &amp; Volcanoes, Rwanda</a>
+      <a href="destinations.html#east-africa">All of East Africa →</a>
+      <div class="mobile-submenu-heading">Africa</div>
+      <a href="destinations.html#cape-town">Cape Town, South Africa</a>
+      <a href="destinations.html#victoria-falls">Victoria Falls</a>
+      <a href="destinations.html#marrakech">Marrakech, Morocco</a>
+      <a href="destinations.html#mauritius">Mauritius</a>
+      <a href="destinations.html#africa">All of Africa →</a>
+      <div class="mobile-submenu-heading">Worldwide</div>
       <a href="destinations.html#dubai">Dubai, UAE</a>
+      <a href="destinations.html#bali">Bali, Indonesia</a>
       <a href="destinations.html#paris">Paris, France</a>
       <a href="destinations.html#maldives">Maldives</a>
+      <a href="destinations.html#worldwide">Everywhere else →</a>
     </div>
   </div>
 
@@ -195,11 +227,13 @@
    Reads /api/invoice, which needs the secret key in the link and checks Pesapal.
    ============================================ -->
 <section class="invoice-wrap">
+  <img class="invoice-banner" src="assets/photos/large/invoice-money.jpg" alt="Elever Travel: your journey, paid securely" width="1200" height="630">
   <article class="invoice" id="invoice" aria-live="polite">
     <p class="invoice-loading" id="invLoading">Loading your invoice…</p>
   </article>
 </section>
 
+<script src="js/invoice-pdf.js?v=1"></script>
 <script>
 (function () {
   var WHATSAPP = '256740748155';
@@ -226,6 +260,18 @@
     a.href = 'https://wa.me/' + WHATSAPP + '?text=' + encodeURIComponent('Hello Elever Travel, about my invoice ' + ref + '. ' + (extra || ''));
     a.target = '_blank'; a.rel = 'noopener';
     return a;
+  }
+
+  function pdfButton(inv, label) {
+    var b = make('button', 'btn-outline', label);
+    b.type = 'button';
+    b.addEventListener('click', function () {
+      if (!window.EleverInvoicePDF) return;
+      b.disabled = true; b.textContent = 'Making the PDF…';
+      var data = Object.assign({}, inv, { link: location.href });
+      window.EleverInvoicePDF.download(data).catch(function () {}).then(function () { b.disabled = false; b.textContent = label; });
+    });
+    return b;
   }
 
   var STATUS = {
@@ -300,6 +346,7 @@
         pay.href = inv.payUrl;
         acts.appendChild(pay);
       }
+      acts.appendChild(pdfButton(inv, 'Download PDF'));
       acts.appendChild(help());
       foot.appendChild(acts);
       foot.appendChild(make('p', 'invoice-note', 'You will pay on Pesapal’s secure page by Visa, Mastercard, MTN Mobile Money or Airtel Money. This page becomes your receipt once the payment is confirmed.'));
@@ -308,6 +355,7 @@
       print.type = 'button';
       print.addEventListener('click', function () { window.print(); });
       acts.appendChild(print);
+      acts.appendChild(pdfButton(inv, 'Download PDF receipt'));
       acts.appendChild(help());
       foot.appendChild(make('p', 'invoice-thanks', 'Thank you! We have received your payment. Our team will be in touch with the next steps for your trip.'));
       foot.appendChild(acts);
@@ -416,6 +464,6 @@
 </footer>
 
 <!-- JavaScript -->
-<script src="js/main.js?v=42"></script>
+<script src="js/main.js?v=43"></script>
 </body>
 </html>
