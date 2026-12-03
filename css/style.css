@@ -673,6 +673,27 @@ section { padding: 6rem 4rem; }
   transition: transform 0.6s ease;
 }
 .dest-card:hover .dest-card-bg { transform: scale(1.05); }
+a.dest-card { display: block; text-decoration: none; }
+section[id], .dest-card[id] { scroll-margin-top: 90px; }
+.dest-card[id]:target { outline: 2px solid #F5B942; outline-offset: -2px; }
+/* Destinations without a photo yet (East Africa, Africa, more of the world): a fixed dark
+   tile in both themes, like the photo cards' dark scrim, so the white/gold text always reads. */
+.dest-grid-text .dest-card { height: 190px; }
+.dest-card-text {
+  background:
+    radial-gradient(circle at 85% 20%, rgba(185,139,78,0.22), transparent 55%),
+    linear-gradient(150deg, #274E41 0%, #19322A 55%, #0F1E19 100%);
+  transition: background-position 0.4s ease;
+}
+.dest-card-text::before {
+  content: ''; position: absolute; right: -40px; top: -40px; width: 170px; height: 170px;
+  border: 1px solid rgba(245,185,66,0.18); border-radius: 50%;
+  box-shadow: 0 0 0 22px rgba(245,185,66,0.05), 0 0 0 44px rgba(245,185,66,0.03);
+  transition: transform 0.6s ease;
+}
+.dest-card-text:hover::before { transform: scale(1.12); }
+.dest-card-text .dest-overlay { background: none; }
+.dest-where { font-size: 0.66rem; letter-spacing: 0.18em; text-transform: uppercase; color: rgba(255,255,255,0.62); margin-bottom: 0.35rem; }
 .dest-overlay {
   position: absolute;
   inset: 0;
@@ -2527,6 +2548,9 @@ a.shop-card:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px;
 .bill-result { border-color: var(--gold); }
 .bill-result .card-title { color: var(--gold); }
 .bill-sends { display: grid; gap: 0.6rem; margin: 0 0 1.2rem; }
+.bill-pdf .bill-send { width: 100%; cursor: pointer; }
+.bill-pdf .bill-send:disabled { opacity: 0.6; cursor: progress; }
+.bill-pdf .bill-send small { word-break: normal; }
 .bill-send { display: flex; flex-direction: column; align-items: center; gap: 0.25rem; text-align: center; text-decoration: none; padding: 0.95rem 1rem; }
 .bill-send small { font-size: 0.72rem; letter-spacing: 0.02em; text-transform: none; opacity: 0.8; font-weight: 400; word-break: break-all; }
 .btn-outline.bill-send { color: var(--cream); border-color: rgba(var(--accent-rgb),0.4); }
@@ -2563,6 +2587,9 @@ a.shop-card:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px;
 /* Client invoice / receipt (invoice.html) */
 .invoice-wrap { padding: 8.5rem 4vw 5rem; }
 .invoice { max-width: 880px; margin: 0 auto; background: var(--dark-2); border: 1px solid rgba(var(--accent-rgb),0.18); padding: clamp(1.5rem, 4vw, 3.2rem); box-shadow: 0 20px 60px rgba(0,0,0,0.12); }
+/* The picture across the top of the invoice (also its link preview and the PDF header) */
+.invoice-banner { display: block; width: 100%; max-width: 880px; height: auto; aspect-ratio: 1200 / 630; object-fit: cover; margin: 0 auto; border: 1px solid rgba(var(--accent-rgb),0.18); border-bottom: none; }
+@media (max-width: 600px) { .invoice-banner { aspect-ratio: 16 / 10; object-position: 70% center; } }
 .invoice-loading { color: var(--text-light); text-align: center; padding: 3rem 0; }
 .invoice h1 { font-family: 'Cormorant Garamond', serif; font-weight: 400; color: var(--white); font-size: clamp(1.9rem, 4vw, 2.7rem); line-height: 1.15; margin: 0.4rem 0 0.4rem; }
 .invoice-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 1rem 2rem; flex-wrap: wrap; padding-bottom: 1.6rem; border-bottom: 1px solid rgba(var(--accent-rgb),0.18); }
@@ -2606,7 +2633,7 @@ a.shop-card:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px;
   .invoice-actions > * { flex: 1 1 100%; }
 }
 @media print {
-  nav, footer, .whatsapp-float, #backToTop, .invoice-actions { display: none !important; }
+  nav, footer, .whatsapp-float, #backToTop, .invoice-actions, .invoice-banner { display: none !important; }
   .invoice-wrap { padding: 0; }
   .invoice { box-shadow: none; border: none; background: #FFFFFF; color: #000000; }
   .invoice h1, .invoice-meta dd, .invoice-lines td, .invoice-total strong { color: #000000 !important; }
