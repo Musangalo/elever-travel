@@ -15,6 +15,7 @@
   <div class="order-actions" id="osActions"></div>
 </section>
 
+<script src="js/invoice-pdf.js?v=1"></script>
 <script>
 (function () {
   var WHATSAPP = '256740748155';
@@ -31,6 +32,7 @@
     var box = el('osActions');
     box.textContent = '';
     list.forEach(function (a) {
+      if (a.node) { box.appendChild(a.node); return; }
       var link = document.createElement('a');
       link.href = a.href;
       link.textContent = a.label;
@@ -43,6 +45,24 @@
   function whatsappHelp(extra) {
     var msg = 'Hello Elever Travel, I need help with my payment ' + ref + '. ' + (extra || '');
     return { label: 'Chat with us on WhatsApp', href: 'https://wa.me/' + WHATSAPP + '?text=' + encodeURIComponent(msg), external: true, primary: true };
+  }
+
+  // PDF receipt, made in the browser from what /api/bill-status returns once the payment is confirmed.
+  function receiptButton(bill) {
+    var r = bill.receipt;
+    var data = { ref: bill.ref, title: bill.title, clientName: r.clientName, currency: bill.currency, total: bill.total,
+      items: r.items, createdAt: r.createdAt, status: 'COMPLETED', paidAt: r.paidAt, confirmationCode: r.confirmationCode,
+      link: r.invoicePath ? location.origin + r.invoicePath : undefined };
+    var b = document.createElement('button');
+    b.type = 'button'; b.className = 'btn-primary'; b.textContent = 'Download PDF receipt';
+    b.addEventListener('click', function () {
+      if (!window.EleverInvoicePDF) return;
+      b.disabled = true; b.textContent = 'Making the PDF…';
+      window.EleverInvoicePDF.download(data).then(function () { b.textContent = 'Download PDF receipt'; },
+        function () { b.textContent = 'Could not make the PDF. Try again'; })
+        .then(function () { b.disabled = false; });
+    });
+    return b;
   }
 
   function show(bill, finalState) {
@@ -73,7 +93,15 @@
       el('osIcon').textContent = '✓';
       el('osTitle').textContent = 'Thank you! Payment received';
       el('osText').textContent = 'We have received your payment. Our team will be in touch with the next steps for your trip.';
-      actions([{ label: 'Back to Elever Travel', href: 'index.html', primary: true }]);
+      if (bill.receipt) {
+        el('osText').textContent = 'We have received your payment. Download your receipt below and keep it for your records. Our team will be in touch with the next steps for your trip.';
+        var list = [{ node: receiptButton(bill) }];
+        if (bill.receipt.invoicePath) list.push({ label: 'View receipt online', href: bill.receipt.invoicePath });
+        list.push({ label: 'Back to Elever Travel', href: 'index.html' });
+        actions(list);
+      } else {
+        actions([{ label: 'Back to Elever Travel', href: 'index.html', primary: true }]);
+      }
     } else if (bill.status === 'CANCELLED') {
       el('osIcon').textContent = '!';
       el('osTitle').textContent = 'This payment link is no longer active';
@@ -116,7 +144,8 @@
   var returned = Boolean(params.get('OrderTrackingId'));
   function check() {
     tries++;
-    fetch('/api/bill-status?ref=' + encodeURIComponent(ref), { cache: 'no-store' })
+    var tid = params.get('OrderTrackingId');
+    fetch('/api/bill-status?ref=' + encodeURIComponent(ref) + (tid ? '&tid=' + encodeURIComponent(tid) : ''), { cache: 'no-store' })
       .then(function (r) { return r.json().then(function (d) { return { ok: r.ok, d: d }; }); })
       .then(function (res) {
         if (!res.ok) { problem('We could not find your payment', 'Please check with us on WhatsApp and quote your reference: ' + ref); return; }
