@@ -235,16 +235,6 @@ SERVICE_PAGES = [
 ]
 
 
-# Link-preview picture (WhatsApp, email, social) for pages that should not show the shop's.
-# Without this they inherit shop.html's, so invoice links showed a pair of slippers.
-INVOICE_IMAGE = ('assets/photos/large/invoice-money.jpg', 'Elever Travel invoice: cash going into a travel budget binder')
-SERVICE_PAGE_IMAGES = {
-    'invoice.html': INVOICE_IMAGE,
-    'bill-complete.html': INVOICE_IMAGE,
-    'bill.html': INVOICE_IMAGE,
-}
-
-
 def write_service_pages(shop):
     head, rest = shop.split('<main id="pageContent">', 1)
     tail = rest.split('</main>', 1)[1]
@@ -258,12 +248,6 @@ def write_service_pages(shop):
         for k in ('name="description"', 'property="og:description"'):
             h = re.sub(r'(<meta ' + k + r' content=")[^"]*', lambda m: m.group(1) + e(desc), h)
         h = h.replace(SITE + 'shop.html', SITE + filename)
-        if filename in SERVICE_PAGE_IMAGES:
-            img, alt = SERVICE_PAGE_IMAGES[filename]
-            assert os.path.exists(img), f'missing preview image {img}'
-            for k in ('og:image" content="', 'twitter:image" content="'):
-                h = re.sub(re.escape(k) + r'[^"]*', lambda m: k + SITE + img, h)
-            h = re.sub(r'(og:image:alt" content=")[^"]*', lambda m: m.group(1) + e(alt), h)
         if hidden:
             h = h.replace('</title>', '</title>' + nl + '<meta name="robots" content="noindex,nofollow">', 1)
         main = read(template).replace('\r\n', '\n').replace('\n', nl)

@@ -912,18 +912,3 @@ window.showProductPhoto = function (thumb) {
   if (main) main.style.backgroundImage = "url('" + thumb.dataset.src + "')";
   thumb.parentElement.querySelectorAll('.product-thumb').forEach(t => t.classList.toggle('active', t === thumb));
 };
-
-// ============================================
-// CONTACT FORM: PREFILL THE DESTINATION
-// Destination tiles link to contact.html?destination=Zanzibar%2C%20Tanzania so the
-// enquiry form opens with that place already filled in.
-// ============================================
-(function () {
-  var input = document.getElementById('destination');
-  var dest = new URLSearchParams(window.location.search).get('destination');
-  if (!input || !dest || input.value) return;
-  input.value = dest.slice(0, 120);
-  document.addEventListener('DOMContentLoaded', function () {
-    (document.querySelector('.form-card') || input).scrollIntoView({ behavior: 'smooth', block: 'start' });
-  });
-})();
