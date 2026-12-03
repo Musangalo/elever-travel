@@ -3,7 +3,8 @@
   Source for assets/photos/large/invoice-money.jpg (the picture on client invoices,
   the PDF invoice and the link preview when an invoice link is shared).
   Re-render with:  node tools/art/render-invoice-banner.js
-  An original illustration (generic notes and coins, not any real currency).
+  The money photo is the site's own shop photo assets/photos/shop/budget-planner-03.jpg
+  (panel 3: cash going into a binder pocket), cropped by .money-photo below.
 -->
 <html><head><meta charset="utf-8">
 <style>
@@ -16,6 +17,15 @@
   .eyebrow { font-family: 'Jost', Arial, sans-serif; font-size: 20px; letter-spacing: 0.32em; text-transform: uppercase; color: #F5B942; margin-bottom: 18px; }
   .title { font-size: 70px; line-height: 1.02; font-weight: 400; }
   .title em { color: #E2BE86; }
+  /* Panel 3 of the 2x2 budget-planner photo (1080x907): x 105-532, y 462-800 */
+  .money-photo { position: absolute; right: 90px; top: 120px; width: 470px; height: 372px; border: 6px solid #F4EFE2;
+    box-shadow: 0 24px 50px rgba(0,0,0,0.5); transform: rotate(3deg);
+    background: url('../../assets/photos/shop/budget-planner-03.jpg') no-repeat;
+    background-size: calc(1080px * 470 / 427) auto;
+    background-position: calc(-105px * 470 / 427) calc(-462px * 470 / 427); }
+  body.wide .money-photo { top: 28px; right: 70px; width: 340px; height: 269px; transform: rotate(2deg); border-width: 5px;
+    background-size: calc(1080px * 340 / 427) auto;
+    background-position: calc(-105px * 340 / 427) calc(-462px * 340 / 427); }
   /* #wide: the 1200x340 strip across the top of the PDF invoice (no headline; the PDF writes its own) */
   body.wide { height: 340px; }
   body.wide .stage { height: 340px; }
@@ -95,39 +105,9 @@
     <path d="M-24 -1 L-30 -10 L-25 -10 L-18 -1 Z M-24 1 L-30 10 L-25 10 L-18 1 Z" fill="#F4EFE2"/>
   </g>
 
-  <!-- fanned notes -->
-  <g filter="url(#shadow)">
-    <g transform="translate(700 250) rotate(-16)"><use href="#banknote"/></g>
-    <g transform="translate(730 230) rotate(-5)">
-      <rect x="0" y="0" width="400" height="190" rx="12" fill="url(#note2)"/>
-      <rect x="12" y="12" width="376" height="166" rx="8" fill="none" stroke="#2F5A45" stroke-width="2" opacity="0.5"/>
-      <g opacity="0.35" stroke="#2F5A45" fill="none" stroke-width="1.2">
-        <circle cx="300" cy="95" r="58"/><circle cx="300" cy="95" r="40"/>
-        <ellipse cx="300" cy="95" rx="58" ry="22"/><ellipse cx="300" cy="95" rx="22" ry="58"/>
-      </g>
-      <text x="370" y="48" text-anchor="end" font-family="Georgia, serif" font-size="30" fill="#24493A" opacity="0.7">50</text>
-    </g>
-    <g transform="translate(770 220) rotate(7)"><use href="#banknote"/></g>
-  </g>
-
-  <!-- coin stacks -->
-  <g filter="url(#shadow)">
-    <g transform="translate(720 520)">
-      <use href="#coinStackOne" y="0"/><use href="#coinStackOne" y="-14"/><use href="#coinStackOne" y="-28"/>
-      <use href="#coinStackOne" y="-42"/><use href="#coinStackOne" y="-56"/>
-    </g>
-    <g transform="translate(860 545)">
-      <use href="#coinStackOne" y="0"/><use href="#coinStackOne" y="-14"/><use href="#coinStackOne" y="-28"/>
-    </g>
-    <g transform="translate(1010 560) rotate(-10)">
-      <ellipse cx="0" cy="8" rx="56" ry="18" fill="url(#coinEdge)"/>
-      <ellipse cx="0" cy="0" rx="56" ry="18" fill="url(#coin)"/>
-      <ellipse cx="0" cy="0" rx="42" ry="12" fill="none" stroke="#8C6127" stroke-width="2" opacity="0.6"/>
-    </g>
-  </g>
-
   <rect x="0" y="0" width="1200" height="6" fill="#B98B4E"/>
 </svg>
+<div class="money-photo" role="img" aria-label="Cash"></div>
 <img class="logo" src="../../assets/LogoLight.svg" alt="">
 <div class="copy">
   <div class="eyebrow">Your invoice</div>

@@ -237,7 +237,7 @@ SERVICE_PAGES = [
 
 # Link-preview picture (WhatsApp, email, social) for pages that should not show the shop's.
 # Without this they inherit shop.html's, so invoice links showed a pair of slippers.
-INVOICE_IMAGE = ('assets/photos/large/invoice-money.jpg', 'Elever Travel invoice: banknotes and coins')
+INVOICE_IMAGE = ('assets/photos/large/invoice-money.jpg', 'Elever Travel invoice: cash going into a travel budget binder')
 SERVICE_PAGE_IMAGES = {
     'invoice.html': INVOICE_IMAGE,
     'bill-complete.html': INVOICE_IMAGE,
