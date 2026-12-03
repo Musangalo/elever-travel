@@ -1938,7 +1938,7 @@ footer {
   transition: max-height 0.3s ease;
   background: rgba(var(--accent-rgb), 0.05);
 }
-.mobile-submenu.open { max-height: 800px; }
+.mobile-submenu.open { max-height: 1600px; }  /* fits the 4-group Destinations list (24 rows) */
 .mobile-submenu a {
   font-size: 0.9rem;
   padding: 0.85rem 1rem 0.85rem 2rem;
