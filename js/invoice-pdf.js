@@ -16,7 +16,7 @@
     var s = document.currentScript && document.currentScript.src;
     return s ? s.replace(/js\/invoice-pdf\.js.*$/, '') : '';
   })();
-  var HEADER = base + 'assets/invoice-pdf-header.jpg';
+  var HEADER = base + 'assets/invoice-pdf-header.jpg?v=2';
   var LIB = base + 'js/vendor/jspdf.umd.min.js';
 
   var GOLD = [185, 139, 78], GOLD_BRIGHT = [245, 185, 66], DARK = [15, 30, 25],
