@@ -278,11 +278,12 @@ footer .logo-img.footer-logo-img { width: 380px; height: 100px; margin-bottom: 1
   }
 }
 
-/* Destinations without photos: two small tiles per row on phones */
+/* East Africa, Africa and more of the world: two small tiles per row on phones */
 @media (max-width: 500px) {
   .dest-grid-text { grid-template-columns: 1fr 1fr; }
-  .dest-grid-text .dest-card { height: 150px; }
-  .dest-card-text .dest-overlay { padding: 0.9rem; }
-  .dest-card-text .dest-name { font-size: 1.12rem; }
-  .dest-card-text .dest-sub { font-size: 0.6rem; letter-spacing: 0.1em; }
+  .dest-grid-text .dest-card { height: 180px; }
+  .dest-grid-text .dest-overlay { padding: 0.8rem; }
+  .dest-grid-text .dest-name { font-size: 1.1rem; line-height: 1.15; }
+  .dest-grid-text .dest-where { font-size: 0.56rem; letter-spacing: 0.14em; }
+  .dest-grid-text .dest-sub { font-size: 0.58rem; letter-spacing: 0.08em; }
 }

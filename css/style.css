@@ -693,6 +693,11 @@ section[id], .dest-card[id] { scroll-margin-top: 90px; }
 }
 .dest-card-text:hover::before { transform: scale(1.12); }
 .dest-card-text .dest-overlay { background: none; }
+/* Photo tiles in the compact grids: the text takes up more of a short card, so the scrim reaches higher. */
+.dest-grid-text .dest-card:not(.dest-card-text) .dest-overlay {
+  background: linear-gradient(to top, rgba(0,0,0,0.86) 0%, rgba(0,0,0,0.55) 45%, rgba(0,0,0,0.12) 80%, transparent 100%);
+}
+.dest-grid-text .dest-card:not(.dest-card-text) .dest-name { text-shadow: 0 1px 8px rgba(0,0,0,0.45); }
 .dest-where { font-size: 0.66rem; letter-spacing: 0.18em; text-transform: uppercase; color: rgba(255,255,255,0.62); margin-bottom: 0.35rem; }
 .dest-overlay {
   position: absolute;
@@ -1523,6 +1528,10 @@ footer {
   gap: 0.5rem;
   margin: 2rem 0;
 }
+/* Guides built by tools/build_destinations.py: enquiry button and photo credits */
+.dest-plan-btn { display: block; width: 100%; margin-top: 1.5rem; text-align: center; text-decoration: none; }
+.dest-photo-credit { margin-top: 2.5rem; font-size: 0.72rem; line-height: 1.6; color: var(--text-muted); opacity: 0.85; }
+.dest-photo-credit a { text-decoration: underline; text-underline-offset: 2px; }
 .dest-gallery-item {
   height: 300px;
   background-size: cover;
