@@ -27,8 +27,8 @@
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
 
 <!-- CSS -->
-<link rel="stylesheet" href="css/style.css?v=62">
-<link rel="stylesheet" href="css/responsive.css?v=40">
+<link rel="stylesheet" href="css/style.css?v=63">
+<link rel="stylesheet" href="css/responsive.css?v=41">
 </head>
 <body>
 
@@ -325,7 +325,8 @@
         <div class="dest-sub">Shoebill Safari →</div>
       </div>
     </a>
-    <a class="dest-card dest-card-text" id="uganda-anywhere" href="contact.html?destination=Anywhere%20in%20Uganda%2C%20Nationwide" aria-label="Plan a trip to Anywhere in Uganda, Nationwide">
+    <a class="dest-card" id="uganda-anywhere" href="destinations.html#uganda-anywhere" onclick="showDestinationDetail('uganda-anywhere'); return false;" aria-label="Explore Anywhere in Uganda, Nationwide">
+      <div class="dest-card-bg" style="background-image: url('assets/photos/large/uganda-anywhere-1.jpg');"></div>
       <div class="dest-overlay">
         <div class="dest-where">Nationwide</div>
         <div class="dest-name">Anywhere in Uganda</div>
@@ -388,56 +389,64 @@
   <div class="gold-line"></div>
   <p class="section-text">Short flights or a scenic drive from Kampala: beaches, the Great Migration, Kilimanjaro and Rwanda's volcanoes. Combine any of them with a Uganda safari in one trip.</p>
   <div class="dest-grid dest-grid-text" style="margin-top: 2rem;">
-    <a class="dest-card dest-card-text" id="zanzibar" href="contact.html?destination=Zanzibar%2C%20Tanzania" aria-label="Plan a trip to Zanzibar, Tanzania">
+    <a class="dest-card" id="zanzibar" href="destinations.html#zanzibar" onclick="showDestinationDetail('zanzibar'); return false;" aria-label="Explore Zanzibar, Tanzania">
+      <div class="dest-card-bg" style="background-image: url('assets/photos/large/zanzibar-1.jpg');"></div>
       <div class="dest-overlay">
         <div class="dest-where">Tanzania</div>
         <div class="dest-name">Zanzibar</div>
         <div class="dest-sub">Beaches &amp; Stone Town →</div>
       </div>
     </a>
-    <a class="dest-card dest-card-text" id="serengeti" href="contact.html?destination=Serengeti%20%26amp%3B%20Ngorongoro%2C%20Tanzania" aria-label="Plan a trip to Serengeti &amp; Ngorongoro, Tanzania">
+    <a class="dest-card" id="serengeti" href="destinations.html#serengeti" onclick="showDestinationDetail('serengeti'); return false;" aria-label="Explore Serengeti &amp; Ngorongoro, Tanzania">
+      <div class="dest-card-bg" style="background-image: url('assets/photos/large/serengeti-1.jpg');"></div>
       <div class="dest-overlay">
         <div class="dest-where">Tanzania</div>
         <div class="dest-name">Serengeti &amp; Ngorongoro</div>
         <div class="dest-sub">The Great Migration →</div>
       </div>
     </a>
-    <a class="dest-card dest-card-text" id="kilimanjaro" href="contact.html?destination=Kilimanjaro%2C%20Tanzania" aria-label="Plan a trip to Kilimanjaro, Tanzania">
+    <a class="dest-card" id="kilimanjaro" href="destinations.html#kilimanjaro" onclick="showDestinationDetail('kilimanjaro'); return false;" aria-label="Explore Kilimanjaro, Tanzania">
+      <div class="dest-card-bg" style="background-image: url('assets/photos/large/kilimanjaro-1.jpg');"></div>
       <div class="dest-overlay">
         <div class="dest-where">Tanzania</div>
         <div class="dest-name">Kilimanjaro</div>
         <div class="dest-sub">Africa’s Highest Peak →</div>
       </div>
     </a>
-    <a class="dest-card dest-card-text" id="masai-mara" href="contact.html?destination=Masai%20Mara%2C%20Kenya" aria-label="Plan a trip to Masai Mara, Kenya">
+    <a class="dest-card" id="masai-mara" href="destinations.html#masai-mara" onclick="showDestinationDetail('masai-mara'); return false;" aria-label="Explore Masai Mara, Kenya">
+      <div class="dest-card-bg" style="background-image: url('assets/photos/large/masai-mara-1.jpg');"></div>
       <div class="dest-overlay">
         <div class="dest-where">Kenya</div>
         <div class="dest-name">Masai Mara</div>
         <div class="dest-sub">Big Cats &amp; Migration →</div>
       </div>
     </a>
-    <a class="dest-card dest-card-text" id="diani" href="contact.html?destination=Diani%20%26amp%3B%20Mombasa%2C%20Kenya" aria-label="Plan a trip to Diani &amp; Mombasa, Kenya">
+    <a class="dest-card" id="diani" href="destinations.html#diani" onclick="showDestinationDetail('diani'); return false;" aria-label="Explore Diani &amp; Mombasa, Kenya">
+      <div class="dest-card-bg" style="background-image: url('assets/photos/large/diani-1.jpg');"></div>
       <div class="dest-overlay">
         <div class="dest-where">Kenya</div>
         <div class="dest-name">Diani &amp; Mombasa</div>
         <div class="dest-sub">Indian Ocean Coast →</div>
       </div>
     </a>
-    <a class="dest-card dest-card-text" id="nairobi" href="contact.html?destination=Nairobi%2C%20Kenya" aria-label="Plan a trip to Nairobi, Kenya">
+    <a class="dest-card" id="nairobi" href="destinations.html#nairobi" onclick="showDestinationDetail('nairobi'); return false;" aria-label="Explore Nairobi, Kenya">
+      <div class="dest-card-bg" style="background-image: url('assets/photos/large/nairobi-1.jpg');"></div>
       <div class="dest-overlay">
         <div class="dest-where">Kenya</div>
         <div class="dest-name">Nairobi</div>
         <div class="dest-sub">City &amp; Safari in One →</div>
       </div>
     </a>
-    <a class="dest-card dest-card-text" id="kigali" href="contact.html?destination=Kigali%20%26amp%3B%20Volcanoes%20NP%2C%20Rwanda" aria-label="Plan a trip to Kigali &amp; Volcanoes NP, Rwanda">
+    <a class="dest-card" id="kigali" href="destinations.html#kigali" onclick="showDestinationDetail('kigali'); return false;" aria-label="Explore Kigali &amp; Volcanoes NP, Rwanda">
+      <div class="dest-card-bg" style="background-image: url('assets/photos/large/kigali-1.jpg');"></div>
       <div class="dest-overlay">
         <div class="dest-where">Rwanda</div>
         <div class="dest-name">Kigali &amp; Volcanoes NP</div>
         <div class="dest-sub">Gorillas &amp; Clean City →</div>
       </div>
     </a>
-    <a class="dest-card dest-card-text" id="east-africa-more" href="contact.html?destination=Burundi%2C%20South%20Sudan%20%26amp%3B%20DRC%2C%20East%20Africa" aria-label="Plan a trip to Burundi, South Sudan &amp; DRC, East Africa">
+    <a class="dest-card" id="east-africa-more" href="destinations.html#east-africa-more" onclick="showDestinationDetail('east-africa-more'); return false;" aria-label="Explore Burundi, South Sudan &amp; DRC, East Africa">
+      <div class="dest-card-bg" style="background-image: url('assets/photos/large/east-africa-more-1.jpg');"></div>
       <div class="dest-overlay">
         <div class="dest-where">East Africa</div>
         <div class="dest-name">Burundi, South Sudan &amp; DRC</div>
@@ -456,56 +465,64 @@
   <div class="gold-line"></div>
   <p class="section-text">From the Cape to Cairo and out to the Indian Ocean islands, we arrange flights, visas, hotels and tours across the continent.</p>
   <div class="dest-grid dest-grid-text" style="margin-top: 2rem;">
-    <a class="dest-card dest-card-text" id="cape-town" href="contact.html?destination=Cape%20Town%20%26amp%3B%20Winelands%2C%20South%20Africa" aria-label="Plan a trip to Cape Town &amp; Winelands, South Africa">
+    <a class="dest-card" id="cape-town" href="destinations.html#cape-town" onclick="showDestinationDetail('cape-town'); return false;" aria-label="Explore Cape Town &amp; Winelands, South Africa">
+      <div class="dest-card-bg" style="background-image: url('assets/photos/large/cape-town-1.jpg');"></div>
       <div class="dest-overlay">
         <div class="dest-where">South Africa</div>
         <div class="dest-name">Cape Town &amp; Winelands</div>
         <div class="dest-sub">Mountains, Sea &amp; Wine →</div>
       </div>
     </a>
-    <a class="dest-card dest-card-text" id="victoria-falls" href="contact.html?destination=Victoria%20Falls%2C%20Zambia%20%26amp%3B%20Zimbabwe" aria-label="Plan a trip to Victoria Falls, Zambia &amp; Zimbabwe">
+    <a class="dest-card" id="victoria-falls" href="destinations.html#victoria-falls" onclick="showDestinationDetail('victoria-falls'); return false;" aria-label="Explore Victoria Falls, Zambia &amp; Zimbabwe">
+      <div class="dest-card-bg" style="background-image: url('assets/photos/large/victoria-falls-1.jpg');"></div>
       <div class="dest-overlay">
         <div class="dest-where">Zambia &amp; Zimbabwe</div>
         <div class="dest-name">Victoria Falls</div>
         <div class="dest-sub">The Smoke that Thunders →</div>
       </div>
     </a>
-    <a class="dest-card dest-card-text" id="okavango" href="contact.html?destination=Okavango%20Delta%2C%20Botswana" aria-label="Plan a trip to Okavango Delta, Botswana">
+    <a class="dest-card" id="okavango" href="destinations.html#okavango" onclick="showDestinationDetail('okavango'); return false;" aria-label="Explore Okavango Delta, Botswana">
+      <div class="dest-card-bg" style="background-image: url('assets/photos/large/okavango-1.jpg');"></div>
       <div class="dest-overlay">
         <div class="dest-where">Botswana</div>
         <div class="dest-name">Okavango Delta</div>
         <div class="dest-sub">Water &amp; Wildlife →</div>
       </div>
     </a>
-    <a class="dest-card dest-card-text" id="namibia" href="contact.html?destination=Sossusvlei%20%26amp%3B%20Etosha%2C%20Namibia" aria-label="Plan a trip to Sossusvlei &amp; Etosha, Namibia">
+    <a class="dest-card" id="namibia" href="destinations.html#namibia" onclick="showDestinationDetail('namibia'); return false;" aria-label="Explore Sossusvlei &amp; Etosha, Namibia">
+      <div class="dest-card-bg" style="background-image: url('assets/photos/large/namibia-1.jpg');"></div>
       <div class="dest-overlay">
         <div class="dest-where">Namibia</div>
         <div class="dest-name">Sossusvlei &amp; Etosha</div>
         <div class="dest-sub">Desert Dunes →</div>
       </div>
     </a>
-    <a class="dest-card dest-card-text" id="marrakech" href="contact.html?destination=Marrakech%2C%20Morocco" aria-label="Plan a trip to Marrakech, Morocco">
+    <a class="dest-card" id="marrakech" href="destinations.html#marrakech" onclick="showDestinationDetail('marrakech'); return false;" aria-label="Explore Marrakech, Morocco">
+      <div class="dest-card-bg" style="background-image: url('assets/photos/large/marrakech-1.jpg');"></div>
       <div class="dest-overlay">
         <div class="dest-where">Morocco</div>
         <div class="dest-name">Marrakech</div>
         <div class="dest-sub">Souks &amp; Riads →</div>
       </div>
     </a>
-    <a class="dest-card dest-card-text" id="egypt" href="contact.html?destination=Cairo%20%26amp%3B%20the%20Nile%2C%20Egypt" aria-label="Plan a trip to Cairo &amp; the Nile, Egypt">
+    <a class="dest-card" id="egypt" href="destinations.html#egypt" onclick="showDestinationDetail('egypt'); return false;" aria-label="Explore Cairo &amp; the Nile, Egypt">
+      <div class="dest-card-bg" style="background-image: url('assets/photos/large/egypt-1.jpg');"></div>
       <div class="dest-overlay">
         <div class="dest-where">Egypt</div>
         <div class="dest-name">Cairo &amp; the Nile</div>
         <div class="dest-sub">Pyramids &amp; Cruises →</div>
       </div>
     </a>
-    <a class="dest-card dest-card-text" id="mauritius" href="contact.html?destination=Mauritius%2C%20Indian%20Ocean" aria-label="Plan a trip to Mauritius, Indian Ocean">
+    <a class="dest-card" id="mauritius" href="destinations.html#mauritius" onclick="showDestinationDetail('mauritius'); return false;" aria-label="Explore Mauritius, Indian Ocean">
+      <div class="dest-card-bg" style="background-image: url('assets/photos/large/mauritius-1.jpg');"></div>
       <div class="dest-overlay">
         <div class="dest-where">Indian Ocean</div>
         <div class="dest-name">Mauritius</div>
         <div class="dest-sub">Island Luxury →</div>
       </div>
     </a>
-    <a class="dest-card dest-card-text" id="seychelles" href="contact.html?destination=Seychelles%2C%20Indian%20Ocean" aria-label="Plan a trip to Seychelles, Indian Ocean">
+    <a class="dest-card" id="seychelles" href="destinations.html#seychelles" onclick="showDestinationDetail('seychelles'); return false;" aria-label="Explore Seychelles, Indian Ocean">
+      <div class="dest-card-bg" style="background-image: url('assets/photos/large/seychelles-1.jpg');"></div>
       <div class="dest-overlay">
         <div class="dest-where">Indian Ocean</div>
         <div class="dest-name">Seychelles</div>
@@ -559,84 +576,96 @@
     </div>
   </div>
   <div class="dest-grid dest-grid-text" style="margin-top: 1px;">
-    <a class="dest-card dest-card-text" id="london" href="contact.html?destination=London%20%26amp%3B%20Edinburgh%2C%20United%20Kingdom" aria-label="Plan a trip to London &amp; Edinburgh, United Kingdom">
+    <a class="dest-card" id="london" href="destinations.html#london" onclick="showDestinationDetail('london'); return false;" aria-label="Explore London &amp; Edinburgh, United Kingdom">
+      <div class="dest-card-bg" style="background-image: url('assets/photos/large/london-1.jpg');"></div>
       <div class="dest-overlay">
         <div class="dest-where">United Kingdom</div>
         <div class="dest-name">London &amp; Edinburgh</div>
-        <div class="dest-sub">Europe →</div>
+        <div class="dest-sub">Royal Britain →</div>
       </div>
     </a>
-    <a class="dest-card dest-card-text" id="rome" href="contact.html?destination=Rome%2C%20Florence%20%26amp%3B%20Venice%2C%20Italy" aria-label="Plan a trip to Rome, Florence &amp; Venice, Italy">
+    <a class="dest-card" id="rome" href="destinations.html#rome" onclick="showDestinationDetail('rome'); return false;" aria-label="Explore Rome, Florence &amp; Venice, Italy">
+      <div class="dest-card-bg" style="background-image: url('assets/photos/large/rome-1.jpg');"></div>
       <div class="dest-overlay">
         <div class="dest-where">Italy</div>
         <div class="dest-name">Rome, Florence &amp; Venice</div>
-        <div class="dest-sub">Europe →</div>
+        <div class="dest-sub">La Dolce Vita →</div>
       </div>
     </a>
-    <a class="dest-card dest-card-text" id="santorini" href="contact.html?destination=Santorini%20%26amp%3B%20Athens%2C%20Greece" aria-label="Plan a trip to Santorini &amp; Athens, Greece">
+    <a class="dest-card" id="santorini" href="destinations.html#santorini" onclick="showDestinationDetail('santorini'); return false;" aria-label="Explore Santorini &amp; Athens, Greece">
+      <div class="dest-card-bg" style="background-image: url('assets/photos/large/santorini-1.jpg');"></div>
       <div class="dest-overlay">
         <div class="dest-where">Greece</div>
         <div class="dest-name">Santorini &amp; Athens</div>
-        <div class="dest-sub">Europe →</div>
+        <div class="dest-sub">Islands &amp; Ancient History →</div>
       </div>
     </a>
-    <a class="dest-card dest-card-text" id="istanbul" href="contact.html?destination=Istanbul%20%26amp%3B%20Cappadocia%2C%20T%C3%BCrkiye" aria-label="Plan a trip to Istanbul &amp; Cappadocia, Türkiye">
+    <a class="dest-card" id="istanbul" href="destinations.html#istanbul" onclick="showDestinationDetail('istanbul'); return false;" aria-label="Explore Istanbul &amp; Cappadocia, Türkiye">
+      <div class="dest-card-bg" style="background-image: url('assets/photos/large/istanbul-1.jpg');"></div>
       <div class="dest-overlay">
         <div class="dest-where">Türkiye</div>
         <div class="dest-name">Istanbul &amp; Cappadocia</div>
-        <div class="dest-sub">Europe &amp; Asia →</div>
+        <div class="dest-sub">East Meets West →</div>
       </div>
     </a>
-    <a class="dest-card dest-card-text" id="thailand" href="contact.html?destination=Bangkok%20%26amp%3B%20Phuket%2C%20Thailand" aria-label="Plan a trip to Bangkok &amp; Phuket, Thailand">
+    <a class="dest-card" id="thailand" href="destinations.html#thailand" onclick="showDestinationDetail('thailand'); return false;" aria-label="Explore Bangkok &amp; Phuket, Thailand">
+      <div class="dest-card-bg" style="background-image: url('assets/photos/large/thailand-1.jpg');"></div>
       <div class="dest-overlay">
         <div class="dest-where">Thailand</div>
         <div class="dest-name">Bangkok &amp; Phuket</div>
-        <div class="dest-sub">Asia →</div>
+        <div class="dest-sub">Temples &amp; Islands →</div>
       </div>
     </a>
-    <a class="dest-card dest-card-text" id="japan" href="contact.html?destination=Tokyo%20%26amp%3B%20Kyoto%2C%20Japan" aria-label="Plan a trip to Tokyo &amp; Kyoto, Japan">
+    <a class="dest-card" id="japan" href="destinations.html#japan" onclick="showDestinationDetail('japan'); return false;" aria-label="Explore Tokyo &amp; Kyoto, Japan">
+      <div class="dest-card-bg" style="background-image: url('assets/photos/large/japan-1.jpg');"></div>
       <div class="dest-overlay">
         <div class="dest-where">Japan</div>
         <div class="dest-name">Tokyo &amp; Kyoto</div>
-        <div class="dest-sub">Asia →</div>
+        <div class="dest-sub">Neon &amp; Tradition →</div>
       </div>
     </a>
-    <a class="dest-card dest-card-text" id="singapore" href="contact.html?destination=Singapore%20%26amp%3B%20Malaysia%2C%20Southeast%20Asia" aria-label="Plan a trip to Singapore &amp; Malaysia, Southeast Asia">
+    <a class="dest-card" id="singapore" href="destinations.html#singapore" onclick="showDestinationDetail('singapore'); return false;" aria-label="Explore Singapore &amp; Malaysia, Southeast Asia">
+      <div class="dest-card-bg" style="background-image: url('assets/photos/large/singapore-1.jpg');"></div>
       <div class="dest-overlay">
         <div class="dest-where">Southeast Asia</div>
         <div class="dest-name">Singapore &amp; Malaysia</div>
-        <div class="dest-sub">Asia →</div>
+        <div class="dest-sub">Garden City &amp; Beyond →</div>
       </div>
     </a>
-    <a class="dest-card dest-card-text" id="india" href="contact.html?destination=Delhi%2C%20Agra%20%26amp%3B%20Goa%2C%20India" aria-label="Plan a trip to Delhi, Agra &amp; Goa, India">
+    <a class="dest-card" id="india" href="destinations.html#india" onclick="showDestinationDetail('india'); return false;" aria-label="Explore Delhi, Agra &amp; Goa, India">
+      <div class="dest-card-bg" style="background-image: url('assets/photos/large/india-1.jpg');"></div>
       <div class="dest-overlay">
         <div class="dest-where">India</div>
         <div class="dest-name">Delhi, Agra &amp; Goa</div>
-        <div class="dest-sub">Asia →</div>
+        <div class="dest-sub">Golden Triangle &amp; Beaches →</div>
       </div>
     </a>
-    <a class="dest-card dest-card-text" id="doha" href="contact.html?destination=Doha%20%26amp%3B%20Abu%20Dhabi%2C%20Qatar%20%26amp%3B%20UAE" aria-label="Plan a trip to Doha &amp; Abu Dhabi, Qatar &amp; UAE">
+    <a class="dest-card" id="doha" href="destinations.html#doha" onclick="showDestinationDetail('doha'); return false;" aria-label="Explore Doha &amp; Abu Dhabi, Qatar &amp; UAE">
+      <div class="dest-card-bg" style="background-image: url('assets/photos/large/doha-1.jpg');"></div>
       <div class="dest-overlay">
         <div class="dest-where">Qatar &amp; UAE</div>
         <div class="dest-name">Doha &amp; Abu Dhabi</div>
-        <div class="dest-sub">Middle East →</div>
+        <div class="dest-sub">Gulf Luxury →</div>
       </div>
     </a>
-    <a class="dest-card dest-card-text" id="new-york" href="contact.html?destination=New%20York%20%26amp%3B%20Orlando%2C%20USA" aria-label="Plan a trip to New York &amp; Orlando, USA">
+    <a class="dest-card" id="new-york" href="destinations.html#new-york" onclick="showDestinationDetail('new-york'); return false;" aria-label="Explore New York &amp; Orlando, USA">
+      <div class="dest-card-bg" style="background-image: url('assets/photos/large/new-york-1.jpg');"></div>
       <div class="dest-overlay">
         <div class="dest-where">USA</div>
         <div class="dest-name">New York &amp; Orlando</div>
-        <div class="dest-sub">The Americas →</div>
+        <div class="dest-sub">Big City &amp; Theme Parks →</div>
       </div>
     </a>
-    <a class="dest-card dest-card-text" id="cancun" href="contact.html?destination=Canc%C3%BAn%20%26amp%3B%20the%20Caribbean%2C%20Mexico%20%26amp%3B%20Islands" aria-label="Plan a trip to Cancún &amp; the Caribbean, Mexico &amp; Islands">
+    <a class="dest-card" id="cancun" href="destinations.html#cancun" onclick="showDestinationDetail('cancun'); return false;" aria-label="Explore Cancún &amp; the Caribbean, Mexico &amp; Islands">
+      <div class="dest-card-bg" style="background-image: url('assets/photos/large/cancun-1.jpg');"></div>
       <div class="dest-overlay">
         <div class="dest-where">Mexico &amp; Islands</div>
         <div class="dest-name">Cancún &amp; the Caribbean</div>
-        <div class="dest-sub">The Americas →</div>
+        <div class="dest-sub">Turquoise Seas →</div>
       </div>
     </a>
-    <a class="dest-card dest-card-text" id="sydney" href="contact.html?destination=Sydney%20%26amp%3B%20Auckland%2C%20Australia%20%26amp%3B%20New%20Zealand" aria-label="Plan a trip to Sydney &amp; Auckland, Australia &amp; New Zealand">
+    <a class="dest-card" id="sydney" href="destinations.html#sydney" onclick="showDestinationDetail('sydney'); return false;" aria-label="Explore Sydney &amp; Auckland, Australia &amp; New Zealand">
+      <div class="dest-card-bg" style="background-image: url('assets/photos/large/sydney-1.jpg');"></div>
       <div class="dest-overlay">
         <div class="dest-where">Australia &amp; New Zealand</div>
         <div class="dest-name">Sydney &amp; Auckland</div>
@@ -1074,6 +1103,1487 @@
       </div>
     </div>
   </div>
+
+<!-- DEST-GUIDES:START (generated by tools/build_destinations.py from tools/destinations.json -- edit the JSON, not this block) -->
+  <div id="detail-uganda-anywhere">
+    <div class="section-eyebrow">Destination Guide · Nationwide</div>
+    <h2 class="section-title">Anywhere in <em>Uganda</em></h2>
+    <div class="gold-line"></div>
+
+    <div class="dest-gallery">
+      <div class="dest-gallery-item" style="background-image: url('assets/photos/large/uganda-anywhere-1.jpg');" role="img" aria-label="Snow on Margherita Peak in the Rwenzori Mountains"></div>
+      <div class="dest-gallery-item" style="background-image: url('assets/photos/thumb/uganda-anywhere-2.jpg');" role="img" aria-label="Kampala and Lake Victoria from above"></div>
+      <div class="dest-gallery-item" style="background-image: url('assets/photos/thumb/uganda-anywhere-3.jpg');" role="img" aria-label="Karamojong dancers in north-east Uganda"></div>
+    </div>
+
+    <div class="detail-grid">
+      <div>
+        <h3 style="color: var(--gold); font-family: 'Cormorant Garamond', serif; font-size: 1.4rem; margin-bottom: 1rem;">Overview</h3>
+        <p style="color: var(--text-light); line-height: 1.8;">The famous parks are only the start. Uganda packs snow-capped mountains, crater lakes, cattle country and a capital that never sleeps into a country the size of Britain. Tell us what moves you and we will build the route: a Kampala weekend of rooftop bars and craft markets, a week climbing into the glaciers of the Rwenzori, or a journey north into Karamoja, where the land opens up and traditions run deep.</p>
+
+        <h3 style="color: var(--gold); font-family: 'Cormorant Garamond', serif; font-size: 1.4rem; margin-top: 2rem; margin-bottom: 1rem;">Highlights</h3>
+        <ul style="list-style: none; color: var(--text-light); line-height: 2.2;">
+          <li>✓ <strong style="color: var(--cream);">Kampala</strong> — Kasubi Tombs, Owino market, Gaddafi Mosque views and a lively food and music scene</li>
+          <li>✓ <strong style="color: var(--cream);">Rwenzori Mountains</strong> — The Mountains of the Moon, with equatorial glaciers and giant lobelias</li>
+          <li>✓ <strong style="color: var(--cream);">Karamoja</strong> — Manyattas, wide plains and the cultural heart of Uganda's north east</li>
+          <li>✓ <strong style="color: var(--cream);">Crater Lakes</strong> — Swim, cycle and picnic around the volcanic lakes near Fort Portal</li>
+          <li>✓ <strong style="color: var(--cream);">Your Own Route</strong> — Mix parks, culture and rest in any order, from three days to three weeks</li>
+        </ul>
+
+        <h3 style="color: var(--gold); font-family: 'Cormorant Garamond', serif; font-size: 1.4rem; margin-top: 2rem; margin-bottom: 1rem;">Best Time to Visit</h3>
+        <p style="color: var(--text-light); line-height: 1.8;">Uganda sits on the equator, so it is green and pleasant all year. The drier months (June to September and December to February) are best for hiking, long drives and the Rwenzori. The short rains of March to May and October to November bring lush scenery, fewer visitors and lower lodge rates.</p>
+      </div>
+
+      <div>
+        <div style="background: var(--dark-3); padding: 2rem; border-radius: 4px; margin-bottom: 2rem;">
+          <h4 style="color: #F5B942; font-size: 0.8rem; letter-spacing: 0.2em; text-transform: uppercase; margin-bottom: 1rem;">Quick Facts</h4>
+          <ul style="list-style: none; color: var(--text-muted); line-height: 2.2;">
+            <li>📍 <strong style="color: var(--text-light);">Coverage:</strong> All of Uganda, from Arua to Kabale</li>
+            <li>🏔️ <strong style="color: var(--text-light);">Highest Point:</strong> Margherita Peak, 5,109 m</li>
+            <li>🌡️ <strong style="color: var(--text-light);">Climate:</strong> Warm year-round, cooler in the hills</li>
+            <li>🗣️ <strong style="color: var(--text-light);">Languages:</strong> English, Luganda, Swahili &amp; more</li>
+            <li>🚙 <strong style="color: var(--text-light);">Getting Around:</strong> Private 4x4 with driver-guide or domestic flights</li>
+          </ul>
+        </div>
+
+        <div style="background: var(--dark-3); padding: 2rem; border-radius: 4px;">
+          <h4 style="color: #F5B942; font-size: 0.8rem; letter-spacing: 0.2em; text-transform: uppercase; margin-bottom: 1rem;">Plan Your Visit</h4>
+          <p style="color: var(--text-muted); line-height: 1.8;">Every Uganda trip we plan is private and built around you. We handle vehicles, guides, permits, lodges and domestic flights, with a Kampala team on call the whole way.</p>
+          <a class="btn-primary dest-plan-btn" href="contact.html?destination=Anywhere%20in%20Uganda%2C%20Nationwide">Plan This Trip</a>
+        </div>
+      </div>
+    </div>
+    <p class="dest-photo-credit">Photos: <a href="https://commons.wikimedia.org/wiki/File:Alexandra_Peak_Margherita_Peak_Rwenzori.jpg" rel="noopener" target="_blank" style="color: inherit;">Snow on Margherita Peak in the Rwenzori Mountains</a> by Rafał Kozubek (<a href="https://creativecommons.org/licenses/by-sa/4.0" rel="noopener" target="_blank" style="color: inherit;">CC BY-SA 4.0</a>) · <a href="https://commons.wikimedia.org/wiki/File:Lake_Victoria-_Kampala-Uganda_1.jpg" rel="noopener" target="_blank" style="color: inherit;">Kampala and Lake Victoria from above</a> by Monica2168 (<a href="https://creativecommons.org/licenses/by-sa/4.0" rel="noopener" target="_blank" style="color: inherit;">CC BY-SA 4.0</a>) · <a href="https://commons.wikimedia.org/wiki/File:Karamojong_Dance.jpg" rel="noopener" target="_blank" style="color: inherit;">Karamojong dancers in north-east Uganda</a> by William K Olwit (<a href="https://creativecommons.org/licenses/by-sa/4.0" rel="noopener" target="_blank" style="color: inherit;">CC BY-SA 4.0</a>), via Wikimedia Commons.</p>
+  </div>
+
+  <div id="detail-zanzibar">
+    <div class="section-eyebrow">Destination Guide · Tanzania</div>
+    <h2 class="section-title"><em>Zanzibar</em></h2>
+    <div class="gold-line"></div>
+
+    <div class="dest-gallery">
+      <div class="dest-gallery-item" style="background-image: url('assets/photos/large/zanzibar-1.jpg');" role="img" aria-label="Palm-lined beach at Kizimkazi, Zanzibar"></div>
+      <div class="dest-gallery-item" style="background-image: url('assets/photos/thumb/zanzibar-2.jpg');" role="img" aria-label="Dhow sailing at sunset off Stone Town"></div>
+      <div class="dest-gallery-item" style="background-image: url('assets/photos/thumb/zanzibar-3.jpg');" role="img" aria-label="Stone Town waterfront, Zanzibar"></div>
+    </div>
+
+    <div class="detail-grid">
+      <div>
+        <h3 style="color: var(--gold); font-family: 'Cormorant Garamond', serif; font-size: 1.4rem; margin-bottom: 1rem;">Overview</h3>
+        <p style="color: var(--text-light); line-height: 1.8;">Powder-white sand, turquoise water and the scent of cloves on the breeze. Zanzibar is the easiest way to end an East African safari with your feet in the sea. Wander the carved doors and spice markets of Stone Town, a UNESCO World Heritage Site, then settle into a beach villa on the north or east coast for slow days of snorkelling, dhow cruises and seafood suppers on the sand.</p>
+
+        <h3 style="color: var(--gold); font-family: 'Cormorant Garamond', serif; font-size: 1.4rem; margin-top: 2rem; margin-bottom: 1rem;">Highlights</h3>
+        <ul style="list-style: none; color: var(--text-light); line-height: 2.2;">
+          <li>✓ <strong style="color: var(--cream);">Stone Town</strong> — Winding alleys, Swahili architecture and the Forodhani night food market</li>
+          <li>✓ <strong style="color: var(--cream);">Beaches</strong> — Nungwi and Kendwa for sunsets, Paje and Matemwe for calm lagoons</li>
+          <li>✓ <strong style="color: var(--cream);">Spice Tours</strong> — Taste cloves, vanilla and cinnamon straight from the farm</li>
+          <li>✓ <strong style="color: var(--cream);">Mnemba Atoll</strong> — Snorkel with turtles and dolphins in clear reef water</li>
+          <li>✓ <strong style="color: var(--cream);">Safari &amp; Beach</strong> — Fly in straight from the Serengeti or from Entebbe via Dar es Salaam</li>
+        </ul>
+
+        <h3 style="color: var(--gold); font-family: 'Cormorant Garamond', serif; font-size: 1.4rem; margin-top: 2rem; margin-bottom: 1rem;">Best Time to Visit</h3>
+        <p style="color: var(--text-light); line-height: 1.8;">June to October is dry, sunny and breezy, ideal for the beach. December to February is hot and calm, perfect for diving. The long rains fall from late March to May, when some resorts close.</p>
+      </div>
+
+      <div>
+        <div style="background: var(--dark-3); padding: 2rem; border-radius: 4px; margin-bottom: 2rem;">
+          <h4 style="color: #F5B942; font-size: 0.8rem; letter-spacing: 0.2em; text-transform: uppercase; margin-bottom: 1rem;">Quick Facts</h4>
+          <ul style="list-style: none; color: var(--text-muted); line-height: 2.2;">
+            <li>📍 <strong style="color: var(--text-light);">Location:</strong> Indian Ocean, off the coast of Tanzania</li>
+            <li>✈️ <strong style="color: var(--text-light);">From Entebbe:</strong> About 3 hours with one connection</li>
+            <li>🌟 <strong style="color: var(--text-light);">UNESCO:</strong> Stone Town World Heritage Site</li>
+            <li>🌡️ <strong style="color: var(--text-light);">Sea Temperature:</strong> 26–29°C year-round</li>
+            <li>🛂 <strong style="color: var(--text-light);">Entry:</strong> Tanzania visa or East Africa entry rules apply</li>
+          </ul>
+        </div>
+
+        <div style="background: var(--dark-3); padding: 2rem; border-radius: 4px;">
+          <h4 style="color: #F5B942; font-size: 0.8rem; letter-spacing: 0.2em; text-transform: uppercase; margin-bottom: 1rem;">Plan Your Visit</h4>
+          <p style="color: var(--text-muted); line-height: 1.8;">We book flights, transfers, beach villas and Stone Town boutique hotels, and can add Zanzibar to any Uganda or Tanzania safari as one seamless trip.</p>
+          <a class="btn-primary dest-plan-btn" href="contact.html?destination=Zanzibar%2C%20Tanzania">Plan This Trip</a>
+        </div>
+      </div>
+    </div>
+    <p class="dest-photo-credit">Photos: <a href="https://commons.wikimedia.org/wiki/File:Beach_Coconut_Kizimkazi_Zanzibar_Nov26_A7CR_17906.jpg" rel="noopener" target="_blank" style="color: inherit;">Palm-lined beach at Kizimkazi</a> by Timothy A. Gonsalves (<a href="https://creativecommons.org/licenses/by-sa/4.0" rel="noopener" target="_blank" style="color: inherit;">CC BY-SA 4.0</a>) · <a href="https://commons.wikimedia.org/wiki/File:Sail_Boat_Sunset_Stone_Town_Zanzibar_Oct26_OM3_1123.jpg" rel="noopener" target="_blank" style="color: inherit;">Dhow sailing at sunset off Stone Town</a> by Timothy A. Gonsalves (<a href="https://creativecommons.org/licenses/by-sa/4.0" rel="noopener" target="_blank" style="color: inherit;">CC BY-SA 4.0</a>) · <a href="https://commons.wikimedia.org/wiki/File:South_Waterfront_Stone_Town_Oct26_A7CR_14689.jpg" rel="noopener" target="_blank" style="color: inherit;">Stone Town waterfront</a> by Timothy A. Gonsalves (<a href="https://creativecommons.org/licenses/by-sa/4.0" rel="noopener" target="_blank" style="color: inherit;">CC BY-SA 4.0</a>), via Wikimedia Commons.</p>
+  </div>
+
+  <div id="detail-serengeti">
+    <div class="section-eyebrow">Destination Guide · Tanzania</div>
+    <h2 class="section-title">Serengeti &amp; <em>Ngorongoro</em></h2>
+    <div class="gold-line"></div>
+
+    <div class="dest-gallery">
+      <div class="dest-gallery-item" style="background-image: url('assets/photos/large/serengeti-1.jpg');" role="img" aria-label="Ngorongoro Conservation Area landscape, Tanzania"></div>
+      <div class="dest-gallery-item" style="background-image: url('assets/photos/thumb/serengeti-2.jpg');" role="img" aria-label="Male lion in the Serengeti"></div>
+      <div class="dest-gallery-item" style="background-image: url('assets/photos/thumb/serengeti-3.jpg');" role="img" aria-label="Grant&#x27;s gazelle on the Serengeti plains"></div>
+    </div>
+
+    <div class="detail-grid">
+      <div>
+        <h3 style="color: var(--gold); font-family: 'Cormorant Garamond', serif; font-size: 1.4rem; margin-bottom: 1rem;">Overview</h3>
+        <p style="color: var(--text-light); line-height: 1.8;">Endless golden plains, huge skies and the greatest wildlife show on Earth. Over a million wildebeest and zebra circle the Serengeti every year, followed closely by lions, cheetahs and crocodiles. Pair it with the Ngorongoro Crater, a collapsed volcano whose floor holds one of Africa's densest concentrations of game, including the rare black rhino.</p>
+
+        <h3 style="color: var(--gold); font-family: 'Cormorant Garamond', serif; font-size: 1.4rem; margin-top: 2rem; margin-bottom: 1rem;">Highlights</h3>
+        <ul style="list-style: none; color: var(--text-light); line-height: 2.2;">
+          <li>✓ <strong style="color: var(--cream);">The Great Migration</strong> — Herds on the move, with river crossings from July to October</li>
+          <li>✓ <strong style="color: var(--cream);">Big Cat Country</strong> — Some of Africa's best lion, leopard and cheetah sightings</li>
+          <li>✓ <strong style="color: var(--cream);">Ngorongoro Crater</strong> — A day drive among the Big Five inside an ancient caldera</li>
+          <li>✓ <strong style="color: var(--cream);">Hot Air Balloon</strong> — Float over the plains at sunrise, with breakfast in the bush</li>
+          <li>✓ <strong style="color: var(--cream);">Calving Season</strong> — Thousands of newborn wildebeest in the southern plains, January to March</li>
+        </ul>
+
+        <h3 style="color: var(--gold); font-family: 'Cormorant Garamond', serif; font-size: 1.4rem; margin-top: 2rem; margin-bottom: 1rem;">Best Time to Visit</h3>
+        <p style="color: var(--text-light); line-height: 1.8;">Game viewing is excellent all year, so the best time depends on where the herds are. June to October is dry, with river crossings in the north. January to March brings the calving season in the south. April and May are wet but quiet and good value.</p>
+      </div>
+
+      <div>
+        <div style="background: var(--dark-3); padding: 2rem; border-radius: 4px; margin-bottom: 2rem;">
+          <h4 style="color: #F5B942; font-size: 0.8rem; letter-spacing: 0.2em; text-transform: uppercase; margin-bottom: 1rem;">Quick Facts</h4>
+          <ul style="list-style: none; color: var(--text-muted); line-height: 2.2;">
+            <li>📍 <strong style="color: var(--text-light);">Location:</strong> Northern Tanzania</li>
+            <li>🦓 <strong style="color: var(--text-light);">Migration:</strong> 1.5 million+ wildebeest</li>
+            <li>🌿 <strong style="color: var(--text-light);">Serengeti Area:</strong> 14,750 sq km</li>
+            <li>🌋 <strong style="color: var(--text-light);">Crater Floor:</strong> About 260 sq km</li>
+            <li>🌟 <strong style="color: var(--text-light);">UNESCO:</strong> Both are World Heritage Sites</li>
+          </ul>
+        </div>
+
+        <div style="background: var(--dark-3); padding: 2rem; border-radius: 4px;">
+          <h4 style="color: #F5B942; font-size: 0.8rem; letter-spacing: 0.2em; text-transform: uppercase; margin-bottom: 1rem;">Plan Your Visit</h4>
+          <p style="color: var(--text-muted); line-height: 1.8;">We match your dates to the herds, book camps that move with the migration, and arrange flights from Entebbe via Kilimanjaro or Arusha.</p>
+          <a class="btn-primary dest-plan-btn" href="contact.html?destination=Serengeti%20%26%20Ngorongoro%2C%20Tanzania">Plan This Trip</a>
+        </div>
+      </div>
+    </div>
+    <p class="dest-photo-credit">Photos: <a href="https://commons.wikimedia.org/wiki/File:Paisaje_en_la_zona_de_conservaci%C3%B3n_de_Ngorongoro,_Tanzania,_2024-05-27,_DD_56.jpg" rel="noopener" target="_blank" style="color: inherit;">Ngorongoro Conservation Area landscape</a> by Diego Delso (<a href="https://creativecommons.org/licenses/by-sa/4.0" rel="noopener" target="_blank" style="color: inherit;">CC BY-SA 4.0</a>) · <a href="https://commons.wikimedia.org/wiki/File:002_The_lion_king_Snyggve_in_the_Serengeti_National_Park_Photo_by_Giles_Laurent.jpg" rel="noopener" target="_blank" style="color: inherit;">Male lion in the Serengeti</a> by Giles Laurent (<a href="https://creativecommons.org/licenses/by-sa/4.0" rel="noopener" target="_blank" style="color: inherit;">CC BY-SA 4.0</a>) · <a href="https://commons.wikimedia.org/wiki/File:022_Grant%27s_gazelle_in_the_Serengeti_National_Park_Photo_by_Giles_Laurent.jpg" rel="noopener" target="_blank" style="color: inherit;">Grant&#x27;s gazelle on the Serengeti plains</a> by Giles Laurent (<a href="https://creativecommons.org/licenses/by-sa/4.0" rel="noopener" target="_blank" style="color: inherit;">CC BY-SA 4.0</a>), via Wikimedia Commons.</p>
+  </div>
+
+  <div id="detail-kilimanjaro">
+    <div class="section-eyebrow">Destination Guide · Tanzania</div>
+    <h2 class="section-title">Mount <em>Kilimanjaro</em></h2>
+    <div class="gold-line"></div>
+
+    <div class="dest-gallery">
+      <div class="dest-gallery-item" style="background-image: url('assets/photos/large/kilimanjaro-1.jpg');" role="img" aria-label="Kilimanjaro rising above the acacia plains"></div>
+      <div class="dest-gallery-item" style="background-image: url('assets/photos/thumb/kilimanjaro-2.jpg');" role="img" aria-label="Snow-capped Kilimanjaro above the clouds"></div>
+      <div class="dest-gallery-item" style="background-image: url('assets/photos/thumb/kilimanjaro-3.jpg');" role="img" aria-label="Kilimanjaro&#x27;s summit above a sea of cloud"></div>
+    </div>
+
+    <div class="detail-grid">
+      <div>
+        <h3 style="color: var(--gold); font-family: 'Cormorant Garamond', serif; font-size: 1.4rem; margin-bottom: 1rem;">Overview</h3>
+        <p style="color: var(--text-light); line-height: 1.8;">Stand on the Roof of Africa. Kilimanjaro is the world's tallest free-standing mountain and one of the Seven Summits you can walk to without technical climbing. In a week you pass through rainforest, heather and alpine desert to the glaciers of Uhuru Peak, watching the sun rise over the plains far below. It is a true challenge and a lifelong memory.</p>
+
+        <h3 style="color: var(--gold); font-family: 'Cormorant Garamond', serif; font-size: 1.4rem; margin-top: 2rem; margin-bottom: 1rem;">Highlights</h3>
+        <ul style="list-style: none; color: var(--text-light); line-height: 2.2;">
+          <li>✓ <strong style="color: var(--cream);">Uhuru Peak</strong> — 5,895 m, the highest point in Africa</li>
+          <li>✓ <strong style="color: var(--cream);">Five Climate Zones</strong> — From rainforest to arctic summit in a single trek</li>
+          <li>✓ <strong style="color: var(--cream);">Machame &amp; Lemosho</strong> — Scenic routes with the best acclimatisation and success rates</li>
+          <li>✓ <strong style="color: var(--cream);">Expert Crews</strong> — Licensed guides, porters, cooks and daily health checks</li>
+          <li>✓ <strong style="color: var(--cream);">Celebrate After</strong> — Recover on safari or on a Zanzibar beach</li>
+        </ul>
+
+        <h3 style="color: var(--gold); font-family: 'Cormorant Garamond', serif; font-size: 1.4rem; margin-top: 2rem; margin-bottom: 1rem;">Best Time to Visit</h3>
+        <p style="color: var(--text-light); line-height: 1.8;">The driest months are January to mid-March and June to October, with clear skies and stable conditions. The long rains of April and May make trails slippery, and November brings short rains.</p>
+      </div>
+
+      <div>
+        <div style="background: var(--dark-3); padding: 2rem; border-radius: 4px; margin-bottom: 2rem;">
+          <h4 style="color: #F5B942; font-size: 0.8rem; letter-spacing: 0.2em; text-transform: uppercase; margin-bottom: 1rem;">Quick Facts</h4>
+          <ul style="list-style: none; color: var(--text-muted); line-height: 2.2;">
+            <li>📍 <strong style="color: var(--text-light);">Location:</strong> Northern Tanzania, near Moshi</li>
+            <li>🏔️ <strong style="color: var(--text-light);">Summit:</strong> Uhuru Peak, 5,895 m</li>
+            <li>🥾 <strong style="color: var(--text-light);">Trek Length:</strong> 6–9 days depending on route</li>
+            <li>💪 <strong style="color: var(--text-light);">Difficulty:</strong> No technical climbing, good fitness needed</li>
+            <li>🌟 <strong style="color: var(--text-light);">UNESCO:</strong> Kilimanjaro National Park</li>
+          </ul>
+        </div>
+
+        <div style="background: var(--dark-3); padding: 2rem; border-radius: 4px;">
+          <h4 style="color: #F5B942; font-size: 0.8rem; letter-spacing: 0.2em; text-transform: uppercase; margin-bottom: 1rem;">Plan Your Visit</h4>
+          <p style="color: var(--text-muted); line-height: 1.8;">We book reputable operators with strong safety records, park fees, gear hire and hotels in Moshi, plus flights to Kilimanjaro International Airport.</p>
+          <a class="btn-primary dest-plan-btn" href="contact.html?destination=Kilimanjaro%2C%20Tanzania">Plan This Trip</a>
+        </div>
+      </div>
+    </div>
+    <p class="dest-photo-credit">Photos: <a href="https://commons.wikimedia.org/wiki/File:Kilimanjaro_from_Amboseli.jpg" rel="noopener" target="_blank" style="color: inherit;">Kilimanjaro rising above the acacia plains</a> by Sergey Pesterev (<a href="https://creativecommons.org/licenses/by-sa/4.0" rel="noopener" target="_blank" style="color: inherit;">CC BY-SA 4.0</a>) · <a href="https://commons.wikimedia.org/wiki/File:Kilimanjaro,_Tanzania,_2024-05-22,_DD_109.jpg" rel="noopener" target="_blank" style="color: inherit;">Snow-capped Kilimanjaro above the clouds</a> by Diego Delso (<a href="https://creativecommons.org/licenses/by-sa/4.0" rel="noopener" target="_blank" style="color: inherit;">CC BY-SA 4.0</a>) · <a href="https://commons.wikimedia.org/wiki/File:Kilimanjaro,_Tanzania,_2024-05-22,_DD_110.jpg" rel="noopener" target="_blank" style="color: inherit;">Kilimanjaro&#x27;s summit above a sea of cloud</a> by Diego Delso (<a href="https://creativecommons.org/licenses/by-sa/4.0" rel="noopener" target="_blank" style="color: inherit;">CC BY-SA 4.0</a>), via Wikimedia Commons.</p>
+  </div>
+
+  <div id="detail-masai-mara">
+    <div class="section-eyebrow">Destination Guide · Kenya</div>
+    <h2 class="section-title">Masai <em>Mara</em></h2>
+    <div class="gold-line"></div>
+
+    <div class="dest-gallery">
+      <div class="dest-gallery-item" style="background-image: url('assets/photos/large/masai-mara-1.jpg');" role="img" aria-label="Zebras with wildebeest herds in the Masai Mara"></div>
+      <div class="dest-gallery-item" style="background-image: url('assets/photos/thumb/masai-mara-2.jpg');" role="img" aria-label="Three giraffes on the Mara savannah"></div>
+      <div class="dest-gallery-item" style="background-image: url('assets/photos/thumb/masai-mara-3.jpg');" role="img" aria-label="Common eland resting in the Masai Mara"></div>
+    </div>
+
+    <div class="detail-grid">
+      <div>
+        <h3 style="color: var(--gold); font-family: 'Cormorant Garamond', serif; font-size: 1.4rem; margin-bottom: 1rem;">Overview</h3>
+        <p style="color: var(--text-light); line-height: 1.8;">Rolling grassland dotted with acacia, lion prides lazing in the sun and the Mara River churning with wildebeest. The Masai Mara is classic Africa, the setting of countless wildlife films, and it delivers. Stay in an intimate tented camp, head out on game drives at first light and meet the Maasai people whose land this has always been.</p>
+
+        <h3 style="color: var(--gold); font-family: 'Cormorant Garamond', serif; font-size: 1.4rem; margin-top: 2rem; margin-bottom: 1rem;">Highlights</h3>
+        <ul style="list-style: none; color: var(--text-light); line-height: 2.2;">
+          <li>✓ <strong style="color: var(--cream);">River Crossings</strong> — The dramatic peak of the Great Migration, July to October</li>
+          <li>✓ <strong style="color: var(--cream);">Big Cats</strong> — Famous for lions, leopards and cheetahs on the open plains</li>
+          <li>✓ <strong style="color: var(--cream);">Private Conservancies</strong> — Fewer vehicles, night drives and walking safaris</li>
+          <li>✓ <strong style="color: var(--cream);">Maasai Culture</strong> — Village visits led by the community</li>
+          <li>✓ <strong style="color: var(--cream);">Balloon Safari</strong> — Sunrise over the Mara with a champagne breakfast</li>
+        </ul>
+
+        <h3 style="color: var(--gold); font-family: 'Cormorant Garamond', serif; font-size: 1.4rem; margin-top: 2rem; margin-bottom: 1rem;">Best Time to Visit</h3>
+        <p style="color: var(--text-light); line-height: 1.8;">July to October for the migration. January and February are dry and quieter, with great predator viewing. April and May bring the long rains, lush grass and low rates.</p>
+      </div>
+
+      <div>
+        <div style="background: var(--dark-3); padding: 2rem; border-radius: 4px; margin-bottom: 2rem;">
+          <h4 style="color: #F5B942; font-size: 0.8rem; letter-spacing: 0.2em; text-transform: uppercase; margin-bottom: 1rem;">Quick Facts</h4>
+          <ul style="list-style: none; color: var(--text-muted); line-height: 2.2;">
+            <li>📍 <strong style="color: var(--text-light);">Location:</strong> South-western Kenya</li>
+            <li>🌿 <strong style="color: var(--text-light);">Area:</strong> 1,510 sq km reserve plus conservancies</li>
+            <li>🦁 <strong style="color: var(--text-light);">Known For:</strong> Highest lion density in Kenya</li>
+            <li>✈️ <strong style="color: var(--text-light);">Access:</strong> 45-minute flight from Nairobi</li>
+            <li>🌡️ <strong style="color: var(--text-light);">Altitude:</strong> About 1,500–2,100 m</li>
+          </ul>
+        </div>
+
+        <div style="background: var(--dark-3); padding: 2rem; border-radius: 4px;">
+          <h4 style="color: #F5B942; font-size: 0.8rem; letter-spacing: 0.2em; text-transform: uppercase; margin-bottom: 1rem;">Plan Your Visit</h4>
+          <p style="color: var(--text-muted); line-height: 1.8;">We book camps in the reserve or the quieter conservancies, flights from Nairobi or Kisumu, and can link the Mara to Uganda in a single itinerary.</p>
+          <a class="btn-primary dest-plan-btn" href="contact.html?destination=Masai%20Mara%2C%20Kenya">Plan This Trip</a>
+        </div>
+      </div>
+    </div>
+    <p class="dest-photo-credit">Photos: <a href="https://commons.wikimedia.org/wiki/File:Three_zebras_in_Masai_Mara_National_Park,_Kenya.jpg" rel="noopener" target="_blank" style="color: inherit;">Zebras with wildebeest herds in the Masai Mara</a> by Volodymyr Burdiak (<a href="https://creativecommons.org/licenses/by-sa/4.0" rel="noopener" target="_blank" style="color: inherit;">CC BY-SA 4.0</a>) · <a href="https://commons.wikimedia.org/wiki/File:Three_giraffes_01.jpg" rel="noopener" target="_blank" style="color: inherit;">Three giraffes on the Mara savannah</a> by Byrdyak (<a href="https://creativecommons.org/licenses/by-sa/4.0" rel="noopener" target="_blank" style="color: inherit;">CC BY-SA 4.0</a>) · <a href="https://commons.wikimedia.org/wiki/File:Eland_com%C3%BAn_(Taurotragus_oryx),_reserva_natural_Mas%C3%A1i_Mara,_Kenia,_2024-05-20,_DD_08.jpg" rel="noopener" target="_blank" style="color: inherit;">Common eland resting in the Masai Mara</a> by Diego Delso (<a href="https://creativecommons.org/licenses/by-sa/4.0" rel="noopener" target="_blank" style="color: inherit;">CC BY-SA 4.0</a>), via Wikimedia Commons.</p>
+  </div>
+
+  <div id="detail-diani">
+    <div class="section-eyebrow">Destination Guide · Kenya</div>
+    <h2 class="section-title">Diani &amp; <em>Mombasa</em></h2>
+    <div class="gold-line"></div>
+
+    <div class="dest-gallery">
+      <div class="dest-gallery-item" style="background-image: url('assets/photos/large/diani-1.jpg');" role="img" aria-label="Palms framing the turquoise sea at Diani Beach"></div>
+      <div class="dest-gallery-item" style="background-image: url('assets/photos/thumb/diani-2.jpg');" role="img" aria-label="Sunrise over Diani Beach"></div>
+      <div class="dest-gallery-item" style="background-image: url('assets/photos/thumb/diani-3.jpg');" role="img" aria-label="Inside Fort Jesus, Mombasa"></div>
+    </div>
+
+    <div class="detail-grid">
+      <div>
+        <h3 style="color: var(--gold); font-family: 'Cormorant Garamond', serif; font-size: 1.4rem; margin-bottom: 1rem;">Overview</h3>
+        <p style="color: var(--text-light); line-height: 1.8;">Kenya's coast mixes old Swahili history with some of Africa's best beaches. Explore Mombasa's Old Town and the 16th-century Fort Jesus, then head south to Diani, a long sweep of white sand fringed with palms, coral reefs and colobus monkeys. It is easy, relaxed and wonderful for families, honeymoons and a well-earned rest after safari.</p>
+
+        <h3 style="color: var(--gold); font-family: 'Cormorant Garamond', serif; font-size: 1.4rem; margin-top: 2rem; margin-bottom: 1rem;">Highlights</h3>
+        <ul style="list-style: none; color: var(--text-light); line-height: 2.2;">
+          <li>✓ <strong style="color: var(--cream);">Diani Beach</strong> — Regularly voted one of Africa's best beaches</li>
+          <li>✓ <strong style="color: var(--cream);">Fort Jesus</strong> — A Portuguese fort and UNESCO site in Mombasa's Old Town</li>
+          <li>✓ <strong style="color: var(--cream);">Wasini &amp; Kisite</strong> — Dhow trips, snorkelling and dolphins in a marine park</li>
+          <li>✓ <strong style="color: var(--cream);">Kite &amp; Dive</strong> — Kitesurfing, diving and deep-sea fishing</li>
+          <li>✓ <strong style="color: var(--cream);">Shimba Hills</strong> — A half-day safari with elephants and forest views</li>
+        </ul>
+
+        <h3 style="color: var(--gold); font-family: 'Cormorant Garamond', serif; font-size: 1.4rem; margin-top: 2rem; margin-bottom: 1rem;">Best Time to Visit</h3>
+        <p style="color: var(--text-light); line-height: 1.8;">December to March is hot, dry and calm. July to October is cooler and breezy, great for kitesurfing. The long rains fall from April to June.</p>
+      </div>
+
+      <div>
+        <div style="background: var(--dark-3); padding: 2rem; border-radius: 4px; margin-bottom: 2rem;">
+          <h4 style="color: #F5B942; font-size: 0.8rem; letter-spacing: 0.2em; text-transform: uppercase; margin-bottom: 1rem;">Quick Facts</h4>
+          <ul style="list-style: none; color: var(--text-muted); line-height: 2.2;">
+            <li>📍 <strong style="color: var(--text-light);">Location:</strong> Kenya's south coast</li>
+            <li>✈️ <strong style="color: var(--text-light);">From Nairobi:</strong> 1-hour flight or the SGR train</li>
+            <li>🌟 <strong style="color: var(--text-light);">UNESCO:</strong> Fort Jesus, Mombasa</li>
+            <li>🌡️ <strong style="color: var(--text-light);">Sea Temperature:</strong> 25–29°C</li>
+            <li>🐒 <strong style="color: var(--text-light);">Wildlife:</strong> Colobus monkeys, turtles, dolphins</li>
+          </ul>
+        </div>
+
+        <div style="background: var(--dark-3); padding: 2rem; border-radius: 4px;">
+          <h4 style="color: #F5B942; font-size: 0.8rem; letter-spacing: 0.2em; text-transform: uppercase; margin-bottom: 1rem;">Plan Your Visit</h4>
+          <p style="color: var(--text-muted); line-height: 1.8;">We book beach resorts and villas, flights or the train from Nairobi, and add the coast to a Kenya or Uganda safari.</p>
+          <a class="btn-primary dest-plan-btn" href="contact.html?destination=Diani%20%26%20Mombasa%2C%20Kenya">Plan This Trip</a>
+        </div>
+      </div>
+    </div>
+    <p class="dest-photo-credit">Photos: <a href="https://commons.wikimedia.org/wiki/File:Kenya_Diani_Beach_23_BG.jpg" rel="noopener" target="_blank" style="color: inherit;">Palms framing the turquoise sea at Diani Beach</a> by Bingar1234 (<a href="https://creativecommons.org/licenses/by-sa/4.0" rel="noopener" target="_blank" style="color: inherit;">CC BY-SA 4.0</a>) · <a href="https://commons.wikimedia.org/wiki/File:Diani_Beach_Sunrise_Kenya.jpg" rel="noopener" target="_blank" style="color: inherit;">Sunrise over Diani Beach</a> by Łukasz Ciesielski (<a href="https://creativecommons.org/licenses/by-sa/3.0" rel="noopener" target="_blank" style="color: inherit;">CC BY-SA 3.0</a>) · <a href="https://commons.wikimedia.org/wiki/File:Fort_jesus_mombasa_int.jpg" rel="noopener" target="_blank" style="color: inherit;">Inside Fort Jesus</a> by Kensta87 (<a href="https://creativecommons.org/licenses/by-sa/4.0" rel="noopener" target="_blank" style="color: inherit;">CC BY-SA 4.0</a>), via Wikimedia Commons.</p>
+  </div>
+
+  <div id="detail-nairobi">
+    <div class="section-eyebrow">Destination Guide · Kenya</div>
+    <h2 class="section-title"><em>Nairobi</em></h2>
+    <div class="gold-line"></div>
+
+    <div class="dest-gallery">
+      <div class="dest-gallery-item" style="background-image: url('assets/photos/large/nairobi-1.jpg');" role="img" aria-label="Buffalo grazing with the Nairobi skyline behind"></div>
+      <div class="dest-gallery-item" style="background-image: url('assets/photos/thumb/nairobi-2.jpg');" role="img" aria-label="Zebra in Nairobi National Park"></div>
+      <div class="dest-gallery-item" style="background-image: url('assets/photos/thumb/nairobi-3.jpg');" role="img" aria-label="Nairobi city skyline"></div>
+    </div>
+
+    <div class="detail-grid">
+      <div>
+        <h3 style="color: var(--gold); font-family: 'Cormorant Garamond', serif; font-size: 1.4rem; margin-bottom: 1rem;">Overview</h3>
+        <p style="color: var(--text-light); line-height: 1.8;">The only capital city in the world with a national park inside its limits, where giraffes graze against a skyline of glass towers. Nairobi is East Africa's business hub and a lively stopover, with great restaurants, art galleries and wildlife experiences you will not find anywhere else. Perfect for a business trip with a day of adventure on the side.</p>
+
+        <h3 style="color: var(--gold); font-family: 'Cormorant Garamond', serif; font-size: 1.4rem; margin-top: 2rem; margin-bottom: 1rem;">Highlights</h3>
+        <ul style="list-style: none; color: var(--text-light); line-height: 2.2;">
+          <li>✓ <strong style="color: var(--cream);">Nairobi National Park</strong> — Lions, rhinos and giraffes minutes from the city centre</li>
+          <li>✓ <strong style="color: var(--cream);">Sheldrick Elephant Orphanage</strong> — Watch rescued baby elephants at feeding time</li>
+          <li>✓ <strong style="color: var(--cream);">Giraffe Centre</strong> — Hand-feed endangered Rothschild's giraffes</li>
+          <li>✓ <strong style="color: var(--cream);">Karen Blixen Museum</strong> — The farmhouse behind Out of Africa</li>
+          <li>✓ <strong style="color: var(--cream);">Dining &amp; Nightlife</strong> — Nyama choma, rooftop bars and a creative food scene</li>
+        </ul>
+
+        <h3 style="color: var(--gold); font-family: 'Cormorant Garamond', serif; font-size: 1.4rem; margin-top: 2rem; margin-bottom: 1rem;">Best Time to Visit</h3>
+        <p style="color: var(--text-light); line-height: 1.8;">Nairobi is pleasant all year thanks to its altitude. June to October and January to February are driest. Expect showers from March to May and in November.</p>
+      </div>
+
+      <div>
+        <div style="background: var(--dark-3); padding: 2rem; border-radius: 4px; margin-bottom: 2rem;">
+          <h4 style="color: #F5B942; font-size: 0.8rem; letter-spacing: 0.2em; text-transform: uppercase; margin-bottom: 1rem;">Quick Facts</h4>
+          <ul style="list-style: none; color: var(--text-muted); line-height: 2.2;">
+            <li>📍 <strong style="color: var(--text-light);">Location:</strong> Central Kenya</li>
+            <li>✈️ <strong style="color: var(--text-light);">From Entebbe:</strong> About 1 hour 10 minutes</li>
+            <li>🏙️ <strong style="color: var(--text-light);">Altitude:</strong> About 1,795 m</li>
+            <li>🦒 <strong style="color: var(--text-light);">National Park:</strong> 117 sq km, inside the city</li>
+            <li>💼 <strong style="color: var(--text-light);">Ideal For:</strong> Business, stopovers, short breaks</li>
+          </ul>
+        </div>
+
+        <div style="background: var(--dark-3); padding: 2rem; border-radius: 4px;">
+          <h4 style="color: #F5B942; font-size: 0.8rem; letter-spacing: 0.2em; text-transform: uppercase; margin-bottom: 1rem;">Plan Your Visit</h4>
+          <p style="color: var(--text-muted); line-height: 1.8;">We book flights, airport transfers, business hotels and park excursions, and handle Kenya eTA travel authorisation where needed.</p>
+          <a class="btn-primary dest-plan-btn" href="contact.html?destination=Nairobi%2C%20Kenya">Plan This Trip</a>
+        </div>
+      </div>
+    </div>
+    <p class="dest-photo-credit">Photos: <a href="https://commons.wikimedia.org/wiki/File:Buffalo_Nairobi_Skyline_Savannah_Kenya_May19_R1600769.jpg" rel="noopener" target="_blank" style="color: inherit;">Buffalo grazing with the Nairobi skyline behind</a> by Timothy A. Gonsalves (<a href="https://creativecommons.org/licenses/by-sa/4.0" rel="noopener" target="_blank" style="color: inherit;">CC BY-SA 4.0</a>) · <a href="https://commons.wikimedia.org/wiki/File:Standing_zebra_at_Nairobi_National_Park.jpg" rel="noopener" target="_blank" style="color: inherit;">Zebra in Nairobi National Park</a> by Brihaspati (<a href="https://creativecommons.org/licenses/by-sa/4.0" rel="noopener" target="_blank" style="color: inherit;">CC BY-SA 4.0</a>) · <a href="https://commons.wikimedia.org/wiki/File:Skyline_of_Nairobi_06.jpg" rel="noopener" target="_blank" style="color: inherit;">Nairobi city skyline</a> by Cynthia Omondi (<a href="https://creativecommons.org/licenses/by/4.0" rel="noopener" target="_blank" style="color: inherit;">CC BY 4.0</a>), via Wikimedia Commons.</p>
+  </div>
+
+  <div id="detail-kigali">
+    <div class="section-eyebrow">Destination Guide · Rwanda</div>
+    <h2 class="section-title">Kigali &amp; <em>Volcanoes NP</em></h2>
+    <div class="gold-line"></div>
+
+    <div class="dest-gallery">
+      <div class="dest-gallery-item" style="background-image: url('assets/photos/large/kigali-1.jpg');" role="img" aria-label="Mountain gorilla in the Virunga forest"></div>
+      <div class="dest-gallery-item" style="background-image: url('assets/photos/thumb/kigali-2.jpg');" role="img" aria-label="Kigali lit up at night"></div>
+      <div class="dest-gallery-item" style="background-image: url('assets/photos/thumb/kigali-3.jpg');" role="img" aria-label="Golden monkey eating bamboo"></div>
+    </div>
+
+    <div class="detail-grid">
+      <div>
+        <h3 style="color: var(--gold); font-family: 'Cormorant Garamond', serif; font-size: 1.4rem; margin-bottom: 1rem;">Overview</h3>
+        <p style="color: var(--text-light); line-height: 1.8;">Rwanda is calm, green and beautifully kept. Start in Kigali, one of Africa's cleanest and safest capitals, with its moving Genocide Memorial, art studios and coffee culture. Then drive two hours north to Volcanoes National Park, where mist rolls over the Virunga peaks and mountain gorillas and golden monkeys live in the bamboo forest.</p>
+
+        <h3 style="color: var(--gold); font-family: 'Cormorant Garamond', serif; font-size: 1.4rem; margin-top: 2rem; margin-bottom: 1rem;">Highlights</h3>
+        <ul style="list-style: none; color: var(--text-light); line-height: 2.2;">
+          <li>✓ <strong style="color: var(--cream);">Gorilla Trekking</strong> — Spend an hour with a habituated gorilla family</li>
+          <li>✓ <strong style="color: var(--cream);">Golden Monkeys</strong> — Playful, rare primates in the bamboo</li>
+          <li>✓ <strong style="color: var(--cream);">Kigali Genocide Memorial</strong> — A powerful place of remembrance and learning</li>
+          <li>✓ <strong style="color: var(--cream);">Dian Fossey Hike</strong> — Walk to the tomb and research site of the famous primatologist</li>
+          <li>✓ <strong style="color: var(--cream);">Lake Kivu</strong> — Unwind on the shores at Gisenyi or Kibuye</li>
+        </ul>
+
+        <h3 style="color: var(--gold); font-family: 'Cormorant Garamond', serif; font-size: 1.4rem; margin-top: 2rem; margin-bottom: 1rem;">Best Time to Visit</h3>
+        <p style="color: var(--text-light); line-height: 1.8;">June to September and December to February are the driest months for trekking. Gorilla visits run all year, and the rainy months bring fewer visitors.</p>
+      </div>
+
+      <div>
+        <div style="background: var(--dark-3); padding: 2rem; border-radius: 4px; margin-bottom: 2rem;">
+          <h4 style="color: #F5B942; font-size: 0.8rem; letter-spacing: 0.2em; text-transform: uppercase; margin-bottom: 1rem;">Quick Facts</h4>
+          <ul style="list-style: none; color: var(--text-muted); line-height: 2.2;">
+            <li>📍 <strong style="color: var(--text-light);">Location:</strong> Northern Rwanda, 2 hours from Kigali</li>
+            <li>✈️ <strong style="color: var(--text-light);">From Entebbe:</strong> About 1 hour</li>
+            <li>🦍 <strong style="color: var(--text-light);">Permits:</strong> Limited daily, book early</li>
+            <li>🏔️ <strong style="color: var(--text-light);">Altitude:</strong> 2,400–4,507 m</li>
+            <li>🌍 <strong style="color: var(--text-light);">Combine With:</strong> Bwindi in Uganda, just across the border</li>
+          </ul>
+        </div>
+
+        <div style="background: var(--dark-3); padding: 2rem; border-radius: 4px;">
+          <h4 style="color: #F5B942; font-size: 0.8rem; letter-spacing: 0.2em; text-transform: uppercase; margin-bottom: 1rem;">Plan Your Visit</h4>
+          <p style="color: var(--text-muted); line-height: 1.8;">We book gorilla permits, lodges and flights, and can combine Rwanda with Bwindi or Queen Elizabeth in Uganda using the East Africa Tourist Visa.</p>
+          <a class="btn-primary dest-plan-btn" href="contact.html?destination=Kigali%20%26%20Volcanoes%20NP%2C%20Rwanda">Plan This Trip</a>
+        </div>
+      </div>
+    </div>
+    <p class="dest-photo-credit">Photos: <a href="https://commons.wikimedia.org/wiki/File:Mountain_gorilla_(Gorilla_beringei_beringei)_female_3.jpg" rel="noopener" target="_blank" style="color: inherit;">Mountain gorilla in the Virunga forest</a> by Charles J. Sharp (<a href="https://creativecommons.org/licenses/by-sa/4.0" rel="noopener" target="_blank" style="color: inherit;">CC BY-SA 4.0</a>) · <a href="https://commons.wikimedia.org/wiki/File:Kigali_night_life.jpg" rel="noopener" target="_blank" style="color: inherit;">Kigali lit up at night</a> by Cchrtian (<a href="https://creativecommons.org/licenses/by-sa/4.0" rel="noopener" target="_blank" style="color: inherit;">CC BY-SA 4.0</a>) · <a href="https://commons.wikimedia.org/wiki/File:Golden_monkey_(Cercopithecus_kandti)_eating.jpg" rel="noopener" target="_blank" style="color: inherit;">Golden monkey eating bamboo</a> by Charles J. Sharp (<a href="https://creativecommons.org/licenses/by-sa/4.0" rel="noopener" target="_blank" style="color: inherit;">CC BY-SA 4.0</a>), via Wikimedia Commons.</p>
+  </div>
+
+  <div id="detail-east-africa-more">
+    <div class="section-eyebrow">Destination Guide · East Africa</div>
+    <h2 class="section-title">Beyond the <em>Usual Routes</em></h2>
+    <div class="gold-line"></div>
+
+    <div class="dest-gallery">
+      <div class="dest-gallery-item" style="background-image: url('assets/photos/large/east-africa-more-1.jpg');" role="img" aria-label="Fishing boats on Lake Tanganyika, Bujumbura"></div>
+      <div class="dest-gallery-item" style="background-image: url('assets/photos/thumb/east-africa-more-2.jpg');" role="img" aria-label="Mountain gorilla in Virunga National Park, DRC"></div>
+      <div class="dest-gallery-item" style="background-image: url('assets/photos/thumb/east-africa-more-3.jpg');" role="img" aria-label="Fisherman on the shore of Lake Tanganyika, Burundi"></div>
+    </div>
+
+    <div class="detail-grid">
+      <div>
+        <h3 style="color: var(--gold); font-family: 'Cormorant Garamond', serif; font-size: 1.4rem; margin-bottom: 1rem;">Overview</h3>
+        <p style="color: var(--text-light); line-height: 1.8;">Some of the region's most rewarding places sit off the tourist trail. Relax on the sandy shores of Lake Tanganyika in Bujumbura, travel to Juba for business or family, or cross into eastern DRC to see Virunga, Africa's oldest national park. We arrange travel for work, family visits and adventure, with careful planning and up-to-date advice for every route.</p>
+
+        <h3 style="color: var(--gold); font-family: 'Cormorant Garamond', serif; font-size: 1.4rem; margin-top: 2rem; margin-bottom: 1rem;">Highlights</h3>
+        <ul style="list-style: none; color: var(--text-light); line-height: 2.2;">
+          <li>✓ <strong style="color: var(--cream);">Lake Tanganyika</strong> — One of the world's longest and deepest lakes, with beaches near Bujumbura</li>
+          <li>✓ <strong style="color: var(--cream);">Virunga, DRC</strong> — Gorillas, chimpanzees and volcano views in Africa's oldest park</li>
+          <li>✓ <strong style="color: var(--cream);">Juba</strong> — Business and family travel to South Sudan, handled end to end</li>
+          <li>✓ <strong style="color: var(--cream);">Overland or Air</strong> — Flights and road routes from Kampala and Entebbe</li>
+          <li>✓ <strong style="color: var(--cream);">Safety First</strong> — Current travel advice and trusted local partners</li>
+        </ul>
+
+        <h3 style="color: var(--gold); font-family: 'Cormorant Garamond', serif; font-size: 1.4rem; margin-top: 2rem; margin-bottom: 1rem;">Best Time to Visit</h3>
+        <p style="color: var(--text-light); line-height: 1.8;">June to August and December to February are generally driest across the region. Conditions change quickly in some areas, so we check advice before every booking.</p>
+      </div>
+
+      <div>
+        <div style="background: var(--dark-3); padding: 2rem; border-radius: 4px; margin-bottom: 2rem;">
+          <h4 style="color: #F5B942; font-size: 0.8rem; letter-spacing: 0.2em; text-transform: uppercase; margin-bottom: 1rem;">Quick Facts</h4>
+          <ul style="list-style: none; color: var(--text-muted); line-height: 2.2;">
+            <li>📍 <strong style="color: var(--text-light);">Region:</strong> Burundi, South Sudan, eastern DRC</li>
+            <li>✈️ <strong style="color: var(--text-light);">From Entebbe:</strong> Direct and connecting flights</li>
+            <li>🛂 <strong style="color: var(--text-light);">Visas:</strong> Rules differ by country, we advise</li>
+            <li>🌊 <strong style="color: var(--text-light);">Lake Tanganyika:</strong> About 673 km long</li>
+            <li>🧭 <strong style="color: var(--text-light);">Ideal For:</strong> Business, family and adventurous travel</li>
+          </ul>
+        </div>
+
+        <div style="background: var(--dark-3); padding: 2rem; border-radius: 4px;">
+          <h4 style="color: #F5B942; font-size: 0.8rem; letter-spacing: 0.2em; text-transform: uppercase; margin-bottom: 1rem;">Plan Your Visit</h4>
+          <p style="color: var(--text-muted); line-height: 1.8;">Tell us where and why you are travelling. We handle visas, flights, hotels and local transport, and keep you updated on travel advisories.</p>
+          <a class="btn-primary dest-plan-btn" href="contact.html?destination=Burundi%2C%20South%20Sudan%20%26%20DRC%2C%20East%20Africa">Plan This Trip</a>
+        </div>
+      </div>
+    </div>
+    <p class="dest-photo-credit">Photos: <a href="https://commons.wikimedia.org/wiki/File:Bujumbura_Burundi_Lac_Tanganyika_09.jpg" rel="noopener" target="_blank" style="color: inherit;">Fishing boats on Lake Tanganyika</a> by Edouard mhg (<a href="http://creativecommons.org/publicdomain/zero/1.0/deed.en" rel="noopener" target="_blank" style="color: inherit;">CC0</a>) · <a href="https://commons.wikimedia.org/wiki/File:Mountain_Gorilla_(Humba_family)_%E2%80%93_Virunga_National_Park_(30).jpg" rel="noopener" target="_blank" style="color: inherit;">Mountain gorilla in Virunga National Park</a> by Fanny Schertzer (<a href="https://creativecommons.org/licenses/by/3.0" rel="noopener" target="_blank" style="color: inherit;">CC BY 3.0</a>) · <a href="https://commons.wikimedia.org/wiki/File:Lac_Tanganyika_au_Burundi_8.jpg" rel="noopener" target="_blank" style="color: inherit;">Fisherman on the shore of Lake Tanganyika</a> by Edouard mhg (<a href="https://creativecommons.org/licenses/by-sa/4.0" rel="noopener" target="_blank" style="color: inherit;">CC BY-SA 4.0</a>), via Wikimedia Commons.</p>
+  </div>
+
+  <div id="detail-cape-town">
+    <div class="section-eyebrow">Destination Guide · South Africa</div>
+    <h2 class="section-title">Cape Town &amp; the <em>Winelands</em></h2>
+    <div class="gold-line"></div>
+
+    <div class="dest-gallery">
+      <div class="dest-gallery-item" style="background-image: url('assets/photos/large/cape-town-1.jpg');" role="img" aria-label="Table Mountain under its tablecloth of cloud, Cape Town"></div>
+      <div class="dest-gallery-item" style="background-image: url('assets/photos/thumb/cape-town-2.jpg');" role="img" aria-label="Vineyards in Stellenbosch"></div>
+      <div class="dest-gallery-item" style="background-image: url('assets/photos/thumb/cape-town-3.jpg');" role="img" aria-label="The Cape Peninsula seen from Table Mountain"></div>
+    </div>
+
+    <div class="detail-grid">
+      <div>
+        <h3 style="color: var(--gold); font-family: 'Cormorant Garamond', serif; font-size: 1.4rem; margin-bottom: 1rem;">Overview</h3>
+        <p style="color: var(--text-light); line-height: 1.8;">Few cities are as stunning. Cape Town wraps around the flat-topped Table Mountain, with two oceans, golden beaches and colourful neighbourhoods all within an hour. Ride the cable car at sunset, drive the Cape Peninsula to see penguins at Boulders Beach, then spend lazy days among the vineyards of Stellenbosch and Franschhoek.</p>
+
+        <h3 style="color: var(--gold); font-family: 'Cormorant Garamond', serif; font-size: 1.4rem; margin-top: 2rem; margin-bottom: 1rem;">Highlights</h3>
+        <ul style="list-style: none; color: var(--text-light); line-height: 2.2;">
+          <li>✓ <strong style="color: var(--cream);">Table Mountain</strong> — Cable car or hike for views over the city and sea</li>
+          <li>✓ <strong style="color: var(--cream);">Cape Peninsula</strong> — Chapman's Peak, Cape Point and the penguins of Boulders Beach</li>
+          <li>✓ <strong style="color: var(--cream);">Winelands</strong> — Tastings and long lunches in Stellenbosch and Franschhoek</li>
+          <li>✓ <strong style="color: var(--cream);">V&amp;A Waterfront</strong> — Shopping, dining and the ferry to Robben Island</li>
+          <li>✓ <strong style="color: var(--cream);">Bo-Kaap</strong> — Bright houses and Cape Malay food culture</li>
+        </ul>
+
+        <h3 style="color: var(--gold); font-family: 'Cormorant Garamond', serif; font-size: 1.4rem; margin-top: 2rem; margin-bottom: 1rem;">Best Time to Visit</h3>
+        <p style="color: var(--text-light); line-height: 1.8;">November to March is warm, dry and sunny, perfect for beaches and wine. September and October bring spring flowers and whale watching. Winter (June to August) is cooler and wetter, with great value.</p>
+      </div>
+
+      <div>
+        <div style="background: var(--dark-3); padding: 2rem; border-radius: 4px; margin-bottom: 2rem;">
+          <h4 style="color: #F5B942; font-size: 0.8rem; letter-spacing: 0.2em; text-transform: uppercase; margin-bottom: 1rem;">Quick Facts</h4>
+          <ul style="list-style: none; color: var(--text-muted); line-height: 2.2;">
+            <li>📍 <strong style="color: var(--text-light);">Location:</strong> Western Cape, South Africa</li>
+            <li>✈️ <strong style="color: var(--text-light);">From Entebbe:</strong> About 6–7 hours via Johannesburg</li>
+            <li>🏔️ <strong style="color: var(--text-light);">Table Mountain:</strong> 1,085 m</li>
+            <li>🍷 <strong style="color: var(--text-light);">Wine Region:</strong> Over 500 wine estates</li>
+            <li>🐋 <strong style="color: var(--text-light);">Whale Season:</strong> June to November</li>
+          </ul>
+        </div>
+
+        <div style="background: var(--dark-3); padding: 2rem; border-radius: 4px;">
+          <h4 style="color: #F5B942; font-size: 0.8rem; letter-spacing: 0.2em; text-transform: uppercase; margin-bottom: 1rem;">Plan Your Visit</h4>
+          <p style="color: var(--text-muted); line-height: 1.8;">We book flights, boutique hotels, wine tours and car hire, and help with South African visa applications for Ugandan passport holders.</p>
+          <a class="btn-primary dest-plan-btn" href="contact.html?destination=Cape%20Town%20%26%20Winelands%2C%20South%20Africa">Plan This Trip</a>
+        </div>
+      </div>
+    </div>
+    <p class="dest-photo-credit">Photos: <a href="https://commons.wikimedia.org/wiki/File:Cape_Town_(ZA),_Table_Mountain_--_2024_--_3437.jpg" rel="noopener" target="_blank" style="color: inherit;">Table Mountain under its tablecloth of cloud</a> by Dietmar Rabich (<a href="https://creativecommons.org/licenses/by-sa/4.0" rel="noopener" target="_blank" style="color: inherit;">CC BY-SA 4.0</a>) · <a href="https://commons.wikimedia.org/wiki/File:Vineyards_in_Stellenbosch_II.jpg" rel="noopener" target="_blank" style="color: inherit;">Vineyards in Stellenbosch</a> by Matthias Bethke (<a href="https://creativecommons.org/licenses/by-sa/4.0" rel="noopener" target="_blank" style="color: inherit;">CC BY-SA 4.0</a>) · <a href="https://commons.wikimedia.org/wiki/File:Cape_Town_(ZA),_Table_Mountain_--_2024_--_2794%2B96%2B98%2B2800%2B01.jpg" rel="noopener" target="_blank" style="color: inherit;">The Cape Peninsula seen from Table Mountain</a> by Dietmar Rabich (<a href="https://creativecommons.org/licenses/by-sa/4.0" rel="noopener" target="_blank" style="color: inherit;">CC BY-SA 4.0</a>), via Wikimedia Commons.</p>
+  </div>
+
+  <div id="detail-victoria-falls">
+    <div class="section-eyebrow">Destination Guide · Zambia &amp; Zimbabwe</div>
+    <h2 class="section-title">Victoria <em>Falls</em></h2>
+    <div class="gold-line"></div>
+
+    <div class="dest-gallery">
+      <div class="dest-gallery-item" style="background-image: url('assets/photos/large/victoria-falls-1.jpg');" role="img" aria-label="Rainbow over Victoria Falls"></div>
+      <div class="dest-gallery-item" style="background-image: url('assets/photos/thumb/victoria-falls-2.jpg');" role="img" aria-label="Victoria Falls and the Zambezi from the air"></div>
+      <div class="dest-gallery-item" style="background-image: url('assets/photos/thumb/victoria-falls-3.jpg');" role="img" aria-label="Spray rising from Mosi-oa-Tunya"></div>
+    </div>
+
+    <div class="detail-grid">
+      <div>
+        <h3 style="color: var(--gold); font-family: 'Cormorant Garamond', serif; font-size: 1.4rem; margin-bottom: 1rem;">Overview</h3>
+        <p style="color: var(--text-light); line-height: 1.8;">Locals call it Mosi-oa-Tunya, the Smoke that Thunders, and you hear the roar long before you see it. The Zambezi drops more than 100 metres along a 1.7 km wide front, throwing up spray you can see from miles away. Walk the rainforest paths, raft the gorges, bungee off the bridge or take a sunset cruise upriver among hippos and elephants.</p>
+
+        <h3 style="color: var(--gold); font-family: 'Cormorant Garamond', serif; font-size: 1.4rem; margin-top: 2rem; margin-bottom: 1rem;">Highlights</h3>
+        <ul style="list-style: none; color: var(--text-light); line-height: 2.2;">
+          <li>✓ <strong style="color: var(--cream);">The Falls</strong> — Viewpoints from both the Zambian and Zimbabwean sides</li>
+          <li>✓ <strong style="color: var(--cream);">Devil's Pool</strong> — Swim at the very edge of the falls, August to January</li>
+          <li>✓ <strong style="color: var(--cream);">Zambezi Sunset Cruise</strong> — Hippos, elephants and a glowing sky</li>
+          <li>✓ <strong style="color: var(--cream);">Adventure</strong> — White-water rafting, bungee jumping and helicopter flights</li>
+          <li>✓ <strong style="color: var(--cream);">Chobe Day Trip</strong> — Huge elephant herds just across the border in Botswana</li>
+        </ul>
+
+        <h3 style="color: var(--gold); font-family: 'Cormorant Garamond', serif; font-size: 1.4rem; margin-top: 2rem; margin-bottom: 1rem;">Best Time to Visit</h3>
+        <p style="color: var(--text-light); line-height: 1.8;">February to May for the fullest, most dramatic falls (with heavy spray). August to December for clearer views, rafting and Devil's Pool.</p>
+      </div>
+
+      <div>
+        <div style="background: var(--dark-3); padding: 2rem; border-radius: 4px; margin-bottom: 2rem;">
+          <h4 style="color: #F5B942; font-size: 0.8rem; letter-spacing: 0.2em; text-transform: uppercase; margin-bottom: 1rem;">Quick Facts</h4>
+          <ul style="list-style: none; color: var(--text-muted); line-height: 2.2;">
+            <li>📍 <strong style="color: var(--text-light);">Location:</strong> Zambia–Zimbabwe border</li>
+            <li>🌊 <strong style="color: var(--text-light);">Width:</strong> About 1,708 m</li>
+            <li>⬇️ <strong style="color: var(--text-light);">Height:</strong> Up to 108 m</li>
+            <li>🌟 <strong style="color: var(--text-light);">UNESCO:</strong> World Heritage Site</li>
+            <li>🛂 <strong style="color: var(--text-light);">KAZA Visa:</strong> One visa for both Zambia and Zimbabwe</li>
+          </ul>
+        </div>
+
+        <div style="background: var(--dark-3); padding: 2rem; border-radius: 4px;">
+          <h4 style="color: #F5B942; font-size: 0.8rem; letter-spacing: 0.2em; text-transform: uppercase; margin-bottom: 1rem;">Plan Your Visit</h4>
+          <p style="color: var(--text-muted); line-height: 1.8;">We book flights to Livingstone or Victoria Falls, lodges on either side, activities and the KAZA UniVisa, and can add Chobe or Cape Town.</p>
+          <a class="btn-primary dest-plan-btn" href="contact.html?destination=Victoria%20Falls%2C%20Zambia%20%26%20Zimbabwe">Plan This Trip</a>
+        </div>
+      </div>
+    </div>
+    <p class="dest-photo-credit">Photos: <a href="https://commons.wikimedia.org/wiki/File:Cataratas_Victoria,_Zambia-Zimbabue,_2018-07-27,_DD_30-34_PAN.jpg" rel="noopener" target="_blank" style="color: inherit;">Rainbow over Victoria Falls</a> by Diego Delso (<a href="https://creativecommons.org/licenses/by-sa/4.0" rel="noopener" target="_blank" style="color: inherit;">CC BY-SA 4.0</a>) · <a href="https://commons.wikimedia.org/wiki/File:Cataratas_Victoria,_Zambia-Zimbabue,_2018-07-27,_DD_05.jpg" rel="noopener" target="_blank" style="color: inherit;">Victoria Falls and the Zambezi from the air</a> by Diego Delso (<a href="https://creativecommons.org/licenses/by-sa/4.0" rel="noopener" target="_blank" style="color: inherit;">CC BY-SA 4.0</a>) · <a href="https://commons.wikimedia.org/wiki/File:Mosi-oa-Tunya,_Livingstone_(20260519-P1075665).jpg" rel="noopener" target="_blank" style="color: inherit;">Spray rising from Mosi-oa-Tunya</a> by Matti Blume (<a href="https://creativecommons.org/licenses/by-sa/4.0/deed.en" rel="noopener" target="_blank" style="color: inherit;">CC BY-SA 4.0</a>), via Wikimedia Commons.</p>
+  </div>
+
+  <div id="detail-okavango">
+    <div class="section-eyebrow">Destination Guide · Botswana</div>
+    <h2 class="section-title">Okavango <em>Delta</em></h2>
+    <div class="gold-line"></div>
+
+    <div class="dest-gallery">
+      <div class="dest-gallery-item" style="background-image: url('assets/photos/large/okavango-1.jpg');" role="img" aria-label="Elephants at a waterhole in the Okavango Delta"></div>
+      <div class="dest-gallery-item" style="background-image: url('assets/photos/thumb/okavango-2.jpg');" role="img" aria-label="Mokoro canoes gliding through the Okavango"></div>
+      <div class="dest-gallery-item" style="background-image: url('assets/photos/thumb/okavango-3.jpg');" role="img" aria-label="Zebras crossing the Okavango floodwaters from the air"></div>
+    </div>
+
+    <div class="detail-grid">
+      <div>
+        <h3 style="color: var(--gold); font-family: 'Cormorant Garamond', serif; font-size: 1.4rem; margin-bottom: 1rem;">Overview</h3>
+        <p style="color: var(--text-light); line-height: 1.8;">A river that never reaches the sea. Each year the Okavango floods into the Kalahari, turning desert into a maze of channels, lagoons and palm islands full of wildlife. Glide through the reeds in a mokoro canoe, track lions on foot with expert guides and fall asleep to the sound of hippos. It is one of Africa's most exclusive and unforgettable safaris.</p>
+
+        <h3 style="color: var(--gold); font-family: 'Cormorant Garamond', serif; font-size: 1.4rem; margin-top: 2rem; margin-bottom: 1rem;">Highlights</h3>
+        <ul style="list-style: none; color: var(--text-light); line-height: 2.2;">
+          <li>✓ <strong style="color: var(--cream);">Mokoro Trips</strong> — Silent dugout canoe rides through the water lilies</li>
+          <li>✓ <strong style="color: var(--cream);">Big Game</strong> — Elephants, lions, leopards and wild dogs</li>
+          <li>✓ <strong style="color: var(--cream);">Walking Safaris</strong> — See the bush up close with armed guides</li>
+          <li>✓ <strong style="color: var(--cream);">Fly-in Camps</strong> — Light aircraft transfers to remote luxury camps</li>
+          <li>✓ <strong style="color: var(--cream);">Birdlife</strong> — Over 400 species, from fish eagles to carmine bee-eaters</li>
+        </ul>
+
+        <h3 style="color: var(--gold); font-family: 'Cormorant Garamond', serif; font-size: 1.4rem; margin-top: 2rem; margin-bottom: 1rem;">Best Time to Visit</h3>
+        <p style="color: var(--text-light); line-height: 1.8;">June to October, when the floodwaters peak during the dry season and animals gather around them. November to March is green, with newborn animals and great birding.</p>
+      </div>
+
+      <div>
+        <div style="background: var(--dark-3); padding: 2rem; border-radius: 4px; margin-bottom: 2rem;">
+          <h4 style="color: #F5B942; font-size: 0.8rem; letter-spacing: 0.2em; text-transform: uppercase; margin-bottom: 1rem;">Quick Facts</h4>
+          <ul style="list-style: none; color: var(--text-muted); line-height: 2.2;">
+            <li>📍 <strong style="color: var(--text-light);">Location:</strong> Northern Botswana</li>
+            <li>🌿 <strong style="color: var(--text-light);">Area:</strong> About 15,000 sq km</li>
+            <li>🌟 <strong style="color: var(--text-light);">UNESCO:</strong> World Heritage Site</li>
+            <li>✈️ <strong style="color: var(--text-light);">Gateway:</strong> Maun, via Johannesburg</li>
+            <li>🛶 <strong style="color: var(--text-light);">Signature:</strong> Mokoro canoe safaris</li>
+          </ul>
+        </div>
+
+        <div style="background: var(--dark-3); padding: 2rem; border-radius: 4px;">
+          <h4 style="color: #F5B942; font-size: 0.8rem; letter-spacing: 0.2em; text-transform: uppercase; margin-bottom: 1rem;">Plan Your Visit</h4>
+          <p style="color: var(--text-muted); line-height: 1.8;">We book flights to Maun, light-aircraft transfers and camps, and can combine the Delta with Victoria Falls in one trip.</p>
+          <a class="btn-primary dest-plan-btn" href="contact.html?destination=Okavango%20Delta%2C%20Botswana">Plan This Trip</a>
+        </div>
+      </div>
+    </div>
+    <p class="dest-photo-credit">Photos: <a href="https://commons.wikimedia.org/wiki/File:Elefantes_africanos_de_sabana_(Loxodonta_africana),_delta_del_Okavango,_Botsuana,_2018-07-31,_DD_03.jpg" rel="noopener" target="_blank" style="color: inherit;">Elephants at a waterhole in the Okavango Delta</a> by Diego Delso (<a href="https://creativecommons.org/licenses/by-sa/4.0" rel="noopener" target="_blank" style="color: inherit;">CC BY-SA 4.0</a>) · <a href="https://commons.wikimedia.org/wiki/File:Traves%C3%ADa_del_delta_del_Okavango_en_makoro,_Botsuana,_2018-07-31,_DD_08.jpg" rel="noopener" target="_blank" style="color: inherit;">Mokoro canoes gliding through the Okavango</a> by Diego Delso (<a href="https://creativecommons.org/licenses/by-sa/4.0" rel="noopener" target="_blank" style="color: inherit;">CC BY-SA 4.0</a>) · <a href="https://commons.wikimedia.org/wiki/File:Cebras_de_Burchell_(Equus_quagga_burchellii),_vista_a%C3%A9rea_del_delta_del_Okavango,_Botsuana,_2018-08-01,_DD_30.jpg" rel="noopener" target="_blank" style="color: inherit;">Zebras crossing the Okavango floodwaters from the air</a> by Diego Delso (<a href="https://creativecommons.org/licenses/by-sa/4.0" rel="noopener" target="_blank" style="color: inherit;">CC BY-SA 4.0</a>), via Wikimedia Commons.</p>
+  </div>
+
+  <div id="detail-namibia">
+    <div class="section-eyebrow">Destination Guide · Namibia</div>
+    <h2 class="section-title">Sossusvlei &amp; <em>Etosha</em></h2>
+    <div class="gold-line"></div>
+
+    <div class="dest-gallery">
+      <div class="dest-gallery-item" style="background-image: url('assets/photos/large/namibia-1.jpg');" role="img" aria-label="Dune 45 at sunrise, Sossusvlei"></div>
+      <div class="dest-gallery-item" style="background-image: url('assets/photos/thumb/namibia-2.jpg');" role="img" aria-label="Red dunes of Sossusvlei, Namibia"></div>
+      <div class="dest-gallery-item" style="background-image: url('assets/photos/thumb/namibia-3.jpg');" role="img" aria-label="Elephant bull in Etosha National Park"></div>
+    </div>
+
+    <div class="detail-grid">
+      <div>
+        <h3 style="color: var(--gold); font-family: 'Cormorant Garamond', serif; font-size: 1.4rem; margin-bottom: 1rem;">Overview</h3>
+        <p style="color: var(--text-light); line-height: 1.8;">Namibia feels like another planet. Climb towering red dunes at Sossusvlei and walk among the ghostly dead trees of Deadvlei, then drive north to Etosha, where elephants, rhinos and lions gather at floodlit waterholes on a vast salt pan. Big skies, empty roads and some of the clearest stars on Earth make it a photographer's dream.</p>
+
+        <h3 style="color: var(--gold); font-family: 'Cormorant Garamond', serif; font-size: 1.4rem; margin-top: 2rem; margin-bottom: 1rem;">Highlights</h3>
+        <ul style="list-style: none; color: var(--text-light); line-height: 2.2;">
+          <li>✓ <strong style="color: var(--cream);">Sossusvlei Dunes</strong> — Climb Big Daddy or Dune 45 at sunrise</li>
+          <li>✓ <strong style="color: var(--cream);">Deadvlei</strong> — Ancient camel thorn trees on a white clay pan</li>
+          <li>✓ <strong style="color: var(--cream);">Etosha National Park</strong> — Waterhole game viewing, day and night</li>
+          <li>✓ <strong style="color: var(--cream);">Swakopmund</strong> — Sandboarding, quad biking and Atlantic seafood</li>
+          <li>✓ <strong style="color: var(--cream);">Dark Skies</strong> — World-class stargazing in the NamibRand</li>
+        </ul>
+
+        <h3 style="color: var(--gold); font-family: 'Cormorant Garamond', serif; font-size: 1.4rem; margin-top: 2rem; margin-bottom: 1rem;">Best Time to Visit</h3>
+        <p style="color: var(--text-light); line-height: 1.8;">May to October is dry and cool, with the best game viewing in Etosha. November to April is hotter, with dramatic storms and good birding.</p>
+      </div>
+
+      <div>
+        <div style="background: var(--dark-3); padding: 2rem; border-radius: 4px; margin-bottom: 2rem;">
+          <h4 style="color: #F5B942; font-size: 0.8rem; letter-spacing: 0.2em; text-transform: uppercase; margin-bottom: 1rem;">Quick Facts</h4>
+          <ul style="list-style: none; color: var(--text-muted); line-height: 2.2;">
+            <li>📍 <strong style="color: var(--text-light);">Location:</strong> South-west Africa</li>
+            <li>🏜️ <strong style="color: var(--text-light);">Dunes:</strong> Some of the world's tallest, 300 m+</li>
+            <li>🌟 <strong style="color: var(--text-light);">UNESCO:</strong> Namib Sand Sea</li>
+            <li>🦏 <strong style="color: var(--text-light);">Etosha Area:</strong> 22,270 sq km</li>
+            <li>🚙 <strong style="color: var(--text-light);">Ideal For:</strong> Self-drive or guided road trips</li>
+          </ul>
+        </div>
+
+        <div style="background: var(--dark-3); padding: 2rem; border-radius: 4px;">
+          <h4 style="color: #F5B942; font-size: 0.8rem; letter-spacing: 0.2em; text-transform: uppercase; margin-bottom: 1rem;">Plan Your Visit</h4>
+          <p style="color: var(--text-muted); line-height: 1.8;">We book flights to Windhoek, 4x4 hire or guided tours, desert lodges and Etosha camps, and plan the drive day by day.</p>
+          <a class="btn-primary dest-plan-btn" href="contact.html?destination=Sossusvlei%20%26%20Etosha%2C%20Namibia">Plan This Trip</a>
+        </div>
+      </div>
+    </div>
+    <p class="dest-photo-credit">Photos: <a href="https://commons.wikimedia.org/wiki/File:006_Dune_45_in_Sossusvlei_at_sunrise_Photo_by_Giles_Laurent.jpg" rel="noopener" target="_blank" style="color: inherit;">Dune 45 at sunrise</a> by Giles Laurent (<a href="https://creativecommons.org/licenses/by-sa/4.0" rel="noopener" target="_blank" style="color: inherit;">CC BY-SA 4.0</a>) · <a href="https://commons.wikimedia.org/wiki/File:Sossusvlei,_Namibia,_2018-08-06,_DD_017.jpg" rel="noopener" target="_blank" style="color: inherit;">Red dunes of Sossusvlei</a> by Diego Delso (<a href="https://creativecommons.org/licenses/by-sa/4.0" rel="noopener" target="_blank" style="color: inherit;">CC BY-SA 4.0</a>) · <a href="https://commons.wikimedia.org/wiki/File:178_Male_African_bush_elephant_in_Etosha_National_Park_Photo_by_Giles_Laurent.jpg" rel="noopener" target="_blank" style="color: inherit;">Elephant bull in Etosha National Park</a> by Giles Laurent (<a href="https://creativecommons.org/licenses/by-sa/4.0" rel="noopener" target="_blank" style="color: inherit;">CC BY-SA 4.0</a>), via Wikimedia Commons.</p>
+  </div>
+
+  <div id="detail-marrakech">
+    <div class="section-eyebrow">Destination Guide · Morocco</div>
+    <h2 class="section-title"><em>Marrakech</em></h2>
+    <div class="gold-line"></div>
+
+    <div class="dest-gallery">
+      <div class="dest-gallery-item" style="background-image: url('assets/photos/large/marrakech-1.jpg');" role="img" aria-label="Lanterns for sale in Marrakech"></div>
+      <div class="dest-gallery-item" style="background-image: url('assets/photos/thumb/marrakech-2.jpg');" role="img" aria-label="Colourful babouche slippers in the souk"></div>
+      <div class="dest-gallery-item" style="background-image: url('assets/photos/thumb/marrakech-3.jpg');" role="img" aria-label="Dried fruit stall in a Marrakech souk"></div>
+    </div>
+
+    <div class="detail-grid">
+      <div>
+        <h3 style="color: var(--gold); font-family: 'Cormorant Garamond', serif; font-size: 1.4rem; margin-bottom: 1rem;">Overview</h3>
+        <p style="color: var(--text-light); line-height: 1.8;">The Red City is a feast for every sense. Get lost in the souks of the medina, watch Jemaa el-Fnaa square come alive with storytellers and food stalls at dusk, and retreat to a tranquil riad with a courtyard pool. Beyond the city, the Atlas Mountains and the Sahara are close enough for an unforgettable night under the desert stars.</p>
+
+        <h3 style="color: var(--gold); font-family: 'Cormorant Garamond', serif; font-size: 1.4rem; margin-top: 2rem; margin-bottom: 1rem;">Highlights</h3>
+        <ul style="list-style: none; color: var(--text-light); line-height: 2.2;">
+          <li>✓ <strong style="color: var(--cream);">Jemaa el-Fnaa</strong> — Music, food stalls and street theatre every evening</li>
+          <li>✓ <strong style="color: var(--cream);">The Souks</strong> — Spices, leather, lanterns and carpets</li>
+          <li>✓ <strong style="color: var(--cream);">Jardin Majorelle</strong> — Cobalt-blue gardens once owned by Yves Saint Laurent</li>
+          <li>✓ <strong style="color: var(--cream);">Atlas Mountains</strong> — Berber villages and mountain day trips</li>
+          <li>✓ <strong style="color: var(--cream);">Sahara Night</strong> — Camel ride and luxury desert camp at Merzouga or Agafay</li>
+        </ul>
+
+        <h3 style="color: var(--gold); font-family: 'Cormorant Garamond', serif; font-size: 1.4rem; margin-top: 2rem; margin-bottom: 1rem;">Best Time to Visit</h3>
+        <p style="color: var(--text-light); line-height: 1.8;">March to May and September to November bring warm days and cool nights. Summer is very hot. Winter is mild in the city and snowy in the Atlas.</p>
+      </div>
+
+      <div>
+        <div style="background: var(--dark-3); padding: 2rem; border-radius: 4px; margin-bottom: 2rem;">
+          <h4 style="color: #F5B942; font-size: 0.8rem; letter-spacing: 0.2em; text-transform: uppercase; margin-bottom: 1rem;">Quick Facts</h4>
+          <ul style="list-style: none; color: var(--text-muted); line-height: 2.2;">
+            <li>📍 <strong style="color: var(--text-light);">Location:</strong> Central Morocco</li>
+            <li>✈️ <strong style="color: var(--text-light);">From Entebbe:</strong> Connections via Doha, Dubai or Europe</li>
+            <li>🌟 <strong style="color: var(--text-light);">UNESCO:</strong> Medina of Marrakech</li>
+            <li>🏨 <strong style="color: var(--text-light);">Stay:</strong> Traditional riads</li>
+            <li>🗣️ <strong style="color: var(--text-light);">Languages:</strong> Arabic, Berber, French</li>
+          </ul>
+        </div>
+
+        <div style="background: var(--dark-3); padding: 2rem; border-radius: 4px;">
+          <h4 style="color: #F5B942; font-size: 0.8rem; letter-spacing: 0.2em; text-transform: uppercase; margin-bottom: 1rem;">Plan Your Visit</h4>
+          <p style="color: var(--text-muted); line-height: 1.8;">We book flights, riads, desert camps and private guides, and help with Morocco visa requirements.</p>
+          <a class="btn-primary dest-plan-btn" href="contact.html?destination=Marrakech%2C%20Morocco">Plan This Trip</a>
+        </div>
+      </div>
+    </div>
+    <p class="dest-photo-credit">Photos: <a href="https://commons.wikimedia.org/wiki/File:L%C3%A1mparas,_Djemaa_el_Fna_--_2014_--_Marrakech,_Marruecos.jpg" rel="noopener" target="_blank" style="color: inherit;">Lanterns for sale in Marrakech</a> by I. Barrios &amp; J. Ligero (<a href="https://creativecommons.org/licenses/by-sa/3.0" rel="noopener" target="_blank" style="color: inherit;">CC BY-SA 3.0</a>) · <a href="https://commons.wikimedia.org/wiki/File:Babuchas_02_--_2014_--_Marrakech,_Marruecos.jpg" rel="noopener" target="_blank" style="color: inherit;">Colourful babouche slippers in the souk</a> by I. Barrios &amp; J. Ligero (<a href="https://creativecommons.org/licenses/by-sa/3.0" rel="noopener" target="_blank" style="color: inherit;">CC BY-SA 3.0</a>) · <a href="https://commons.wikimedia.org/wiki/File:Puesto_de_frutos_en_el_Zoco_--_2014_--_Marrakech,_Marruecos.jpg" rel="noopener" target="_blank" style="color: inherit;">Dried fruit stall in a Marrakech souk</a> by J. Ligero Loarte (<a href="https://creativecommons.org/licenses/by-sa/3.0" rel="noopener" target="_blank" style="color: inherit;">CC BY-SA 3.0</a>), via Wikimedia Commons.</p>
+  </div>
+
+  <div id="detail-egypt">
+    <div class="section-eyebrow">Destination Guide · Egypt</div>
+    <h2 class="section-title">Cairo &amp; the <em>Nile</em></h2>
+    <div class="gold-line"></div>
+
+    <div class="dest-gallery">
+      <div class="dest-gallery-item" style="background-image: url('assets/photos/large/egypt-1.jpg');" role="img" aria-label="The Pyramids of Giza"></div>
+      <div class="dest-gallery-item" style="background-image: url('assets/photos/thumb/egypt-2.jpg');" role="img" aria-label="The Great Pyramid of Giza"></div>
+      <div class="dest-gallery-item" style="background-image: url('assets/photos/thumb/egypt-3.jpg');" role="img" aria-label="Feluccas on the Nile at Luxor"></div>
+    </div>
+
+    <div class="detail-grid">
+      <div>
+        <h3 style="color: var(--gold); font-family: 'Cormorant Garamond', serif; font-size: 1.4rem; margin-bottom: 1rem;">Overview</h3>
+        <p style="color: var(--text-light); line-height: 1.8;">Follow the same river that begins in Jinja all the way to the Pharaohs. Stand before the Great Pyramid of Giza, the last surviving wonder of the ancient world, see Tutankhamun's treasures at the Grand Egyptian Museum, then cruise the Nile between Luxor and Aswan, stopping at temples and tombs that have stood for more than 3,000 years.</p>
+
+        <h3 style="color: var(--gold); font-family: 'Cormorant Garamond', serif; font-size: 1.4rem; margin-top: 2rem; margin-bottom: 1rem;">Highlights</h3>
+        <ul style="list-style: none; color: var(--text-light); line-height: 2.2;">
+          <li>✓ <strong style="color: var(--cream);">Pyramids of Giza</strong> — The Great Pyramid and the Sphinx</li>
+          <li>✓ <strong style="color: var(--cream);">Grand Egyptian Museum</strong> — The world's largest museum of a single civilisation</li>
+          <li>✓ <strong style="color: var(--cream);">Nile Cruise</strong> — Three to four nights between Luxor and Aswan</li>
+          <li>✓ <strong style="color: var(--cream);">Valley of the Kings</strong> — Painted royal tombs in Luxor</li>
+          <li>✓ <strong style="color: var(--cream);">Abu Simbel</strong> — Ramesses II's colossal temples near the Sudan border</li>
+        </ul>
+
+        <h3 style="color: var(--gold); font-family: 'Cormorant Garamond', serif; font-size: 1.4rem; margin-top: 2rem; margin-bottom: 1rem;">Best Time to Visit</h3>
+        <p style="color: var(--text-light); line-height: 1.8;">October to April is warm and sunny, ideal for sightseeing. Summer is very hot, especially in Luxor and Aswan, but brings lower prices.</p>
+      </div>
+
+      <div>
+        <div style="background: var(--dark-3); padding: 2rem; border-radius: 4px; margin-bottom: 2rem;">
+          <h4 style="color: #F5B942; font-size: 0.8rem; letter-spacing: 0.2em; text-transform: uppercase; margin-bottom: 1rem;">Quick Facts</h4>
+          <ul style="list-style: none; color: var(--text-muted); line-height: 2.2;">
+            <li>📍 <strong style="color: var(--text-light);">Location:</strong> North-east Africa</li>
+            <li>✈️ <strong style="color: var(--text-light);">From Entebbe:</strong> Direct flights to Cairo, about 4 hours</li>
+            <li>🌟 <strong style="color: var(--text-light);">UNESCO:</strong> Memphis, Giza, Thebes and more</li>
+            <li>🌊 <strong style="color: var(--text-light);">The Nile:</strong> 6,650 km, from Uganda to the sea</li>
+            <li>🛂 <strong style="color: var(--text-light);">Visa:</strong> We advise on Egypt visa options</li>
+          </ul>
+        </div>
+
+        <div style="background: var(--dark-3); padding: 2rem; border-radius: 4px;">
+          <h4 style="color: #F5B942; font-size: 0.8rem; letter-spacing: 0.2em; text-transform: uppercase; margin-bottom: 1rem;">Plan Your Visit</h4>
+          <p style="color: var(--text-muted); line-height: 1.8;">We book flights, Nile cruises, Egyptologist guides and hotels with pyramid views, and help with your Egypt visa.</p>
+          <a class="btn-primary dest-plan-btn" href="contact.html?destination=Cairo%20%26%20the%20Nile%2C%20Egypt">Plan This Trip</a>
+        </div>
+      </div>
+    </div>
+    <p class="dest-photo-credit">Photos: <a href="https://commons.wikimedia.org/wiki/File:All_Gizah_Pyramids.jpg" rel="noopener" target="_blank" style="color: inherit;">The Pyramids of Giza</a> by Ricardo Liberato (<a href="https://creativecommons.org/licenses/by-sa/2.0" rel="noopener" target="_blank" style="color: inherit;">CC BY-SA 2.0</a>) · <a href="https://commons.wikimedia.org/wiki/File:Pyramids_of_Giza_and_boat_pit.jpg" rel="noopener" target="_blank" style="color: inherit;">The Great Pyramid of Giza</a> by kallerna (<a href="https://creativecommons.org/licenses/by-sa/3.0" rel="noopener" target="_blank" style="color: inherit;">CC BY-SA 3.0</a>) · <a href="https://commons.wikimedia.org/wiki/File:Luxor_Nile_R09.jpg" rel="noopener" target="_blank" style="color: inherit;">Feluccas on the Nile at Luxor</a> by Marc Ryckaert (<a href="https://creativecommons.org/licenses/by-sa/4.0" rel="noopener" target="_blank" style="color: inherit;">CC BY-SA 4.0</a>), via Wikimedia Commons.</p>
+  </div>
+
+  <div id="detail-mauritius">
+    <div class="section-eyebrow">Destination Guide · Indian Ocean</div>
+    <h2 class="section-title"><em>Mauritius</em></h2>
+    <div class="gold-line"></div>
+
+    <div class="dest-gallery">
+      <div class="dest-gallery-item" style="background-image: url('assets/photos/large/mauritius-1.jpg');" role="img" aria-label="Turquoise lagoon at Île Coco, Mauritius"></div>
+      <div class="dest-gallery-item" style="background-image: url('assets/photos/thumb/mauritius-2.jpg');" role="img" aria-label="White sand at Île Coco, Mauritius"></div>
+      <div class="dest-gallery-item" style="background-image: url('assets/photos/thumb/mauritius-3.jpg');" role="img" aria-label="Beach and lagoon in Mauritius"></div>
+    </div>
+
+    <div class="detail-grid">
+      <div>
+        <h3 style="color: var(--gold); font-family: 'Cormorant Garamond', serif; font-size: 1.4rem; margin-bottom: 1rem;">Overview</h3>
+        <p style="color: var(--text-light); line-height: 1.8;">A volcanic island ringed by coral reef, with calm lagoons in every shade of blue. Mauritius blends Indian, African, French and Chinese cultures into warm hospitality and wonderful food. Spend your days snorkelling, sailing to the Île aux Cerfs, hiking Le Morne and exploring the rainbow earth of Chamarel, then dine on the beach as the sun goes down.</p>
+
+        <h3 style="color: var(--gold); font-family: 'Cormorant Garamond', serif; font-size: 1.4rem; margin-top: 2rem; margin-bottom: 1rem;">Highlights</h3>
+        <ul style="list-style: none; color: var(--text-light); line-height: 2.2;">
+          <li>✓ <strong style="color: var(--cream);">Lagoons &amp; Beaches</strong> — Belle Mare, Trou aux Biches and Le Morne</li>
+          <li>✓ <strong style="color: var(--cream);">Île aux Cerfs</strong> — A catamaran day trip to a sandbar paradise</li>
+          <li>✓ <strong style="color: var(--cream);">Chamarel</strong> — Seven Coloured Earth, waterfalls and a rum distillery</li>
+          <li>✓ <strong style="color: var(--cream);">Le Morne Brabant</strong> — A UNESCO mountain with sweeping lagoon views</li>
+          <li>✓ <strong style="color: var(--cream);">Honeymoons</strong> — Overwater dining, spa days and private villas</li>
+        </ul>
+
+        <h3 style="color: var(--gold); font-family: 'Cormorant Garamond', serif; font-size: 1.4rem; margin-top: 2rem; margin-bottom: 1rem;">Best Time to Visit</h3>
+        <p style="color: var(--text-light); line-height: 1.8;">May to December is cooler, drier and sunny. January to April is hot and humid, with occasional cyclones. The sea is warm all year.</p>
+      </div>
+
+      <div>
+        <div style="background: var(--dark-3); padding: 2rem; border-radius: 4px; margin-bottom: 2rem;">
+          <h4 style="color: #F5B942; font-size: 0.8rem; letter-spacing: 0.2em; text-transform: uppercase; margin-bottom: 1rem;">Quick Facts</h4>
+          <ul style="list-style: none; color: var(--text-muted); line-height: 2.2;">
+            <li>📍 <strong style="color: var(--text-light);">Location:</strong> Indian Ocean, east of Madagascar</li>
+            <li>✈️ <strong style="color: var(--text-light);">From Entebbe:</strong> About 6 hours via Nairobi</li>
+            <li>🛂 <strong style="color: var(--text-light);">Entry:</strong> Visa on arrival for Ugandan passport holders</li>
+            <li>🌡️ <strong style="color: var(--text-light);">Sea Temperature:</strong> 23–28°C</li>
+            <li>💍 <strong style="color: var(--text-light);">Ideal For:</strong> Honeymoons and family holidays</li>
+          </ul>
+        </div>
+
+        <div style="background: var(--dark-3); padding: 2rem; border-radius: 4px;">
+          <h4 style="color: #F5B942; font-size: 0.8rem; letter-spacing: 0.2em; text-transform: uppercase; margin-bottom: 1rem;">Plan Your Visit</h4>
+          <p style="color: var(--text-muted); line-height: 1.8;">We book flights, resorts, villas and island excursions, and arrange honeymoon extras like private dinners and spa treatments.</p>
+          <a class="btn-primary dest-plan-btn" href="contact.html?destination=Mauritius%2C%20Indian%20Ocean">Plan This Trip</a>
+        </div>
+      </div>
+    </div>
+    <p class="dest-photo-credit">Photos: <a href="https://commons.wikimedia.org/wiki/File:L%27%C3%8Ele_Coco_Beach_in_Cargados_Carajos_Saint_Brandon_Mauritius,_one_of_the_Thirteen_Islands_of_Raphael_Fishing_Company.jpg" rel="noopener" target="_blank" style="color: inherit;">Turquoise lagoon at Île Coco</a> by MauriceBer (<a href="https://creativecommons.org/licenses/by-sa/4.0" rel="noopener" target="_blank" style="color: inherit;">CC BY-SA 4.0</a>) · <a href="https://commons.wikimedia.org/wiki/File:Turtle_Tracks_on_L%27%C3%8Ele_Coco_Beach,_St._Brandon_Mauritius_(Cargados_Carajos).jpg" rel="noopener" target="_blank" style="color: inherit;">White sand at Île Coco</a> by MauriceBer (<a href="https://creativecommons.org/licenses/by-sa/4.0" rel="noopener" target="_blank" style="color: inherit;">CC BY-SA 4.0</a>) · <a href="https://commons.wikimedia.org/wiki/File:Mauritius_beach.jpg" rel="noopener" target="_blank" style="color: inherit;">Beach and lagoon in Mauritius</a> by Dennis Sylvester Hurd (<a href="http://creativecommons.org/publicdomain/zero/1.0/deed.en" rel="noopener" target="_blank" style="color: inherit;">CC0</a>), via Wikimedia Commons.</p>
+  </div>
+
+  <div id="detail-seychelles">
+    <div class="section-eyebrow">Destination Guide · Indian Ocean</div>
+    <h2 class="section-title"><em>Seychelles</em></h2>
+    <div class="gold-line"></div>
+
+    <div class="dest-gallery">
+      <div class="dest-gallery-item" style="background-image: url('assets/photos/large/seychelles-1.jpg');" role="img" aria-label="Granite boulders at Anse Source d&#x27;Argent, La Digue"></div>
+      <div class="dest-gallery-item" style="background-image: url('assets/photos/thumb/seychelles-2.jpg');" role="img" aria-label="Grand Anse beach, La Digue"></div>
+      <div class="dest-gallery-item" style="background-image: url('assets/photos/thumb/seychelles-3.jpg');" role="img" aria-label="Granite rocks at sunset, La Digue"></div>
+    </div>
+
+    <div class="detail-grid">
+      <div>
+        <h3 style="color: var(--gold); font-family: 'Cormorant Garamond', serif; font-size: 1.4rem; margin-bottom: 1rem;">Overview</h3>
+        <p style="color: var(--text-light); line-height: 1.8;">Granite boulders, palm-fringed coves and water so clear it looks unreal. The Seychelles is a scatter of 115 islands where giant tortoises roam and some beaches are only reachable by boat. Hop between Mahé, Praslin and La Digue, cycle to the famous Anse Source d'Argent and swim in the Vallée de Mai, home of the giant coco de mer palm.</p>
+
+        <h3 style="color: var(--gold); font-family: 'Cormorant Garamond', serif; font-size: 1.4rem; margin-top: 2rem; margin-bottom: 1rem;">Highlights</h3>
+        <ul style="list-style: none; color: var(--text-light); line-height: 2.2;">
+          <li>✓ <strong style="color: var(--cream);">Anse Source d'Argent</strong> — One of the most photographed beaches in the world</li>
+          <li>✓ <strong style="color: var(--cream);">Vallée de Mai</strong> — A UNESCO forest of the rare coco de mer palm</li>
+          <li>✓ <strong style="color: var(--cream);">Island Hopping</strong> — Ferries and flights between Mahé, Praslin and La Digue</li>
+          <li>✓ <strong style="color: var(--cream);">Giant Tortoises</strong> — Meet them on Curieuse and La Digue</li>
+          <li>✓ <strong style="color: var(--cream);">Private Islands</strong> — Barefoot luxury on exclusive island resorts</li>
+        </ul>
+
+        <h3 style="color: var(--gold); font-family: 'Cormorant Garamond', serif; font-size: 1.4rem; margin-top: 2rem; margin-bottom: 1rem;">Best Time to Visit</h3>
+        <p style="color: var(--text-light); line-height: 1.8;">April to May and October to November, between the monsoons, bring calm seas, clear water and great snorkelling. The islands are warm all year.</p>
+      </div>
+
+      <div>
+        <div style="background: var(--dark-3); padding: 2rem; border-radius: 4px; margin-bottom: 2rem;">
+          <h4 style="color: #F5B942; font-size: 0.8rem; letter-spacing: 0.2em; text-transform: uppercase; margin-bottom: 1rem;">Quick Facts</h4>
+          <ul style="list-style: none; color: var(--text-muted); line-height: 2.2;">
+            <li>📍 <strong style="color: var(--text-light);">Location:</strong> Indian Ocean, north-east of Madagascar</li>
+            <li>🏝️ <strong style="color: var(--text-light);">Islands:</strong> 115</li>
+            <li>✈️ <strong style="color: var(--text-light);">From Entebbe:</strong> About 4–5 hours via Nairobi or Addis Ababa</li>
+            <li>🛂 <strong style="color: var(--text-light);">Entry:</strong> Visitor's permit on arrival, travel authorisation online</li>
+            <li>🌟 <strong style="color: var(--text-light);">UNESCO:</strong> Vallée de Mai and Aldabra Atoll</li>
+          </ul>
+        </div>
+
+        <div style="background: var(--dark-3); padding: 2rem; border-radius: 4px;">
+          <h4 style="color: #F5B942; font-size: 0.8rem; letter-spacing: 0.2em; text-transform: uppercase; margin-bottom: 1rem;">Plan Your Visit</h4>
+          <p style="color: var(--text-muted); line-height: 1.8;">We book flights, ferries, island resorts and guesthouses, and arrange your Seychelles travel authorisation.</p>
+          <a class="btn-primary dest-plan-btn" href="contact.html?destination=Seychelles%2C%20Indian%20Ocean">Plan This Trip</a>
+        </div>
+      </div>
+    </div>
+    <p class="dest-photo-credit">Photos: <a href="https://commons.wikimedia.org/wiki/File:Anse_Source_d%27Argent_-_La_Digue_-_Seychelles_-_09.jpg" rel="noopener" target="_blank" style="color: inherit;">Granite boulders at Anse Source d&#x27;Argent</a> by Norbert Nagel (<a href="https://creativecommons.org/licenses/by-sa/4.0" rel="noopener" target="_blank" style="color: inherit;">CC BY-SA 4.0</a>) · <a href="https://commons.wikimedia.org/wiki/File:Grand_Anse-La_Digue-Seychellen.jpg" rel="noopener" target="_blank" style="color: inherit;">Grand Anse beach</a> by Tobias Alt, Tobi 87 (<a href="https://creativecommons.org/licenses/by-sa/4.0" rel="noopener" target="_blank" style="color: inherit;">CC BY-SA 4.0</a>) · <a href="https://commons.wikimedia.org/wiki/File:198_Granite_rock_in_La_Digue_Island_at_sunset_Photo_by_Giles_Laurent.jpg" rel="noopener" target="_blank" style="color: inherit;">Granite rocks at sunset</a> by Giles Laurent (<a href="https://creativecommons.org/licenses/by-sa/4.0" rel="noopener" target="_blank" style="color: inherit;">CC BY-SA 4.0</a>), via Wikimedia Commons.</p>
+  </div>
+
+  <div id="detail-london">
+    <div class="section-eyebrow">Destination Guide · United Kingdom</div>
+    <h2 class="section-title">London &amp; <em>Edinburgh</em></h2>
+    <div class="gold-line"></div>
+
+    <div class="dest-gallery">
+      <div class="dest-gallery-item" style="background-image: url('assets/photos/large/london-1.jpg');" role="img" aria-label="The Palace of Westminster and Westminster Bridge, London"></div>
+      <div class="dest-gallery-item" style="background-image: url('assets/photos/thumb/london-2.jpg');" role="img" aria-label="The Houses of Parliament at dusk"></div>
+      <div class="dest-gallery-item" style="background-image: url('assets/photos/thumb/london-3.jpg');" role="img" aria-label="Pubs on the Grassmarket, Edinburgh"></div>
+    </div>
+
+    <div class="detail-grid">
+      <div>
+        <h3 style="color: var(--gold); font-family: 'Cormorant Garamond', serif; font-size: 1.4rem; margin-bottom: 1rem;">Overview</h3>
+        <p style="color: var(--text-light); line-height: 1.8;">Royal palaces, world-class museums and a theatre scene like no other. London rewards every kind of traveller, from shoppers on Oxford Street to history lovers at the Tower. Then take the train north through the countryside to Edinburgh, a city of castles, cobbled closes and festivals, with the Scottish Highlands on the doorstep.</p>
+
+        <h3 style="color: var(--gold); font-family: 'Cormorant Garamond', serif; font-size: 1.4rem; margin-top: 2rem; margin-bottom: 1rem;">Highlights</h3>
+        <ul style="list-style: none; color: var(--text-light); line-height: 2.2;">
+          <li>✓ <strong style="color: var(--cream);">Royal London</strong> — Buckingham Palace, Westminster Abbey and the Tower of London</li>
+          <li>✓ <strong style="color: var(--cream);">Museums</strong> — The British Museum, the V&amp;A and the Natural History Museum, mostly free</li>
+          <li>✓ <strong style="color: var(--cream);">West End</strong> — Musicals and plays in the heart of the city</li>
+          <li>✓ <strong style="color: var(--cream);">Edinburgh</strong> — The Castle, the Royal Mile and Arthur's Seat</li>
+          <li>✓ <strong style="color: var(--cream);">The Highlands</strong> — Lochs, glens and whisky on a day trip from Edinburgh</li>
+        </ul>
+
+        <h3 style="color: var(--gold); font-family: 'Cormorant Garamond', serif; font-size: 1.4rem; margin-top: 2rem; margin-bottom: 1rem;">Best Time to Visit</h3>
+        <p style="color: var(--text-light); line-height: 1.8;">May to September is warmest with long evenings. August brings the Edinburgh Festival. December is festive with Christmas markets and lights.</p>
+      </div>
+
+      <div>
+        <div style="background: var(--dark-3); padding: 2rem; border-radius: 4px; margin-bottom: 2rem;">
+          <h4 style="color: #F5B942; font-size: 0.8rem; letter-spacing: 0.2em; text-transform: uppercase; margin-bottom: 1rem;">Quick Facts</h4>
+          <ul style="list-style: none; color: var(--text-muted); line-height: 2.2;">
+            <li>📍 <strong style="color: var(--text-light);">Location:</strong> England and Scotland</li>
+            <li>✈️ <strong style="color: var(--text-light);">From Entebbe:</strong> About 9–10 hours with one connection</li>
+            <li>🚆 <strong style="color: var(--text-light);">London to Edinburgh:</strong> About 4.5 hours by train</li>
+            <li>🛂 <strong style="color: var(--text-light);">Visa:</strong> UK visa required, we help you apply</li>
+            <li>🌟 <strong style="color: var(--text-light);">UNESCO:</strong> Tower of London, Westminster, Old Town Edinburgh</li>
+          </ul>
+        </div>
+
+        <div style="background: var(--dark-3); padding: 2rem; border-radius: 4px;">
+          <h4 style="color: #F5B942; font-size: 0.8rem; letter-spacing: 0.2em; text-transform: uppercase; margin-bottom: 1rem;">Plan Your Visit</h4>
+          <p style="color: var(--text-muted); line-height: 1.8;">We prepare your UK visa application, book flights, hotels, train tickets and theatre seats, and plan each day.</p>
+          <a class="btn-primary dest-plan-btn" href="contact.html?destination=London%20%26%20Edinburgh%2C%20United%20Kingdom">Plan This Trip</a>
+        </div>
+      </div>
+    </div>
+    <p class="dest-photo-credit">Photos: <a href="https://commons.wikimedia.org/wiki/File:At_London_2025_569_-_Westminster_Bridge_with_Palace_of_Westminster.jpg" rel="noopener" target="_blank" style="color: inherit;">The Palace of Westminster and Westminster Bridge</a> by Mike Peel (<a href="https://creativecommons.org/licenses/by-sa/4.0" rel="noopener" target="_blank" style="color: inherit;">CC BY-SA 4.0</a>) · <a href="https://commons.wikimedia.org/wiki/File:Palace_of_Westminster,_London_-_Feb_2007.jpg" rel="noopener" target="_blank" style="color: inherit;">The Houses of Parliament at dusk</a> by Diliff (<a href="https://creativecommons.org/licenses/by-sa/2.5" rel="noopener" target="_blank" style="color: inherit;">CC BY-SA 2.5</a>) · <a href="https://commons.wikimedia.org/wiki/File:Edinburgh_Grassmarkt_Pubs-20110902-RM-133553.jpg" rel="noopener" target="_blank" style="color: inherit;">Pubs on the Grassmarket</a> by Ermell (<a href="https://creativecommons.org/licenses/by-sa/4.0" rel="noopener" target="_blank" style="color: inherit;">CC BY-SA 4.0</a>), via Wikimedia Commons.</p>
+  </div>
+
+  <div id="detail-rome">
+    <div class="section-eyebrow">Destination Guide · Italy</div>
+    <h2 class="section-title">Rome, Florence &amp; <em>Venice</em></h2>
+    <div class="gold-line"></div>
+
+    <div class="dest-gallery">
+      <div class="dest-gallery-item" style="background-image: url('assets/photos/large/rome-1.jpg');" role="img" aria-label="The Colosseum lit up at dusk, Rome"></div>
+      <div class="dest-gallery-item" style="background-image: url('assets/photos/thumb/rome-2.jpg');" role="img" aria-label="The Grand Canal, Venice"></div>
+      <div class="dest-gallery-item" style="background-image: url('assets/photos/thumb/rome-3.jpg');" role="img" aria-label="Florence Cathedral at night"></div>
+    </div>
+
+    <div class="detail-grid">
+      <div>
+        <h3 style="color: var(--gold); font-family: 'Cormorant Garamond', serif; font-size: 1.4rem; margin-bottom: 1rem;">Overview</h3>
+        <p style="color: var(--text-light); line-height: 1.8;">Italy's three great cities in one unforgettable journey. Walk through 2,000 years of history in Rome, from the Colosseum to the Vatican. Take the fast train to Florence for Renaissance art, Tuscan food and views from the Duomo. End in Venice, gliding along the Grand Canal by gondola as the city glows at dusk.</p>
+
+        <h3 style="color: var(--gold); font-family: 'Cormorant Garamond', serif; font-size: 1.4rem; margin-top: 2rem; margin-bottom: 1rem;">Highlights</h3>
+        <ul style="list-style: none; color: var(--text-light); line-height: 2.2;">
+          <li>✓ <strong style="color: var(--cream);">Rome</strong> — The Colosseum, Trevi Fountain and Vatican Museums</li>
+          <li>✓ <strong style="color: var(--cream);">Florence</strong> — Michelangelo's David, the Uffizi and the Duomo</li>
+          <li>✓ <strong style="color: var(--cream);">Venice</strong> — Gondolas, St Mark's Square and the islands of Murano and Burano</li>
+          <li>✓ <strong style="color: var(--cream);">Tuscany</strong> — Wine tasting and hilltop towns like Siena</li>
+          <li>✓ <strong style="color: var(--cream);">Food</strong> — Real pasta, pizza, gelato and espresso everywhere</li>
+        </ul>
+
+        <h3 style="color: var(--gold); font-family: 'Cormorant Garamond', serif; font-size: 1.4rem; margin-top: 2rem; margin-bottom: 1rem;">Best Time to Visit</h3>
+        <p style="color: var(--text-light); line-height: 1.8;">April to June and September to October bring warm weather and smaller crowds. July and August are hot and busy. Winter is quiet, with lower prices.</p>
+      </div>
+
+      <div>
+        <div style="background: var(--dark-3); padding: 2rem; border-radius: 4px; margin-bottom: 2rem;">
+          <h4 style="color: #F5B942; font-size: 0.8rem; letter-spacing: 0.2em; text-transform: uppercase; margin-bottom: 1rem;">Quick Facts</h4>
+          <ul style="list-style: none; color: var(--text-muted); line-height: 2.2;">
+            <li>📍 <strong style="color: var(--text-light);">Location:</strong> Central and northern Italy</li>
+            <li>✈️ <strong style="color: var(--text-light);">From Entebbe:</strong> About 10–12 hours with one connection</li>
+            <li>🚆 <strong style="color: var(--text-light);">Rome to Venice:</strong> About 4 hours by high-speed train</li>
+            <li>🛂 <strong style="color: var(--text-light);">Visa:</strong> Schengen visa, we help you apply</li>
+            <li>🌟 <strong style="color: var(--text-light);">UNESCO:</strong> All three historic centres</li>
+          </ul>
+        </div>
+
+        <div style="background: var(--dark-3); padding: 2rem; border-radius: 4px;">
+          <h4 style="color: #F5B942; font-size: 0.8rem; letter-spacing: 0.2em; text-transform: uppercase; margin-bottom: 1rem;">Plan Your Visit</h4>
+          <p style="color: var(--text-muted); line-height: 1.8;">We handle Schengen visa preparation, flights, rail passes, hotels and skip-the-line tickets with expert guides.</p>
+          <a class="btn-primary dest-plan-btn" href="contact.html?destination=Rome%2C%20Florence%20%26%20Venice%2C%20Italy">Plan This Trip</a>
+        </div>
+      </div>
+    </div>
+    <p class="dest-photo-credit">Photos: <a href="https://commons.wikimedia.org/wiki/File:Colosseum_in_Rome,_Italy_-_April_2007.jpg" rel="noopener" target="_blank" style="color: inherit;">The Colosseum lit up at dusk</a> by Diliff (<a href="https://creativecommons.org/licenses/by-sa/2.5" rel="noopener" target="_blank" style="color: inherit;">CC BY-SA 2.5</a>) · <a href="https://commons.wikimedia.org/wiki/File:Canal_Grande_Chiesa_della_Salute_e_Dogana_dal_ponte_dell_Accademia.jpg" rel="noopener" target="_blank" style="color: inherit;">The Grand Canal</a> by Wolfgang Moroder (<a href="https://creativecommons.org/licenses/by-sa/3.0" rel="noopener" target="_blank" style="color: inherit;">CC BY-SA 3.0</a>) · <a href="https://commons.wikimedia.org/wiki/File:Florence_Cathedral_seen_from_Piazzale_Michelangelo_night_dllu.jpg" rel="noopener" target="_blank" style="color: inherit;">Florence Cathedral at night</a> by Dllu (<a href="https://creativecommons.org/licenses/by-sa/4.0" rel="noopener" target="_blank" style="color: inherit;">CC BY-SA 4.0</a>), via Wikimedia Commons.</p>
+  </div>
+
+  <div id="detail-santorini">
+    <div class="section-eyebrow">Destination Guide · Greece</div>
+    <h2 class="section-title">Santorini &amp; <em>Athens</em></h2>
+    <div class="gold-line"></div>
+
+    <div class="dest-gallery">
+      <div class="dest-gallery-item" style="background-image: url('assets/photos/large/santorini-1.jpg');" role="img" aria-label="The blue domes of Oia, Santorini"></div>
+      <div class="dest-gallery-item" style="background-image: url('assets/photos/thumb/santorini-2.jpg');" role="img" aria-label="Blue domes above the caldera, Oia"></div>
+      <div class="dest-gallery-item" style="background-image: url('assets/photos/thumb/santorini-3.jpg');" role="img" aria-label="Whitewashed Oia village, Santorini"></div>
+    </div>
+
+    <div class="detail-grid">
+      <div>
+        <h3 style="color: var(--gold); font-family: 'Cormorant Garamond', serif; font-size: 1.4rem; margin-bottom: 1rem;">Overview</h3>
+        <p style="color: var(--text-light); line-height: 1.8;">Whitewashed villages, blue domes and the world's most famous sunset. Start in Athens with the Acropolis and the Parthenon, then sail or fly to Santorini, perched on the rim of a sunken volcano. Swim at red and black sand beaches, taste local wine on the cliffs and watch the sun sink into the Aegean from Oia.</p>
+
+        <h3 style="color: var(--gold); font-family: 'Cormorant Garamond', serif; font-size: 1.4rem; margin-top: 2rem; margin-bottom: 1rem;">Highlights</h3>
+        <ul style="list-style: none; color: var(--text-light); line-height: 2.2;">
+          <li>✓ <strong style="color: var(--cream);">The Acropolis</strong> — The Parthenon and the new Acropolis Museum</li>
+          <li>✓ <strong style="color: var(--cream);">Oia Sunset</strong> — The island's famous evening view</li>
+          <li>✓ <strong style="color: var(--cream);">Caldera Cruise</strong> — Sail to the volcano and hot springs</li>
+          <li>✓ <strong style="color: var(--cream);">Beaches</strong> — Red Beach, Perissa and Kamari</li>
+          <li>✓ <strong style="color: var(--cream);">Island Hopping</strong> — Add Mykonos, Naxos or Crete by ferry</li>
+        </ul>
+
+        <h3 style="color: var(--gold); font-family: 'Cormorant Garamond', serif; font-size: 1.4rem; margin-top: 2rem; margin-bottom: 1rem;">Best Time to Visit</h3>
+        <p style="color: var(--text-light); line-height: 1.8;">May to June and September to October are warm and less crowded. July and August are hot and busy. Many island hotels close from November to March.</p>
+      </div>
+
+      <div>
+        <div style="background: var(--dark-3); padding: 2rem; border-radius: 4px; margin-bottom: 2rem;">
+          <h4 style="color: #F5B942; font-size: 0.8rem; letter-spacing: 0.2em; text-transform: uppercase; margin-bottom: 1rem;">Quick Facts</h4>
+          <ul style="list-style: none; color: var(--text-muted); line-height: 2.2;">
+            <li>📍 <strong style="color: var(--text-light);">Location:</strong> Aegean Sea, Greece</li>
+            <li>✈️ <strong style="color: var(--text-light);">From Entebbe:</strong> About 10–12 hours with one connection</li>
+            <li>⛴️ <strong style="color: var(--text-light);">Athens to Santorini:</strong> 45-minute flight or 5–8 hours by ferry</li>
+            <li>🛂 <strong style="color: var(--text-light);">Visa:</strong> Schengen visa, we help you apply</li>
+            <li>🌟 <strong style="color: var(--text-light);">UNESCO:</strong> Acropolis of Athens</li>
+          </ul>
+        </div>
+
+        <div style="background: var(--dark-3); padding: 2rem; border-radius: 4px;">
+          <h4 style="color: #F5B942; font-size: 0.8rem; letter-spacing: 0.2em; text-transform: uppercase; margin-bottom: 1rem;">Plan Your Visit</h4>
+          <p style="color: var(--text-muted); line-height: 1.8;">We prepare your Schengen visa, book flights, ferries and cave hotels with caldera views, and arrange private tours.</p>
+          <a class="btn-primary dest-plan-btn" href="contact.html?destination=Santorini%20%26%20Athens%2C%20Greece">Plan This Trip</a>
+        </div>
+      </div>
+    </div>
+    <p class="dest-photo-credit">Photos: <a href="https://commons.wikimedia.org/wiki/File:1000_Three_domes_of_Oia_in_Santorini_Photo_by_Giles_Laurent.jpg" rel="noopener" target="_blank" style="color: inherit;">The blue domes of Oia</a> by Giles Laurent (<a href="https://creativecommons.org/licenses/by-sa/4.0" rel="noopener" target="_blank" style="color: inherit;">CC BY-SA 4.0</a>) · <a href="https://commons.wikimedia.org/wiki/File:07-17-2012_-_Oia_-_Santorini_-_Greece_-_15.jpg" rel="noopener" target="_blank" style="color: inherit;">Blue domes above the caldera</a> by Norbert Nagel (<a href="https://creativecommons.org/licenses/by-sa/3.0" rel="noopener" target="_blank" style="color: inherit;">CC BY-SA 3.0</a>) · <a href="https://commons.wikimedia.org/wiki/File:Oia_-_Santorini_-_Greece_-_16.jpg" rel="noopener" target="_blank" style="color: inherit;">Whitewashed Oia village</a> by Norbert Nagel (<a href="https://creativecommons.org/licenses/by-sa/3.0" rel="noopener" target="_blank" style="color: inherit;">CC BY-SA 3.0</a>), via Wikimedia Commons.</p>
+  </div>
+
+  <div id="detail-istanbul">
+    <div class="section-eyebrow">Destination Guide · Türkiye</div>
+    <h2 class="section-title">Istanbul &amp; <em>Cappadocia</em></h2>
+    <div class="gold-line"></div>
+
+    <div class="dest-gallery">
+      <div class="dest-gallery-item" style="background-image: url('assets/photos/large/istanbul-1.jpg');" role="img" aria-label="The New Mosque seen from the Bosphorus, Istanbul"></div>
+      <div class="dest-gallery-item" style="background-image: url('assets/photos/thumb/istanbul-2.jpg');" role="img" aria-label="Blue Mosque courtyard at dusk"></div>
+      <div class="dest-gallery-item" style="background-image: url('assets/photos/thumb/istanbul-3.jpg');" role="img" aria-label="Hot air balloon over Cappadocia"></div>
+    </div>
+
+    <div class="detail-grid">
+      <div>
+        <h3 style="color: var(--gold); font-family: 'Cormorant Garamond', serif; font-size: 1.4rem; margin-bottom: 1rem;">Overview</h3>
+        <p style="color: var(--text-light); line-height: 1.8;">A city on two continents, and a landscape from a fairy tale. In Istanbul, explore the Hagia Sophia, the Blue Mosque and the Grand Bazaar, then cruise the Bosphorus between Europe and Asia. Fly to Cappadocia to sleep in a cave hotel and rise before dawn to float in a hot air balloon over valleys of strange rock chimneys.</p>
+
+        <h3 style="color: var(--gold); font-family: 'Cormorant Garamond', serif; font-size: 1.4rem; margin-top: 2rem; margin-bottom: 1rem;">Highlights</h3>
+        <ul style="list-style: none; color: var(--text-light); line-height: 2.2;">
+          <li>✓ <strong style="color: var(--cream);">Hagia Sophia &amp; Blue Mosque</strong> — Byzantine and Ottoman masterpieces side by side</li>
+          <li>✓ <strong style="color: var(--cream);">Grand Bazaar</strong> — Over 4,000 shops under one historic roof</li>
+          <li>✓ <strong style="color: var(--cream);">Bosphorus Cruise</strong> — Palaces and waterfront mansions between two continents</li>
+          <li>✓ <strong style="color: var(--cream);">Cappadocia Balloons</strong> — Sunrise flights over the fairy chimneys</li>
+          <li>✓ <strong style="color: var(--cream);">Cave Hotels</strong> — Stay in rooms carved into the rock</li>
+        </ul>
+
+        <h3 style="color: var(--gold); font-family: 'Cormorant Garamond', serif; font-size: 1.4rem; margin-top: 2rem; margin-bottom: 1rem;">Best Time to Visit</h3>
+        <p style="color: var(--text-light); line-height: 1.8;">April to June and September to November are mild and pleasant. Summer is hot in Istanbul. Balloon flights run all year, weather permitting.</p>
+      </div>
+
+      <div>
+        <div style="background: var(--dark-3); padding: 2rem; border-radius: 4px; margin-bottom: 2rem;">
+          <h4 style="color: #F5B942; font-size: 0.8rem; letter-spacing: 0.2em; text-transform: uppercase; margin-bottom: 1rem;">Quick Facts</h4>
+          <ul style="list-style: none; color: var(--text-muted); line-height: 2.2;">
+            <li>📍 <strong style="color: var(--text-light);">Location:</strong> Türkiye, Europe and Asia</li>
+            <li>✈️ <strong style="color: var(--text-light);">From Entebbe:</strong> Direct flights to Istanbul, about 7 hours</li>
+            <li>🎈 <strong style="color: var(--text-light);">Balloons:</strong> Up to 150 at sunrise</li>
+            <li>🛂 <strong style="color: var(--text-light);">Visa:</strong> We advise on Türkiye e-visa or visa options</li>
+            <li>🌟 <strong style="color: var(--text-light);">UNESCO:</strong> Historic Istanbul and Göreme</li>
+          </ul>
+        </div>
+
+        <div style="background: var(--dark-3); padding: 2rem; border-radius: 4px;">
+          <h4 style="color: #F5B942; font-size: 0.8rem; letter-spacing: 0.2em; text-transform: uppercase; margin-bottom: 1rem;">Plan Your Visit</h4>
+          <p style="color: var(--text-muted); line-height: 1.8;">We book flights, cave hotels, balloon rides and guided tours, and help with your Türkiye visa.</p>
+          <a class="btn-primary dest-plan-btn" href="contact.html?destination=Istanbul%20%26%20Cappadocia%2C%20T%C3%BCrkiye">Plan This Trip</a>
+        </div>
+      </div>
+    </div>
+    <p class="dest-photo-credit">Photos: <a href="https://commons.wikimedia.org/wiki/File:New_Mosque,_Istanbul,_from_Bosphorus.jpg" rel="noopener" target="_blank" style="color: inherit;">The New Mosque seen from the Bosphorus</a> by Till Niermann (<a href="https://creativecommons.org/licenses/by/3.0" rel="noopener" target="_blank" style="color: inherit;">CC BY 3.0</a>) · <a href="https://commons.wikimedia.org/wiki/File:Blue_Mosque_Courtyard_Dusk_Wikimedia_Commons.jpg" rel="noopener" target="_blank" style="color: inherit;">Blue Mosque courtyard at dusk</a> by Benh Lieu Song (<a href="https://creativecommons.org/licenses/by-sa/3.0" rel="noopener" target="_blank" style="color: inherit;">CC BY-SA 3.0</a>) · <a href="https://commons.wikimedia.org/wiki/File:Hot_air_balloon_in_Cappadocia_02.jpg" rel="noopener" target="_blank" style="color: inherit;">Hot air balloon over Cappadocia</a> by Bernard Gagnon (<a href="https://creativecommons.org/licenses/by-sa/3.0" rel="noopener" target="_blank" style="color: inherit;">CC BY-SA 3.0</a>), via Wikimedia Commons.</p>
+  </div>
+
+  <div id="detail-thailand">
+    <div class="section-eyebrow">Destination Guide · Thailand</div>
+    <h2 class="section-title">Bangkok &amp; <em>Phuket</em></h2>
+    <div class="gold-line"></div>
+
+    <div class="dest-gallery">
+      <div class="dest-gallery-item" style="background-image: url('assets/photos/large/thailand-1.jpg');" role="img" aria-label="Wat Phra Kaew reflected at dawn, Bangkok"></div>
+      <div class="dest-gallery-item" style="background-image: url('assets/photos/thumb/thailand-2.jpg');" role="img" aria-label="Temple of the Emerald Buddha, Bangkok"></div>
+      <div class="dest-gallery-item" style="background-image: url('assets/photos/thumb/thailand-3.jpg');" role="img" aria-label="Wat Arun temple, Bangkok"></div>
+    </div>
+
+    <div class="detail-grid">
+      <div>
+        <h3 style="color: var(--gold); font-family: 'Cormorant Garamond', serif; font-size: 1.4rem; margin-bottom: 1rem;">Overview</h3>
+        <p style="color: var(--text-light); line-height: 1.8;">Golden temples, floating markets and some of the world's best street food. Bangkok is buzzing and exciting, from the Grand Palace to rooftop bars high above the river. Then head south to Phuket and the Andaman Sea for limestone islands, long-tail boats and turquoise bays, with world-famous Thai massage and great value at every turn.</p>
+
+        <h3 style="color: var(--gold); font-family: 'Cormorant Garamond', serif; font-size: 1.4rem; margin-top: 2rem; margin-bottom: 1rem;">Highlights</h3>
+        <ul style="list-style: none; color: var(--text-light); line-height: 2.2;">
+          <li>✓ <strong style="color: var(--cream);">Grand Palace</strong> — Wat Phra Kaew and the Emerald Buddha</li>
+          <li>✓ <strong style="color: var(--cream);">Street Food</strong> — Pad thai, mango sticky rice and night markets</li>
+          <li>✓ <strong style="color: var(--cream);">Phi Phi Islands</strong> — Snorkelling and Maya Bay by speedboat</li>
+          <li>✓ <strong style="color: var(--cream);">Phang Nga Bay</strong> — Limestone karsts and sea caves by kayak</li>
+          <li>✓ <strong style="color: var(--cream);">Wellness</strong> — Thai massage, spas and island retreats</li>
+        </ul>
+
+        <h3 style="color: var(--gold); font-family: 'Cormorant Garamond', serif; font-size: 1.4rem; margin-top: 2rem; margin-bottom: 1rem;">Best Time to Visit</h3>
+        <p style="color: var(--text-light); line-height: 1.8;">November to April is dry and sunny across Bangkok and Phuket. May to October brings the monsoon to the Andaman coast, with lower prices.</p>
+      </div>
+
+      <div>
+        <div style="background: var(--dark-3); padding: 2rem; border-radius: 4px; margin-bottom: 2rem;">
+          <h4 style="color: #F5B942; font-size: 0.8rem; letter-spacing: 0.2em; text-transform: uppercase; margin-bottom: 1rem;">Quick Facts</h4>
+          <ul style="list-style: none; color: var(--text-muted); line-height: 2.2;">
+            <li>📍 <strong style="color: var(--text-light);">Location:</strong> South-east Asia</li>
+            <li>✈️ <strong style="color: var(--text-light);">From Entebbe:</strong> About 12–14 hours with one connection</li>
+            <li>🏝️ <strong style="color: var(--text-light);">Bangkok to Phuket:</strong> 1 hour 20 minutes by air</li>
+            <li>🛂 <strong style="color: var(--text-light);">Visa:</strong> We advise on the right Thailand visa</li>
+            <li>💰 <strong style="color: var(--text-light);">Value:</strong> Great for families and honeymoons</li>
+          </ul>
+        </div>
+
+        <div style="background: var(--dark-3); padding: 2rem; border-radius: 4px;">
+          <h4 style="color: #F5B942; font-size: 0.8rem; letter-spacing: 0.2em; text-transform: uppercase; margin-bottom: 1rem;">Plan Your Visit</h4>
+          <p style="color: var(--text-muted); line-height: 1.8;">We book flights, hotels, island transfers and tours, and guide you through Thailand's visa process.</p>
+          <a class="btn-primary dest-plan-btn" href="contact.html?destination=Bangkok%20%26%20Phuket%2C%20Thailand">Plan This Trip</a>
+        </div>
+      </div>
+    </div>
+    <p class="dest-photo-credit">Photos: <a href="https://commons.wikimedia.org/wiki/File:Temple_of_the_Emerald_Buddha.jpg" rel="noopener" target="_blank" style="color: inherit;">Wat Phra Kaew reflected at dawn</a> by Nawit science (<a href="https://creativecommons.org/licenses/by-sa/4.0" rel="noopener" target="_blank" style="color: inherit;">CC BY-SA 4.0</a>) · <a href="https://commons.wikimedia.org/wiki/File:%E0%B8%A7%E0%B8%B1%E0%B8%94%E0%B8%9E%E0%B8%A3%E0%B8%B0%E0%B8%A8%E0%B8%A3%E0%B8%B5%E0%B8%A3%E0%B8%B1%E0%B8%95%E0%B8%99%E0%B8%A8%E0%B8%B2%E0%B8%AA%E0%B8%94%E0%B8%B2%E0%B8%A3%E0%B8%B2%E0%B8%A1_%E0%B8%A7%E0%B8%B1%E0%B8%94%E0%B8%9E%E0%B8%A3%E0%B8%B0%E0%B9%81%E0%B8%81%E0%B9%89%E0%B8%A7_%E0%B8%81%E0%B8%A3%E0%B8%B8%E0%B8%87%E0%B9%80%E0%B8%97%E0%B8%9E%E0%B8%A1%E0%B8%AB%E0%B8%B2%E0%B8%99%E0%B8%84%E0%B8%A3_-_Wat_Phra_Kaew,_Temple_of_Emerald_Buddha,_Bangkok,_Thailand.jpg" rel="noopener" target="_blank" style="color: inherit;">Temple of the Emerald Buddha</a> by Basile Morin (<a href="https://creativecommons.org/licenses/by-sa/4.0" rel="noopener" target="_blank" style="color: inherit;">CC BY-SA 4.0</a>) · <a href="https://commons.wikimedia.org/wiki/File:Templo_Wat_Arun,_Bangkok,_Tailandia,_2013-08-22,_DD_30.jpg" rel="noopener" target="_blank" style="color: inherit;">Wat Arun temple</a> by Diego Delso (<a href="https://creativecommons.org/licenses/by-sa/3.0" rel="noopener" target="_blank" style="color: inherit;">CC BY-SA 3.0</a>), via Wikimedia Commons.</p>
+  </div>
+
+  <div id="detail-japan">
+    <div class="section-eyebrow">Destination Guide · Japan</div>
+    <h2 class="section-title">Tokyo &amp; <em>Kyoto</em></h2>
+    <div class="gold-line"></div>
+
+    <div class="dest-gallery">
+      <div class="dest-gallery-item" style="background-image: url('assets/photos/large/japan-1.jpg');" role="img" aria-label="Tokyo Tower and the city skyline at night"></div>
+      <div class="dest-gallery-item" style="background-image: url('assets/photos/thumb/japan-2.jpg');" role="img" aria-label="Yasaka Pagoda and lantern-lit street, Kyoto"></div>
+      <div class="dest-gallery-item" style="background-image: url('assets/photos/thumb/japan-3.jpg');" role="img" aria-label="Arashiyama bamboo forest, Kyoto"></div>
+    </div>
+
+    <div class="detail-grid">
+      <div>
+        <h3 style="color: var(--gold); font-family: 'Cormorant Garamond', serif; font-size: 1.4rem; margin-bottom: 1rem;">Overview</h3>
+        <p style="color: var(--text-light); line-height: 1.8;">Japan is where the future and the ancient sit side by side. Tokyo dazzles with neon streets, sushi counters and quiet shrines between the skyscrapers. Ride the bullet train past Mount Fuji to Kyoto, the old imperial capital, with more than 1,600 temples, peaceful Zen gardens and the bright orange gates of Fushimi Inari.</p>
+
+        <h3 style="color: var(--gold); font-family: 'Cormorant Garamond', serif; font-size: 1.4rem; margin-top: 2rem; margin-bottom: 1rem;">Highlights</h3>
+        <ul style="list-style: none; color: var(--text-light); line-height: 2.2;">
+          <li>✓ <strong style="color: var(--cream);">Tokyo</strong> — Shibuya Crossing, Senso-ji Temple and Shinjuku at night</li>
+          <li>✓ <strong style="color: var(--cream);">Bullet Train</strong> — Kyoto in about 2 hours 15 minutes, with Fuji views</li>
+          <li>✓ <strong style="color: var(--cream);">Kyoto Temples</strong> — Kinkaku-ji, Kiyomizu-dera and Fushimi Inari</li>
+          <li>✓ <strong style="color: var(--cream);">Food</strong> — Sushi, ramen, wagyu and kaiseki dinners</li>
+          <li>✓ <strong style="color: var(--cream);">Ryokan Stays</strong> — Traditional inns with hot spring baths</li>
+        </ul>
+
+        <h3 style="color: var(--gold); font-family: 'Cormorant Garamond', serif; font-size: 1.4rem; margin-top: 2rem; margin-bottom: 1rem;">Best Time to Visit</h3>
+        <p style="color: var(--text-light); line-height: 1.8;">Late March to early April for cherry blossom, and October to November for autumn colours. Summer is hot and humid. Winter is crisp and clear.</p>
+      </div>
+
+      <div>
+        <div style="background: var(--dark-3); padding: 2rem; border-radius: 4px; margin-bottom: 2rem;">
+          <h4 style="color: #F5B942; font-size: 0.8rem; letter-spacing: 0.2em; text-transform: uppercase; margin-bottom: 1rem;">Quick Facts</h4>
+          <ul style="list-style: none; color: var(--text-muted); line-height: 2.2;">
+            <li>📍 <strong style="color: var(--text-light);">Location:</strong> East Asia</li>
+            <li>✈️ <strong style="color: var(--text-light);">From Entebbe:</strong> About 18–20 hours with one connection</li>
+            <li>🚄 <strong style="color: var(--text-light);">Shinkansen:</strong> Up to 285 km/h on the Tokyo–Kyoto line</li>
+            <li>🛂 <strong style="color: var(--text-light);">Visa:</strong> Japan visa required, we help you apply</li>
+            <li>🌸 <strong style="color: var(--text-light);">Cherry Blossom:</strong> Late March to early April</li>
+          </ul>
+        </div>
+
+        <div style="background: var(--dark-3); padding: 2rem; border-radius: 4px;">
+          <h4 style="color: #F5B942; font-size: 0.8rem; letter-spacing: 0.2em; text-transform: uppercase; margin-bottom: 1rem;">Plan Your Visit</h4>
+          <p style="color: var(--text-muted); line-height: 1.8;">We prepare your Japan visa application, book flights, rail passes, hotels and ryokans, and arrange guides who speak English.</p>
+          <a class="btn-primary dest-plan-btn" href="contact.html?destination=Tokyo%20%26%20Kyoto%2C%20Japan">Plan This Trip</a>
+        </div>
+      </div>
+    </div>
+    <p class="dest-photo-credit">Photos: <a href="https://commons.wikimedia.org/wiki/File:Tokyo_Tower,_Minato_City.jpg" rel="noopener" target="_blank" style="color: inherit;">Tokyo Tower and the city skyline at night</a> by David Kernan (<a href="https://creativecommons.org/licenses/by/4.0" rel="noopener" target="_blank" style="color: inherit;">CC BY 4.0</a>) · <a href="https://commons.wikimedia.org/wiki/File:Yasaka-dori_early_morning_with_street_lanterns_and_the_Tower_of_Yasaka_(Hokan-ji_Temple),_Kyoto,_Japan.jpg" rel="noopener" target="_blank" style="color: inherit;">Yasaka Pagoda and lantern-lit street</a> by Basile Morin (<a href="https://creativecommons.org/licenses/by-sa/4.0" rel="noopener" target="_blank" style="color: inherit;">CC BY-SA 4.0</a>) · <a href="https://commons.wikimedia.org/wiki/File:Bamboo_Forest,_Arashiyama,_Kyoto,_Japan.jpg" rel="noopener" target="_blank" style="color: inherit;">Arashiyama bamboo forest</a> by Basile Morin (<a href="https://creativecommons.org/licenses/by-sa/4.0" rel="noopener" target="_blank" style="color: inherit;">CC BY-SA 4.0</a>), via Wikimedia Commons.</p>
+  </div>
+
+  <div id="detail-singapore">
+    <div class="section-eyebrow">Destination Guide · Southeast Asia</div>
+    <h2 class="section-title">Singapore &amp; <em>Malaysia</em></h2>
+    <div class="gold-line"></div>
+
+    <div class="dest-gallery">
+      <div class="dest-gallery-item" style="background-image: url('assets/photos/large/singapore-1.jpg');" role="img" aria-label="Helix Bridge and Marina Bay Sands at dusk, Singapore"></div>
+      <div class="dest-gallery-item" style="background-image: url('assets/photos/thumb/singapore-2.jpg');" role="img" aria-label="ArtScience Museum and the Singapore skyline"></div>
+      <div class="dest-gallery-item" style="background-image: url('assets/photos/thumb/singapore-3.jpg');" role="img" aria-label="Petronas Twin Towers, Kuala Lumpur"></div>
+    </div>
+
+    <div class="detail-grid">
+      <div>
+        <h3 style="color: var(--gold); font-family: 'Cormorant Garamond', serif; font-size: 1.4rem; margin-bottom: 1rem;">Overview</h3>
+        <p style="color: var(--text-light); line-height: 1.8;">Clean, green and easy to explore. Singapore is a garden city of futuristic skylines, from the Supertrees of Gardens by the Bay to the rooftop pool of Marina Bay Sands, with famous hawker food on every corner. Cross into Malaysia for the Petronas Towers of Kuala Lumpur, the colonial streets of Penang and the beaches of Langkawi.</p>
+
+        <h3 style="color: var(--gold); font-family: 'Cormorant Garamond', serif; font-size: 1.4rem; margin-top: 2rem; margin-bottom: 1rem;">Highlights</h3>
+        <ul style="list-style: none; color: var(--text-light); line-height: 2.2;">
+          <li>✓ <strong style="color: var(--cream);">Gardens by the Bay</strong> — Supertrees, cloud forest and the evening light show</li>
+          <li>✓ <strong style="color: var(--cream);">Hawker Centres</strong> — Chilli crab, laksa and chicken rice</li>
+          <li>✓ <strong style="color: var(--cream);">Sentosa</strong> — Universal Studios, beaches and family fun</li>
+          <li>✓ <strong style="color: var(--cream);">Kuala Lumpur</strong> — Petronas Towers and the Batu Caves</li>
+          <li>✓ <strong style="color: var(--cream);">Langkawi &amp; Penang</strong> — Islands, rainforest and street art</li>
+        </ul>
+
+        <h3 style="color: var(--gold); font-family: 'Cormorant Garamond', serif; font-size: 1.4rem; margin-top: 2rem; margin-bottom: 1rem;">Best Time to Visit</h3>
+        <p style="color: var(--text-light); line-height: 1.8;">Both are warm and humid all year. February to April is driest. Short tropical showers are common, but they rarely spoil the day.</p>
+      </div>
+
+      <div>
+        <div style="background: var(--dark-3); padding: 2rem; border-radius: 4px; margin-bottom: 2rem;">
+          <h4 style="color: #F5B942; font-size: 0.8rem; letter-spacing: 0.2em; text-transform: uppercase; margin-bottom: 1rem;">Quick Facts</h4>
+          <ul style="list-style: none; color: var(--text-muted); line-height: 2.2;">
+            <li>📍 <strong style="color: var(--text-light);">Location:</strong> South-east Asia</li>
+            <li>✈️ <strong style="color: var(--text-light);">From Entebbe:</strong> About 13–15 hours with one connection</li>
+            <li>🌡️ <strong style="color: var(--text-light);">Climate:</strong> Tropical, 25–32°C</li>
+            <li>🛂 <strong style="color: var(--text-light);">Visa:</strong> We advise on Singapore and Malaysia requirements</li>
+            <li>👨‍👩‍👧 <strong style="color: var(--text-light);">Ideal For:</strong> Families, shopping and food lovers</li>
+          </ul>
+        </div>
+
+        <div style="background: var(--dark-3); padding: 2rem; border-radius: 4px;">
+          <h4 style="color: #F5B942; font-size: 0.8rem; letter-spacing: 0.2em; text-transform: uppercase; margin-bottom: 1rem;">Plan Your Visit</h4>
+          <p style="color: var(--text-muted); line-height: 1.8;">We book flights, hotels and attraction passes, and plan the hop between Singapore and Malaysia by air, road or train.</p>
+          <a class="btn-primary dest-plan-btn" href="contact.html?destination=Singapore%20%26%20Malaysia%2C%20Southeast%20Asia">Plan This Trip</a>
+        </div>
+      </div>
+    </div>
+    <p class="dest-photo-credit">Photos: <a href="https://commons.wikimedia.org/wiki/File:Puente_Helix,_museo_ArtScience_y_hotel_Marina_Bay_Sands,_Marina_Bay,_Singapur,_2023-08-17,_DD_67-69_HDR.jpg" rel="noopener" target="_blank" style="color: inherit;">Helix Bridge and Marina Bay Sands at dusk</a> by Diego Delso (<a href="https://creativecommons.org/licenses/by-sa/4.0" rel="noopener" target="_blank" style="color: inherit;">CC BY-SA 4.0</a>) · <a href="https://commons.wikimedia.org/wiki/File:ArtScience_Museum,_Marina_Bay_Sands,_Singapore.jpg" rel="noopener" target="_blank" style="color: inherit;">ArtScience Museum and the Singapore skyline</a> by Basile Morin (<a href="https://creativecommons.org/licenses/by-sa/4.0" rel="noopener" target="_blank" style="color: inherit;">CC BY-SA 4.0</a>) · <a href="https://commons.wikimedia.org/wiki/File:Kuala_Lumpur_Malaysia_Petronas-Twin-Towers-01.jpg" rel="noopener" target="_blank" style="color: inherit;">Petronas Twin Towers</a> by CEphoto, Uwe Aranas (<a href="https://creativecommons.org/licenses/by-sa/3.0" rel="noopener" target="_blank" style="color: inherit;">CC BY-SA 3.0</a>), via Wikimedia Commons.</p>
+  </div>
+
+  <div id="detail-india">
+    <div class="section-eyebrow">Destination Guide · India</div>
+    <h2 class="section-title">Delhi, Agra &amp; <em>Goa</em></h2>
+    <div class="gold-line"></div>
+
+    <div class="dest-gallery">
+      <div class="dest-gallery-item" style="background-image: url('assets/photos/large/india-1.jpg');" role="img" aria-label="The Taj Mahal reflected in the water"></div>
+      <div class="dest-gallery-item" style="background-image: url('assets/photos/thumb/india-2.jpg');" role="img" aria-label="The Taj Mahal from its gardens, Agra"></div>
+      <div class="dest-gallery-item" style="background-image: url('assets/photos/thumb/india-3.jpg');" role="img" aria-label="Beach shack at Anjuna Beach, Goa"></div>
+    </div>
+
+    <div class="detail-grid">
+      <div>
+        <h3 style="color: var(--gold); font-family: 'Cormorant Garamond', serif; font-size: 1.4rem; margin-bottom: 1rem;">Overview</h3>
+        <p style="color: var(--text-light); line-height: 1.8;">India is colourful, spiritual and full of surprises. Explore the forts, bazaars and spice markets of Delhi, see the Taj Mahal glow at sunrise in Agra and add the pink city of Jaipur for the classic Golden Triangle. Then fly to Goa for palm-lined beaches, Portuguese churches, seafood curries and a slower pace of life.</p>
+
+        <h3 style="color: var(--gold); font-family: 'Cormorant Garamond', serif; font-size: 1.4rem; margin-top: 2rem; margin-bottom: 1rem;">Highlights</h3>
+        <ul style="list-style: none; color: var(--text-light); line-height: 2.2;">
+          <li>✓ <strong style="color: var(--cream);">Taj Mahal</strong> — The world's most famous monument to love</li>
+          <li>✓ <strong style="color: var(--cream);">Delhi</strong> — Red Fort, Chandni Chowk and Humayun's Tomb</li>
+          <li>✓ <strong style="color: var(--cream);">Jaipur</strong> — Amber Fort and the Palace of the Winds</li>
+          <li>✓ <strong style="color: var(--cream);">Goa Beaches</strong> — Palolem, Baga and Agonda</li>
+          <li>✓ <strong style="color: var(--cream);">Wellness</strong> — Yoga and Ayurveda retreats</li>
+        </ul>
+
+        <h3 style="color: var(--gold); font-family: 'Cormorant Garamond', serif; font-size: 1.4rem; margin-top: 2rem; margin-bottom: 1rem;">Best Time to Visit</h3>
+        <p style="color: var(--text-light); line-height: 1.8;">October to March is cool and dry, ideal for sightseeing and the beach. April to June is very hot. The monsoon runs from June to September.</p>
+      </div>
+
+      <div>
+        <div style="background: var(--dark-3); padding: 2rem; border-radius: 4px; margin-bottom: 2rem;">
+          <h4 style="color: #F5B942; font-size: 0.8rem; letter-spacing: 0.2em; text-transform: uppercase; margin-bottom: 1rem;">Quick Facts</h4>
+          <ul style="list-style: none; color: var(--text-muted); line-height: 2.2;">
+            <li>📍 <strong style="color: var(--text-light);">Location:</strong> South Asia</li>
+            <li>✈️ <strong style="color: var(--text-light);">From Entebbe:</strong> About 8–10 hours with one connection</li>
+            <li>🛂 <strong style="color: var(--text-light);">Visa:</strong> Indian e-Visa, we help you apply</li>
+            <li>🕌 <strong style="color: var(--text-light);">Golden Triangle:</strong> Delhi, Agra and Jaipur</li>
+            <li>🌟 <strong style="color: var(--text-light);">UNESCO:</strong> Taj Mahal, Red Fort, Churches of Goa</li>
+          </ul>
+        </div>
+
+        <div style="background: var(--dark-3); padding: 2rem; border-radius: 4px;">
+          <h4 style="color: #F5B942; font-size: 0.8rem; letter-spacing: 0.2em; text-transform: uppercase; margin-bottom: 1rem;">Plan Your Visit</h4>
+          <p style="color: var(--text-muted); line-height: 1.8;">We handle your Indian e-Visa, flights, heritage hotels, private drivers and beach resorts in Goa.</p>
+          <a class="btn-primary dest-plan-btn" href="contact.html?destination=Delhi%2C%20Agra%20%26%20Goa%2C%20India">Plan This Trip</a>
+        </div>
+      </div>
+    </div>
+    <p class="dest-photo-credit">Photos: <a href="https://commons.wikimedia.org/wiki/File:Aks_The_Reflection_Taj_Mahal.jpg" rel="noopener" target="_blank" style="color: inherit;">The Taj Mahal reflected in the water</a> by Antrix3 (<a href="https://creativecommons.org/licenses/by-sa/4.0" rel="noopener" target="_blank" style="color: inherit;">CC BY-SA 4.0</a>) · <a href="https://commons.wikimedia.org/wiki/File:20191204_Taj_Mahal_Agra_0721_6575_DxO.jpg" rel="noopener" target="_blank" style="color: inherit;">The Taj Mahal from its gardens</a> by Jakub Hałun (<a href="https://creativecommons.org/licenses/by-sa/4.0" rel="noopener" target="_blank" style="color: inherit;">CC BY-SA 4.0</a>) · <a href="https://commons.wikimedia.org/wiki/File:Anjuna_Beach,_Goa,_India,_Legendary_Curlies_beach_shack.jpg" rel="noopener" target="_blank" style="color: inherit;">Beach shack at Anjuna Beach</a> by Vyacheslav Argenberg (<a href="https://creativecommons.org/licenses/by/4.0" rel="noopener" target="_blank" style="color: inherit;">CC BY 4.0</a>), via Wikimedia Commons.</p>
+  </div>
+
+  <div id="detail-doha">
+    <div class="section-eyebrow">Destination Guide · Qatar &amp; UAE</div>
+    <h2 class="section-title">Doha &amp; <em>Abu Dhabi</em></h2>
+    <div class="gold-line"></div>
+
+    <div class="dest-gallery">
+      <div class="dest-gallery-item" style="background-image: url('assets/photos/large/doha-1.jpg');" role="img" aria-label="Traditional dhow and the Doha skyline"></div>
+      <div class="dest-gallery-item" style="background-image: url('assets/photos/thumb/doha-2.jpg');" role="img" aria-label="Doha&#x27;s West Bay skyline"></div>
+      <div class="dest-gallery-item" style="background-image: url('assets/photos/thumb/doha-3.jpg');" role="img" aria-label="Sheikh Zayed Grand Mosque at sunset, Abu Dhabi"></div>
+    </div>
+
+    <div class="detail-grid">
+      <div>
+        <h3 style="color: var(--gold); font-family: 'Cormorant Garamond', serif; font-size: 1.4rem; margin-bottom: 1rem;">Overview</h3>
+        <p style="color: var(--text-light); line-height: 1.8;">Modern Arabia at its most elegant. In Doha, explore the Museum of Islamic Art, Souq Waqif and the inland sea of Khor Al Adaid. In Abu Dhabi, walk barefoot through the white marble Sheikh Zayed Grand Mosque, see the Louvre Abu Dhabi and get your adrenaline going at the theme parks of Yas Island. Both make an easy stopover with great flight connections.</p>
+
+        <h3 style="color: var(--gold); font-family: 'Cormorant Garamond', serif; font-size: 1.4rem; margin-top: 2rem; margin-bottom: 1rem;">Highlights</h3>
+        <ul style="list-style: none; color: var(--text-light); line-height: 2.2;">
+          <li>✓ <strong style="color: var(--cream);">Sheikh Zayed Grand Mosque</strong> — One of the world's largest and most beautiful mosques</li>
+          <li>✓ <strong style="color: var(--cream);">Louvre Abu Dhabi</strong> — Art from every era under a floating dome</li>
+          <li>✓ <strong style="color: var(--cream);">Yas Island</strong> — Ferrari World, Warner Bros. World and Yas Waterworld</li>
+          <li>✓ <strong style="color: var(--cream);">Souq Waqif</strong> — Spices, falcons and evening dining in Doha</li>
+          <li>✓ <strong style="color: var(--cream);">Desert Safari</strong> — Dune bashing, camels and dinner under the stars</li>
+        </ul>
+
+        <h3 style="color: var(--gold); font-family: 'Cormorant Garamond', serif; font-size: 1.4rem; margin-top: 2rem; margin-bottom: 1rem;">Best Time to Visit</h3>
+        <p style="color: var(--text-light); line-height: 1.8;">November to March is warm and sunny, ideal for the outdoors. Summer is extremely hot, but hotels are cheaper and malls and attractions stay cool.</p>
+      </div>
+
+      <div>
+        <div style="background: var(--dark-3); padding: 2rem; border-radius: 4px; margin-bottom: 2rem;">
+          <h4 style="color: #F5B942; font-size: 0.8rem; letter-spacing: 0.2em; text-transform: uppercase; margin-bottom: 1rem;">Quick Facts</h4>
+          <ul style="list-style: none; color: var(--text-muted); line-height: 2.2;">
+            <li>📍 <strong style="color: var(--text-light);">Location:</strong> Arabian Gulf</li>
+            <li>✈️ <strong style="color: var(--text-light);">From Entebbe:</strong> Direct and one-stop flights, about 5–6 hours</li>
+            <li>🚗 <strong style="color: var(--text-light);">Doha to Abu Dhabi:</strong> About 1 hour by air</li>
+            <li>🛂 <strong style="color: var(--text-light);">Visa:</strong> We advise on Qatar and UAE entry</li>
+            <li>⏱️ <strong style="color: var(--text-light);">Ideal For:</strong> Stopovers, families and short breaks</li>
+          </ul>
+        </div>
+
+        <div style="background: var(--dark-3); padding: 2rem; border-radius: 4px;">
+          <h4 style="color: #F5B942; font-size: 0.8rem; letter-spacing: 0.2em; text-transform: uppercase; margin-bottom: 1rem;">Plan Your Visit</h4>
+          <p style="color: var(--text-muted); line-height: 1.8;">We book flights, stopover hotels, theme park tickets and desert safaris, and help with your visas.</p>
+          <a class="btn-primary dest-plan-btn" href="contact.html?destination=Doha%20%26%20Abu%20Dhabi%2C%20Qatar%20%26%20UAE">Plan This Trip</a>
+        </div>
+      </div>
+    </div>
+    <p class="dest-photo-credit">Photos: <a href="https://commons.wikimedia.org/wiki/File:Doha_skyline0001.JPG" rel="noopener" target="_blank" style="color: inherit;">Traditional dhow and the Doha skyline</a> by Sebbe xy (<a href="https://creativecommons.org/licenses/by-sa/3.0" rel="noopener" target="_blank" style="color: inherit;">CC BY-SA 3.0</a>) · <a href="https://commons.wikimedia.org/wiki/File:Doha_Skyline_13.jpg" rel="noopener" target="_blank" style="color: inherit;">Doha&#x27;s West Bay skyline</a> by Zairon (<a href="https://creativecommons.org/licenses/by/4.0" rel="noopener" target="_blank" style="color: inherit;">CC BY 4.0</a>) · <a href="https://commons.wikimedia.org/wiki/File:Sheikh_Zayed_Mosque_Silhouette.jpg" rel="noopener" target="_blank" style="color: inherit;">Sheikh Zayed Grand Mosque at sunset</a> by PotatoWitch (<a href="https://creativecommons.org/licenses/by-sa/4.0" rel="noopener" target="_blank" style="color: inherit;">CC BY-SA 4.0</a>), via Wikimedia Commons.</p>
+  </div>
+
+  <div id="detail-new-york">
+    <div class="section-eyebrow">Destination Guide · USA</div>
+    <h2 class="section-title">New York &amp; <em>Orlando</em></h2>
+    <div class="gold-line"></div>
+
+    <div class="dest-gallery">
+      <div class="dest-gallery-item" style="background-image: url('assets/photos/large/new-york-1.jpg');" role="img" aria-label="Lower Manhattan skyline from the harbour, New York"></div>
+      <div class="dest-gallery-item" style="background-image: url('assets/photos/thumb/new-york-2.jpg');" role="img" aria-label="Brooklyn Bridge and Lower Manhattan"></div>
+      <div class="dest-gallery-item" style="background-image: url('assets/photos/thumb/new-york-3.jpg');" role="img" aria-label="Fireworks over the lagoon at Epcot, Orlando"></div>
+    </div>
+
+    <div class="detail-grid">
+      <div>
+        <h3 style="color: var(--gold); font-family: 'Cormorant Garamond', serif; font-size: 1.4rem; margin-bottom: 1rem;">Overview</h3>
+        <p style="color: var(--text-light); line-height: 1.8;">Two sides of America in one trip. New York is pure energy: the skyline from the Top of the Rock, Broadway shows, Central Park and food from every corner of the world. Then fly south to sunny Orlando for Walt Disney World, Universal Studios and endless fun for the whole family.</p>
+
+        <h3 style="color: var(--gold); font-family: 'Cormorant Garamond', serif; font-size: 1.4rem; margin-top: 2rem; margin-bottom: 1rem;">Highlights</h3>
+        <ul style="list-style: none; color: var(--text-light); line-height: 2.2;">
+          <li>✓ <strong style="color: var(--cream);">Manhattan</strong> — Times Square, Central Park and the Statue of Liberty</li>
+          <li>✓ <strong style="color: var(--cream);">Broadway</strong> — The best musicals in the world</li>
+          <li>✓ <strong style="color: var(--cream);">Museums</strong> — The Met, MoMA and the 9/11 Memorial</li>
+          <li>✓ <strong style="color: var(--cream);">Walt Disney World</strong> — Four theme parks of magic</li>
+          <li>✓ <strong style="color: var(--cream);">Universal Orlando</strong> — The Wizarding World of Harry Potter and more</li>
+        </ul>
+
+        <h3 style="color: var(--gold); font-family: 'Cormorant Garamond', serif; font-size: 1.4rem; margin-top: 2rem; margin-bottom: 1rem;">Best Time to Visit</h3>
+        <p style="color: var(--text-light); line-height: 1.8;">April to June and September to November are best in New York. Orlando is warm all year, with summer hot and stormy. December is festive in both cities.</p>
+      </div>
+
+      <div>
+        <div style="background: var(--dark-3); padding: 2rem; border-radius: 4px; margin-bottom: 2rem;">
+          <h4 style="color: #F5B942; font-size: 0.8rem; letter-spacing: 0.2em; text-transform: uppercase; margin-bottom: 1rem;">Quick Facts</h4>
+          <ul style="list-style: none; color: var(--text-muted); line-height: 2.2;">
+            <li>📍 <strong style="color: var(--text-light);">Location:</strong> North-east and south-east USA</li>
+            <li>✈️ <strong style="color: var(--text-light);">From Entebbe:</strong> About 18–22 hours with one connection</li>
+            <li>🛂 <strong style="color: var(--text-light);">Visa:</strong> US visa required, we help you prepare</li>
+            <li>✈️ <strong style="color: var(--text-light);">New York to Orlando:</strong> About 2.5 hours by air</li>
+            <li>👨‍👩‍👧 <strong style="color: var(--text-light);">Ideal For:</strong> Families and city lovers</li>
+          </ul>
+        </div>
+
+        <div style="background: var(--dark-3); padding: 2rem; border-radius: 4px;">
+          <h4 style="color: #F5B942; font-size: 0.8rem; letter-spacing: 0.2em; text-transform: uppercase; margin-bottom: 1rem;">Plan Your Visit</h4>
+          <p style="color: var(--text-muted); line-height: 1.8;">We prepare your US visa application and interview, book flights, hotels, park tickets and Broadway shows.</p>
+          <a class="btn-primary dest-plan-btn" href="contact.html?destination=New%20York%20%26%20Orlando%2C%20USA">Plan This Trip</a>
+        </div>
+      </div>
+    </div>
+    <p class="dest-photo-credit">Photos: <a href="https://commons.wikimedia.org/wiki/File:Lower_Manhattan_from_Governors_Island_with_a_fishing_boat_(46294p).jpg" rel="noopener" target="_blank" style="color: inherit;">Lower Manhattan skyline from the harbour</a> by Rhododendrites (<a href="https://creativecommons.org/licenses/by-sa/4.0" rel="noopener" target="_blank" style="color: inherit;">CC BY-SA 4.0</a>) · <a href="https://commons.wikimedia.org/wiki/File:Brooklyn_Bridge_and_the_Lower_Manhattan_skyline_from_Pebble_Beach,_New_York.jpg" rel="noopener" target="_blank" style="color: inherit;">Brooklyn Bridge and Lower Manhattan</a> by Christian David (<a href="https://creativecommons.org/licenses/by-sa/4.0" rel="noopener" target="_blank" style="color: inherit;">CC BY-SA 4.0</a>) · <a href="https://commons.wikimedia.org/wiki/File:Reflections_of_Earth_9.jpg" rel="noopener" target="_blank" style="color: inherit;">Fireworks over the lagoon at Epcot</a> by Benjamin D. Esham (<a href="https://creativecommons.org/licenses/by-sa/4.0" rel="noopener" target="_blank" style="color: inherit;">CC BY-SA 4.0</a>), via Wikimedia Commons.</p>
+  </div>
+
+  <div id="detail-cancun">
+    <div class="section-eyebrow">Destination Guide · Mexico &amp; Islands</div>
+    <h2 class="section-title">Cancún &amp; the <em>Caribbean</em></h2>
+    <div class="gold-line"></div>
+
+    <div class="dest-gallery">
+      <div class="dest-gallery-item" style="background-image: url('assets/photos/large/cancun-1.jpg');" role="img" aria-label="Turquoise sea and white sand, Cancún"></div>
+      <div class="dest-gallery-item" style="background-image: url('assets/photos/thumb/cancun-2.jpg');" role="img" aria-label="Palm trees on a Cancún beach"></div>
+      <div class="dest-gallery-item" style="background-image: url('assets/photos/thumb/cancun-3.jpg');" role="img" aria-label="Waves on a beach in Cancún"></div>
+    </div>
+
+    <div class="detail-grid">
+      <div>
+        <h3 style="color: var(--gold); font-family: 'Cormorant Garamond', serif; font-size: 1.4rem; margin-bottom: 1rem;">Overview</h3>
+        <p style="color: var(--text-light); line-height: 1.8;">Soft white sand, warm turquoise sea and endless sunshine. Cancún and the Riviera Maya pair all-inclusive resorts with Mayan ruins, cenote swims and lively beach towns like Tulum and Playa del Carmen. Or island-hop across the Caribbean, from the Bahamas to Jamaica and the Dominican Republic.</p>
+
+        <h3 style="color: var(--gold); font-family: 'Cormorant Garamond', serif; font-size: 1.4rem; margin-top: 2rem; margin-bottom: 1rem;">Highlights</h3>
+        <ul style="list-style: none; color: var(--text-light); line-height: 2.2;">
+          <li>✓ <strong style="color: var(--cream);">Riviera Maya</strong> — Beaches from Cancún to Tulum</li>
+          <li>✓ <strong style="color: var(--cream);">Chichén Itzá</strong> — One of the New Seven Wonders of the World</li>
+          <li>✓ <strong style="color: var(--cream);">Cenotes</strong> — Swim in crystal-clear underground pools</li>
+          <li>✓ <strong style="color: var(--cream);">Isla Mujeres</strong> — A relaxed island just off Cancún</li>
+          <li>✓ <strong style="color: var(--cream);">Caribbean Islands</strong> — Bahamas, Jamaica, Dominican Republic and more</li>
+        </ul>
+
+        <h3 style="color: var(--gold); font-family: 'Cormorant Garamond', serif; font-size: 1.4rem; margin-top: 2rem; margin-bottom: 1rem;">Best Time to Visit</h3>
+        <p style="color: var(--text-light); line-height: 1.8;">December to April is dry and sunny. June to November is hurricane season, with lower prices and the risk of storms.</p>
+      </div>
+
+      <div>
+        <div style="background: var(--dark-3); padding: 2rem; border-radius: 4px; margin-bottom: 2rem;">
+          <h4 style="color: #F5B942; font-size: 0.8rem; letter-spacing: 0.2em; text-transform: uppercase; margin-bottom: 1rem;">Quick Facts</h4>
+          <ul style="list-style: none; color: var(--text-muted); line-height: 2.2;">
+            <li>📍 <strong style="color: var(--text-light);">Location:</strong> Yucatán Peninsula and the Caribbean Sea</li>
+            <li>✈️ <strong style="color: var(--text-light);">From Entebbe:</strong> About 22–26 hours with connections</li>
+            <li>🌟 <strong style="color: var(--text-light);">UNESCO:</strong> Chichén Itzá</li>
+            <li>🛂 <strong style="color: var(--text-light);">Visa:</strong> Rules vary by island, we advise</li>
+            <li>🏖️ <strong style="color: var(--text-light);">Ideal For:</strong> Honeymoons and all-inclusive holidays</li>
+          </ul>
+        </div>
+
+        <div style="background: var(--dark-3); padding: 2rem; border-radius: 4px;">
+          <h4 style="color: #F5B942; font-size: 0.8rem; letter-spacing: 0.2em; text-transform: uppercase; margin-bottom: 1rem;">Plan Your Visit</h4>
+          <p style="color: var(--text-muted); line-height: 1.8;">We book flights, all-inclusive resorts, cruises and tours, and handle visa advice for every island.</p>
+          <a class="btn-primary dest-plan-btn" href="contact.html?destination=Canc%C3%BAn%20%26%20the%20Caribbean%2C%20Mexico%20%26%20Islands">Plan This Trip</a>
+        </div>
+      </div>
+    </div>
+    <p class="dest-photo-credit">Photos: <a href="https://commons.wikimedia.org/wiki/File:Cancun-beach-Mexico-2016-Luka-Peternel.jpg" rel="noopener" target="_blank" style="color: inherit;">Turquoise sea and white sand</a> by Luka Peternel (<a href="https://creativecommons.org/licenses/by-sa/4.0" rel="noopener" target="_blank" style="color: inherit;">CC BY-SA 4.0</a>) · <a href="https://commons.wikimedia.org/wiki/File:At_the_beach_-_Cancun_QR_2020.jpg" rel="noopener" target="_blank" style="color: inherit;">Palm trees on a Cancún beach</a> by Bernard DUPONT (<a href="https://creativecommons.org/licenses/by-sa/2.0" rel="noopener" target="_blank" style="color: inherit;">CC BY-SA 2.0</a>) · <a href="https://commons.wikimedia.org/wiki/File:A_beautiful_beach_in_Cancun,_Mexico.jpg" rel="noopener" target="_blank" style="color: inherit;">Waves on a beach in Cancún</a> by Matthew T Rader (<a href="https://creativecommons.org/licenses/by-sa/4.0" rel="noopener" target="_blank" style="color: inherit;">CC BY-SA 4.0</a>), via Wikimedia Commons.</p>
+  </div>
+
+  <div id="detail-sydney">
+    <div class="section-eyebrow">Destination Guide · Australia &amp; New Zealand</div>
+    <h2 class="section-title">Sydney &amp; <em>Auckland</em></h2>
+    <div class="gold-line"></div>
+
+    <div class="dest-gallery">
+      <div class="dest-gallery-item" style="background-image: url('assets/photos/large/sydney-1.jpg');" role="img" aria-label="Sydney Opera House at night"></div>
+      <div class="dest-gallery-item" style="background-image: url('assets/photos/thumb/sydney-2.jpg');" role="img" aria-label="Sydney Opera House across the harbour"></div>
+      <div class="dest-gallery-item" style="background-image: url('assets/photos/thumb/sydney-3.jpg');" role="img" aria-label="Auckland skyline from Devonport"></div>
+    </div>
+
+    <div class="detail-grid">
+      <div>
+        <h3 style="color: var(--gold); font-family: 'Cormorant Garamond', serif; font-size: 1.4rem; margin-bottom: 1rem;">Overview</h3>
+        <p style="color: var(--text-light); line-height: 1.8;">The trip of a lifetime, on the other side of the world. Sydney is all sunshine and harbour, with the Opera House, the Harbour Bridge and golden beaches like Bondi. Cross the Tasman Sea to Auckland, the City of Sails, and on to New Zealand's volcanoes, fjords and film-set landscapes.</p>
+
+        <h3 style="color: var(--gold); font-family: 'Cormorant Garamond', serif; font-size: 1.4rem; margin-top: 2rem; margin-bottom: 1rem;">Highlights</h3>
+        <ul style="list-style: none; color: var(--text-light); line-height: 2.2;">
+          <li>✓ <strong style="color: var(--cream);">Sydney Harbour</strong> — The Opera House, the Bridge Climb and harbour ferries</li>
+          <li>✓ <strong style="color: var(--cream);">Bondi to Coogee</strong> — A famous clifftop coastal walk</li>
+          <li>✓ <strong style="color: var(--cream);">Great Barrier Reef</strong> — Add a few days in Cairns to snorkel the reef</li>
+          <li>✓ <strong style="color: var(--cream);">Auckland</strong> — Sky Tower, wineries and island day trips</li>
+          <li>✓ <strong style="color: var(--cream);">New Zealand</strong> — Rotorua, Hobbiton, Queenstown and Milford Sound</li>
+        </ul>
+
+        <h3 style="color: var(--gold); font-family: 'Cormorant Garamond', serif; font-size: 1.4rem; margin-top: 2rem; margin-bottom: 1rem;">Best Time to Visit</h3>
+        <p style="color: var(--text-light); line-height: 1.8;">September to November and March to May are mild and pleasant. December to February is summer, best for beaches. June to August is ski season in New Zealand.</p>
+      </div>
+
+      <div>
+        <div style="background: var(--dark-3); padding: 2rem; border-radius: 4px; margin-bottom: 2rem;">
+          <h4 style="color: #F5B942; font-size: 0.8rem; letter-spacing: 0.2em; text-transform: uppercase; margin-bottom: 1rem;">Quick Facts</h4>
+          <ul style="list-style: none; color: var(--text-muted); line-height: 2.2;">
+            <li>📍 <strong style="color: var(--text-light);">Location:</strong> Oceania</li>
+            <li>✈️ <strong style="color: var(--text-light);">From Entebbe:</strong> About 20–24 hours with connections</li>
+            <li>✈️ <strong style="color: var(--text-light);">Sydney to Auckland:</strong> About 3 hours</li>
+            <li>🛂 <strong style="color: var(--text-light);">Visa:</strong> Australia and New Zealand visas, we help you apply</li>
+            <li>🌟 <strong style="color: var(--text-light);">UNESCO:</strong> Sydney Opera House, Te Wahipounamu</li>
+          </ul>
+        </div>
+
+        <div style="background: var(--dark-3); padding: 2rem; border-radius: 4px;">
+          <h4 style="color: #F5B942; font-size: 0.8rem; letter-spacing: 0.2em; text-transform: uppercase; margin-bottom: 1rem;">Plan Your Visit</h4>
+          <p style="color: var(--text-muted); line-height: 1.8;">We prepare your visa applications, book long-haul flights with stopovers, hotels, campervans and tours.</p>
+          <a class="btn-primary dest-plan-btn" href="contact.html?destination=Sydney%20%26%20Auckland%2C%20Australia%20%26%20New%20Zealand">Plan This Trip</a>
+        </div>
+      </div>
+    </div>
+    <p class="dest-photo-credit">Photos: <a href="https://commons.wikimedia.org/wiki/File:Sydney_Opera_House_-_Dec_2008.jpg" rel="noopener" target="_blank" style="color: inherit;">Sydney Opera House at night</a> by Diliff (<a href="https://creativecommons.org/licenses/by-sa/3.0" rel="noopener" target="_blank" style="color: inherit;">CC BY-SA 3.0</a>) · <a href="https://commons.wikimedia.org/wiki/File:Sydney_(AU),_Opera_House_--_2019_--_2152.jpg" rel="noopener" target="_blank" style="color: inherit;">Sydney Opera House across the harbour</a> by Dietmar Rabich (<a href="https://creativecommons.org/licenses/by-sa/4.0" rel="noopener" target="_blank" style="color: inherit;">CC BY-SA 4.0</a>) · <a href="https://commons.wikimedia.org/wiki/File:Auckland_Skyline_as_seen_from_Devonport_20100128_3.jpg" rel="noopener" target="_blank" style="color: inherit;">Auckland skyline from Devonport</a> by DXR (<a href="https://creativecommons.org/licenses/by-sa/4.0" rel="noopener" target="_blank" style="color: inherit;">CC BY-SA 4.0</a>), via Wikimedia Commons.</p>
+  </div>
+<!-- DEST-GUIDES:END -->
 
 </div>
 <!-- END destinationTemplates -->
