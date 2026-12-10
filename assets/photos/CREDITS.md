@@ -159,7 +159,7 @@ Photos from Unsplash (Unsplash License: free to use, credit appreciated; credite
 - `assets/photos/large/blog-friends-map.jpg`: https://unsplash.com/photos/WIdchI2eUmM by Vitaly Gariev
 - `assets/photos/large/blog-market-cook.jpg`: https://unsplash.com/photos/Mjw-dIbFl-w by Daniel Lerman
 - `assets/photos/large/blog-kenya-coach.jpg`: https://unsplash.com/photos/01uOc_dRA-8 by Kyle Kioko
-- `assets/photos/large/blog-lion-grass.jpg`: https://unsplash.com/photos/8M17E11sdxk by Mitch Mitchell
+- `assets/photos/large/blog-leopard-grass.jpg`: https://unsplash.com/photos/TXCbXIQ2RK4 by David Muse
 - `assets/photos/large/blog-welcome-home.jpg`: https://unsplash.com/photos/5aK5t8WhbeU by Navy Medicine
 
 From Wikimedia Commons:
