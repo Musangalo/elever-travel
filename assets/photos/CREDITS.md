@@ -158,11 +158,11 @@ Photos from Unsplash (Unsplash License: free to use, credit appreciated; credite
 - `assets/photos/large/blog-airport-traveller.jpg`: https://unsplash.com/photos/jCRrhLwAmJ8 by Gylain Omer
 - `assets/photos/large/blog-friends-map.jpg`: https://unsplash.com/photos/WIdchI2eUmM by Vitaly Gariev
 - `assets/photos/large/blog-market-cook.jpg`: https://unsplash.com/photos/Mjw-dIbFl-w by Daniel Lerman
+- `assets/photos/large/blog-octopus-dish.jpg`: https://unsplash.com/photos/0EBNrcwrN5A by YMA
 - `assets/photos/large/blog-flat-tyre.jpg`: https://unsplash.com/photos/tQ3yGo-oX20 by Isaac Berrocal
 - `assets/photos/large/blog-night-alarm.jpg`: https://unsplash.com/photos/PgROW5b4Sw0 by Suhas Hanjar
 - `assets/photos/large/blog-leopard-grass.jpg`: https://unsplash.com/photos/TXCbXIQ2RK4 by David Muse
 - `assets/photos/large/blog-airport-reunion.jpg`: https://unsplash.com/photos/bZg_EjTYMTM by Gylain Omer
 
 From Wikimedia Commons:
-- `assets/photos/large/blog-sea-cucumber.jpg`: [20190905 185512 Sea Cucumber Dish in a Restaurant in Zhumadian, Henan, China anagoria.jpg](https://commons.wikimedia.org/wiki/File:20190905_185512_Sea_Cucumber_Dish_in_a_Restaurant_in_Zhumadian,_Henan,_China_anagoria.jpg) by Anagoria, CC BY 3.0 (https://creativecommons.org/licenses/by/3.0)
 - `assets/photos/large/baggage-claim-waiting.jpg`: [Passengers waiting for baggage claim at ZPPP Belt 06 (20210317171204).jpg](https://commons.wikimedia.org/wiki/File:Passengers_waiting_for_baggage_claim_at_ZPPP_Belt_06_(20210317171204).jpg) by N509FZ, CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0)
