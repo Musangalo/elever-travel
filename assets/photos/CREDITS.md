@@ -163,6 +163,7 @@ Photos from Unsplash (Unsplash License: free to use, credit appreciated; credite
 - `assets/photos/large/blog-outfit-ready.jpg`: https://unsplash.com/photos/jlo7Bf4tUoY by Angela Bailey
 - `assets/photos/large/blog-leopard-grass.jpg`: https://unsplash.com/photos/TXCbXIQ2RK4 by David Muse
 - `assets/photos/large/blog-airport-reunion.jpg`: https://unsplash.com/photos/bZg_EjTYMTM by Gylain Omer
+- `assets/photos/large/blog-street-food-friends.jpg`: https://unsplash.com/photos/JTGp3ddbenM by Minn Koko
 
 From Wikimedia Commons:
 - `assets/photos/large/baggage-claim-waiting.jpg`: [Passengers waiting for baggage claim at ZPPP Belt 06 (20210317171204).jpg](https://commons.wikimedia.org/wiki/File:Passengers_waiting_for_baggage_claim_at_ZPPP_Belt_06_(20210317171204).jpg) by N509FZ, CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0)
