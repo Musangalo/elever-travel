@@ -287,3 +287,10 @@ footer .logo-img.footer-logo-img { width: 380px; height: 100px; margin-bottom: 1
   .dest-grid-text .dest-where { font-size: 0.56rem; letter-spacing: 0.14em; }
   .dest-grid-text .dest-sub { font-size: 0.58rem; letter-spacing: 0.08em; }
 }
+
+/* Trust strip: on phones the UTB number drops onto its own line under the licence claim */
+@media (max-width: 640px) {
+  .trust-item--licence { align-items: flex-start; }
+  .trust-item--licence .trust-sep { display: none; }
+  .trust-item--licence .trust-reg { display: block; font-size: 0.72rem; margin-top: 0.15rem; }
+}
