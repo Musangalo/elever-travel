@@ -160,7 +160,7 @@ Photos from Unsplash (Unsplash License: free to use, credit appreciated; credite
 - `assets/photos/large/blog-market-cook.jpg`: https://unsplash.com/photos/Mjw-dIbFl-w by Daniel Lerman
 - `assets/photos/large/blog-kenya-coach.jpg`: https://unsplash.com/photos/01uOc_dRA-8 by Kyle Kioko
 - `assets/photos/large/blog-leopard-grass.jpg`: https://unsplash.com/photos/TXCbXIQ2RK4 by David Muse
-- `assets/photos/large/blog-welcome-home.jpg`: https://unsplash.com/photos/5aK5t8WhbeU by Navy Medicine
+- `assets/photos/large/blog-airport-reunion.jpg`: https://unsplash.com/photos/bZg_EjTYMTM by Gylain Omer
 
 From Wikimedia Commons:
 - `assets/photos/large/blog-sea-cucumber.jpg`: [20190905 185512 Sea Cucumber Dish in a Restaurant in Zhumadian, Henan, China anagoria.jpg](https://commons.wikimedia.org/wiki/File:20190905_185512_Sea_Cucumber_Dish_in_a_Restaurant_in_Zhumadian,_Henan,_China_anagoria.jpg) by Anagoria, CC BY 3.0 (https://creativecommons.org/licenses/by/3.0)
