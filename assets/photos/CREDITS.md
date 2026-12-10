@@ -158,7 +158,8 @@ Photos from Unsplash (Unsplash License: free to use, credit appreciated; credite
 - `assets/photos/large/blog-airport-traveller.jpg`: https://unsplash.com/photos/jCRrhLwAmJ8 by Gylain Omer
 - `assets/photos/large/blog-friends-map.jpg`: https://unsplash.com/photos/WIdchI2eUmM by Vitaly Gariev
 - `assets/photos/large/blog-market-cook.jpg`: https://unsplash.com/photos/Mjw-dIbFl-w by Daniel Lerman
-- `assets/photos/large/blog-kenya-coach.jpg`: https://unsplash.com/photos/01uOc_dRA-8 by Kyle Kioko
+- `assets/photos/large/blog-flat-tyre.jpg`: https://unsplash.com/photos/tQ3yGo-oX20 by Isaac Berrocal
+- `assets/photos/large/blog-night-alarm.jpg`: https://unsplash.com/photos/PgROW5b4Sw0 by Suhas Hanjar
 - `assets/photos/large/blog-leopard-grass.jpg`: https://unsplash.com/photos/TXCbXIQ2RK4 by David Muse
 - `assets/photos/large/blog-airport-reunion.jpg`: https://unsplash.com/photos/bZg_EjTYMTM by Gylain Omer
 
