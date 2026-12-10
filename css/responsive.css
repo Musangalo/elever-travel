@@ -292,5 +292,5 @@ footer .logo-img.footer-logo-img { width: 380px; height: 100px; margin-bottom: 1
 @media (max-width: 640px) {
   .trust-item--licence { align-items: flex-start; }
   .trust-item--licence .trust-sep { display: none; }
-  .trust-item--licence .trust-reg { display: block; font-size: 0.72rem; margin-top: 0.15rem; }
+  .trust-item--licence .trust-reg { display: block; white-space: normal; font-size: 0.72rem; margin-top: 0.15rem; }
 }
