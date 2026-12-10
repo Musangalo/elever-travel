@@ -387,6 +387,10 @@ nav.scrolled {
   letter-spacing: 0.05em;
 }
 .trust-icon { font-size: 1.4rem; color: var(--gold); }
+.trust-text { line-height: 1.5; }
+.trust-sep { color: var(--gold); padding: 0 0.15em; }
+.trust-reg { white-space: nowrap; }
+.trust-reg-no { color: var(--gold); font-weight: 600; letter-spacing: 0.04em; white-space: nowrap; }
 
 /* ============================================
    SECTION COMMON
