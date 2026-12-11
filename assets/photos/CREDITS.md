@@ -160,7 +160,7 @@ Photos from Unsplash (Unsplash License: free to use, credit appreciated; credite
 - `assets/photos/large/blog-market-cook.jpg`: https://unsplash.com/photos/Mjw-dIbFl-w by Daniel Lerman
 - `assets/photos/large/blog-octopus-dish.jpg`: https://unsplash.com/photos/0EBNrcwrN5A by YMA
 - `assets/photos/large/blog-van-stuck.jpg`: https://unsplash.com/photos/T1L9Q5g7eIQ by Aubrey Odom
-- `assets/photos/large/blog-night-alarm.jpg`: https://unsplash.com/photos/PgROW5b4Sw0 by Suhas Hanjar
+- `assets/photos/large/blog-outfit-ready.jpg`: https://unsplash.com/photos/jlo7Bf4tUoY by Angela Bailey
 - `assets/photos/large/blog-leopard-grass.jpg`: https://unsplash.com/photos/TXCbXIQ2RK4 by David Muse
 - `assets/photos/large/blog-airport-reunion.jpg`: https://unsplash.com/photos/bZg_EjTYMTM by Gylain Omer
 
