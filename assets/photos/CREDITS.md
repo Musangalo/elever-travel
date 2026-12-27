@@ -176,7 +176,7 @@ Ssekukkulu at Home:
 - 2. The welcome at the gate: https://unsplash.com/photos/7MD4DR9jbP0 by bill wegener
 - 3. The night before: https://unsplash.com/photos/psV2Iuye_II by Edouard Tamba
 - 4. Church in your best: https://unsplash.com/photos/AdJeLvD3K4E by Prince Kwembe
-- 5. Lunch: https://unsplash.com/photos/eaSIzdS8pv0 by Keesha's Kitchen
+- 5. Lunch: assets/photos/large/blog-ssekukkulu-lunch.jpg, a still from the site owner's own video of a Christmas lunch at home
 - 6. The long afternoon: https://unsplash.com/photos/IWlt48aX9QU by Clinton Mwebaze
 - 7. Crossing over on the 31st: https://unsplash.com/photos/iTn9Jd8OHhQ by Ben White
 - 8. The return, loaded: https://unsplash.com/photos/akNCa7gzjxw by Mick Haupt
