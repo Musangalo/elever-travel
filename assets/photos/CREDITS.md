@@ -166,3 +166,30 @@ Photos from Unsplash (Unsplash License: free to use, credit appreciated; credite
 
 From Wikimedia Commons:
 - `assets/photos/large/baggage-claim-waiting.jpg`: [Passengers waiting for baggage claim at ZPPP Belt 06 (20210317171204).jpg](https://commons.wikimedia.org/wiki/File:Passengers_waiting_for_baggage_claim_at_ZPPP_Belt_06_(20210317171204).jpg) by N509FZ, CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0)
+
+## Blog: Ssekukkulu at Home and The Season Speaks Every Language (Holiday Edition)
+Photos from Unsplash (Unsplash License: free to use, credit appreciated; credited at the bottom of each post). These are loaded straight from images.unsplash.com, not stored in this repo.
+
+Ssekukkulu at Home:
+- Hero and blog card: https://unsplash.com/photos/_Zb5-tOmEes by Mwanje Henry
+- 1. The journey upcountry: https://unsplash.com/photos/SCWeHQIXrIg by Random Institute
+- 2. The welcome at the gate: https://unsplash.com/photos/7MD4DR9jbP0 by bill wegener
+- 3. The night before: https://unsplash.com/photos/psV2Iuye_II by Edouard Tamba
+- 4. Church in your best: https://unsplash.com/photos/AdJeLvD3K4E by Prince Kwembe
+- 5. Lunch: https://unsplash.com/photos/eaSIzdS8pv0 by Keesha's Kitchen
+- 6. The long afternoon: https://unsplash.com/photos/IWlt48aX9QU by Clinton Mwebaze
+- 7. Crossing over on the 31st: https://unsplash.com/photos/iTn9Jd8OHhQ by Ben White
+- 8. The return, loaded: https://unsplash.com/photos/akNCa7gzjxw by Mick Haupt
+- Photo break: https://unsplash.com/photos/iYuEBbWOrFY by Mick Haupt
+
+The Season Speaks Every Language:
+- Hero and blog card: https://unsplash.com/photos/FcemYhkY-PI by Arthur Tseng
+- 1. Uganda: https://unsplash.com/photos/BMt7AVX5b-w by Alan David
+- 2. Mexico: https://unsplash.com/photos/NK2P5FCQJ8U by eedgar ivann
+- 3. Iceland: https://unsplash.com/photos/PU7Zq1LyuEA by Zoe
+- 4. Japan: https://unsplash.com/photos/0DutB_tP43A by Walter O
+- 5. Spain: https://unsplash.com/photos/NMkWw9Hq9Sg by Kier in Sight Archives
+- 6. Scotland: https://unsplash.com/photos/edBEflTCG_8 by Chris Flexen
+- 7. Colombia: https://unsplash.com/photos/xvyN6pcIdL4 by Simone Dinoia
+- 8. Brazil: https://unsplash.com/photos/iTE1345XL3I by Bobby Thapa
+- Photo break: https://unsplash.com/photos/56RFR_SyInc by Yoav Aziz
